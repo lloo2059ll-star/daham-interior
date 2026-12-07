@@ -70,6 +70,7 @@
     out.trades=savedTrades.map(function(t){used[t.name]=1;return t;});
     (base.trades||[]).forEach(function(t){if(!used[t.name])out.trades.push(clone(t));});
     out.trades.forEach(function(t){var live=(base.trades||[]).find(function(b){return b.name===t.name;});if(live){t.scheduleStart=text(live.scheduleStart);t.scheduleEnd=text(live.scheduleEnd);}});
+    if(Array.isArray(saved.meetingSelections)) out.meetingSelections=clone(saved.meetingSelections);
     out.notes=text(saved.notes||saved.special);
     out.createdAt=text(saved.createdAt)||out.createdAt;
     out.savedAt=text(saved.savedAt);
