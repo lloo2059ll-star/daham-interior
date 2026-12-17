@@ -55,3 +55,19 @@ test('apartment comparison guide connects real cases and comparison anchors with
     assert.match(img[0], /loading="lazy"/);
   }
 });
+
+test('story, directions and social pages describe their own content in search and sharing previews', () => {
+  const seen = new Set();
+  for (const [file, topic] of [
+    ['story.html', /동선.*수납/],
+    ['about.html', /구미시.*지도/],
+    ['sns.html', /인스타그램.*블로그/],
+  ]) {
+    const html = read(file);
+    const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+    assert.match(description, topic, file);
+    assert.ok(!seen.has(description), file);
+    seen.add(description);
+    assert.ok(html.includes(`<meta property="og:description" content="${description}">`), file);
+  }
+});
