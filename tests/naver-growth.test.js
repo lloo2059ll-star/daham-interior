@@ -91,3 +91,20 @@ test('homepage restores crawlable links to the existing preparation guides', () 
     assert.ok(links(html).some(a => a[1] === target), `orphaned guide: ${target}`);
   }
 });
+
+test('35-pyeong comparisons lead from the visible story to the relevant room', () => {
+  for (const [slug, feature, target, room] of [
+    ['okgye-epyeon-35', '아일랜드', 'okgye-umilin', 'kitchen'],
+    ['imeun-kolon-35', '오픈 선반', 'okgye-umilin', 'bedroom'],
+  ]) {
+    const html = read(`portfolio/${slug}.html`);
+    const intro = html.split('<div class="do-case-context">')[1].split('<div class="do-detail-images">')[0];
+    assert.ok(intro.includes(feature), slug);
+    const link = links(intro).find(m => m[1] === `${target}.html#${room}`);
+    assert.ok(link, slug);
+    assert.match(link[2], /우미린 35평/);
+    const other = read(`portfolio/${target}.html`);
+    assert.ok(other.includes(`id="${room}"`));
+    assert.ok(other.includes('공사 기간 5주'));
+  }
+});
