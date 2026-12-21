@@ -108,3 +108,23 @@ test('35-pyeong comparisons lead from the visible story to the relevant room', (
     assert.ok(other.includes('공사 기간 5주'));
   }
 });
+
+test('four-week apartment cases compare the kitchen layouts before the gallery', () => {
+  const cases = [
+    ['bonggok-hyunjin-36', '38평', 'ㄱ자', 'kitchen.webp'],
+    ['prugio-castle-a-32', '32평', '아일랜드', 'kitchen-overview.webp'],
+  ];
+  for (const [i, [slug, area, layout, photo]] of cases.entries()) {
+    const [target, otherArea, otherLayout] = cases[1 - i];
+    const html = read(`portfolio/${slug}.html`);
+    const [header, gallery] = html.split('<div class="do-detail-images">');
+    const intro = header.split('<div class="do-case-context">')[1];
+    assert.ok(header.includes('공사 기간 4주') && header.includes(area));
+    assert.equal(html.split('id="kitchen-layout"').length, 2);
+    assert.ok(intro.includes('id="kitchen-layout"') && intro.includes(layout));
+    assert.ok(gallery.includes(`/${slug}/${photo}`));
+    const comparison = links(intro).find(link => link[1] === `${target}.html#kitchen-layout`);
+    assert.ok(comparison && comparison[2].includes(otherArea) && comparison[2].includes(otherLayout));
+    assert.ok(links(intro).some(link => link[1] === '../gumi-apartment-interior.html#compare'));
+  }
+});
