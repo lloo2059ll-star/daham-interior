@@ -145,3 +145,12 @@ test('non-owner cannot call employee management APIs', async () => {
 
   await assert.rejects(() => h.auth.listEmployees(), /대표만/);
 });
+
+test('spec page redirects a signed-out employee and stays cloaked', async () => {
+  const h = createHarness({ page: 'spec.html' });
+  assert.equal(await h.auth.ready, false);
+  assert.deepEqual(h.redirects, ['login.html']);
+  assert.deepEqual(h.requests, []);
+  assert.ok(h.appendedElements.some(el => el.id === 'daham-auth-cloak'));
+  assert.ok(!h.appendedElements.some(el => el.rel === 'manifest'));
+});

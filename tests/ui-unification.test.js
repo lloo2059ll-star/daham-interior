@@ -6,7 +6,9 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').toUpperCase();
+// The original reference digests were recorded on a CRLF checkout. Normalize only
+// line endings so the same protected text is enforced on Linux and Windows.
+const sha256 = (file) => crypto.createHash('sha256').update(read(file).replace(/\r?\n/g, '\r\n')).digest('hex').toUpperCase();
 
 const protectedHashes = {
   'consult-demo.html': '6F88BC07D467D2513F34522A666249B5C57AF7A20BC87B5E14D71630EF6EE11E',
@@ -44,7 +46,9 @@ const functionalHashes = {
   'contract.html': '29BD95048D5EFFB8949F1E93C7A76F63D825478DD677299B2DF393080BD3ACAE',
   'completion.html': '22D6F7C873976ED86A465DDD9935BA0B14531748915B5BB59DFD7618016672D7',
   'notice.html': '609D313669780A69A21D0422D76B390E1FCF9E04ABC9036076C75BA4BFA274C0',
-  'spec.html': '87E7A5273228846AFB845A601F9AE8D4B58A4900F4D7ECBD33B72F3F7A8E1604',
+  // d79507f: approved material-meeting dialog and deferred script; materials28
+  // refreshes spec.js after the auth-ready guard fix.
+  'spec.html': 'CEEBA31DFAB5F7B856B089A432AC80DC73662CC1C6CCFF4E33E841CF27FFBB46',
   'schedule-view.html': 'BEFE00FCA1831AE902B77EDE18C25674A0884CB77A6555D669F2D7236E1317B0',
   'login.html': 'DBB71C366B3920C5DB7B57E4CDD901B67275FFE34493FFD0D4973DC018EE40FA',
   'signup.html': '89085515E2D4E729A88223C376A08ADFDCB25E9AD4DA53D3FA809B298498AB62'
@@ -66,9 +70,9 @@ function functionalHash(html) {
   return crypto.createHash('sha256').update(JSON.stringify(signature)).digest('hex').toUpperCase();
 }
 
-test('protected reference and excluded files stay byte-identical', () => {
+test('protected reference and excluded files stay identical apart from checkout line endings', () => {
   for (const [file, expected] of Object.entries(protectedHashes)) {
-    assert.equal(sha256(file), expected, `${file} must remain byte-identical`);
+    assert.equal(sha256(file), expected, `${file} must remain unchanged apart from checkout line endings`);
   }
 });
 test('only approved production pages consume the operations visual layer', () => {
