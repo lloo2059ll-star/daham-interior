@@ -77,7 +77,7 @@ test('portfolio landing page turns case browsing into an attributable consultati
 test('priority case narratives remain visible before the photo gallery', () => {
   for (const slug of slugs) {
     const html = read(`portfolio/${slug}.html`);
-    const context = html.match(/<div class="do-case-context">([\s\S]*?)<\/div>\s*<div class="do-detail-images">/);
+    const context = html.match(/<div class="do-case-context">([\s\S]*?)<\/div>\s*<div class="do-detail-images"(?: id="project-photos")?>/);
     assert.ok(context, `visible case context missing before gallery: ${slug}`);
     assert.doesNotMatch(context[1], /<details|hidden/);
     assert.ok((context[1].match(/<p>/g) || []).length >= 4, `case explanation missing: ${slug}`);
@@ -98,7 +98,7 @@ test('35-pyeong comparisons lead from the visible story to the relevant room', (
     ['imeun-kolon-35', '오픈 선반', 'okgye-umilin', 'bedroom'],
   ]) {
     const html = read(`portfolio/${slug}.html`);
-    const intro = html.split('<div class="do-case-context">')[1].split('<div class="do-detail-images">')[0];
+    const intro = html.split('<div class="do-case-context">')[1].split(/<div class="do-detail-images"(?: id="project-photos")?>/)[0];
     assert.ok(intro.includes(feature), slug);
     const link = links(intro).find(m => m[1] === `${target}.html#${room}`);
     assert.ok(link, slug);
@@ -117,7 +117,7 @@ test('four-week apartment cases compare the kitchen layouts before the gallery',
   for (const [i, [slug, area, layout, photo]] of cases.entries()) {
     const [target, otherArea, otherLayout] = cases[1 - i];
     const html = read(`portfolio/${slug}.html`);
-    const [header, gallery] = html.split('<div class="do-detail-images">');
+    const [header, gallery] = html.split(/<div class="do-detail-images"(?: id="project-photos")?>/);
     const intro = header.split('<div class="do-case-context">')[1];
     assert.ok(header.includes('공사 기간 4주') && header.includes(area));
     assert.equal(html.split('id="kitchen-layout"').length, 2);
@@ -126,5 +126,20 @@ test('four-week apartment cases compare the kitchen layouts before the gallery',
     const comparison = links(intro).find(link => link[1] === `${target}.html#kitchen-layout`);
     assert.ok(comparison && comparison[2].includes(otherArea) && comparison[2].includes(otherLayout));
     assert.ok(links(intro).some(link => link[1] === '../gumi-apartment-interior.html#compare'));
+  }
+});
+
+test('full-photo links jump to the current project gallery without a legacy redirect', () => {
+  const cases = [
+    'bonggok-hyunjin-36', 'daegu-sangin-hwasung', 'geochang-prugio-34', 'imeun-kolon-35',
+    'okgye-epyeon-35', 'prugio-castle-a-32', 'songjeong-dongyang-42', 'songjeong-house-23',
+  ];
+  for (const slug of cases) {
+    const html = read(`portfolio/${slug}.html`);
+    const photos = links(html).filter(m => m[2].trim() === '전체 시공 사진 보기');
+    assert.deepEqual(photos.map(m => m[1]), ['#project-photos'], slug);
+    assert.equal(html.split('id="project-photos"').length, 2, slug);
+    assert.match(html, /<div class="do-detail-images" id="project-photos">\s*<button class="do-gallery-photo"/, slug);
+    assert.ok(!html.includes(`portfolio-detail.html?project=${slug}`), slug);
   }
 });
