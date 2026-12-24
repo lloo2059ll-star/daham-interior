@@ -143,3 +143,22 @@ test('full-photo links jump to the current project gallery without a legacy redi
     assert.ok(!html.includes(`portfolio-detail.html?project=${slug}`), slug);
   }
 });
+
+test('Gumi kitchen and bathroom comparisons connect the two four-week projects before the gallery', () => {
+  const cases = ['gangbyeon-kolon-34', 'samgu-trinity-36'];
+  for (const [i, slug] of cases.entries()) {
+    const html = read('portfolio/' + slug + '.html');
+    const intro = html.match(/<div class="do-case-context" id="kitchen-bath">([\s\S]*?)<\/div>\s*<div class="do-detail-images">/);
+    assert.ok(intro, slug);
+    assert.equal(html.split('id="kitchen-bath"').length, 2);
+    assert.ok(intro[1].includes(i === 0 ? 'ㄱ자' : 'ㄷ자'));
+    assert.match(intro[1], /유리 칸막이/);
+    assert.ok(html.includes('공사 기간 4주'));
+    const destinations = links(intro[1]).map(m => m[1]);
+    assert.ok(destinations.includes(cases[1-i] + '.html#kitchen-bath'));
+    assert.ok(destinations.includes('../gumi-apartment-interior.html#compare'));
+    for (const photo of ['kitchen.webp', 'bathroom.webp']) {
+      assert.ok(projects.findProject(slug).photos.includes('portfolio-assets/projects/' + slug + '/' + photo));
+    }
+  }
+});
