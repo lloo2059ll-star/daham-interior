@@ -14,7 +14,7 @@ test('homepage search snippet leads with the local service and shows real portfo
 
 test('high-impression pages use specific search titles and matching descriptions', () => {
   const prugio = read('portfolio/prugio-castle-a-32.html');
-  assert.match(prugio, /<title>구미 푸르지오캐슬 A단지 32평 리모델링 시공사례 \| 다함 인테리어<\/title>/);
+  assert.match(prugio, /<title>구미 송정동 푸르지오캐슬 A단지 32평 리모델링 시공사례 \| 다함 인테리어<\/title>/);
   assert.match(prugio, /<meta name="description" content="[^"]*거실·주방·욕실[^"]*공사 기간 4주[^"]*">/);
 
   const guide = read('gumi-apartment-interior.html');
@@ -35,7 +35,7 @@ test('Samgu 51 case gives the homepage a descriptive contextual route and a trut
   assert.match(samgu, /<a href="\.\.\/">구미 인테리어 시공사례 전체 보기<\/a>/);
 
   const sitemap = read('sitemap.xml');
-  assert.match(sitemap, /<loc>https:\/\/daham-interior\.com\/portfolio\/okgye-samgu-trinity-51\.html<\/loc><lastmod>2026-11-14<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/daham-interior\.com\/portfolio\/okgye-samgu-trinity-51\.html<\/loc><lastmod>2026-12-25<\/lastmod>/);
 });
 
 // The guide must provide static, accessible routes to the expanded verified cases.
