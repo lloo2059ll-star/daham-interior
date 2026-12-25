@@ -162,3 +162,25 @@ test('Gumi kitchen and bathroom comparisons connect the two four-week projects b
     }
   }
 });
+
+test('Gumi guide compares five 34-pyeong projects and keeps table, cards and photo sources aligned', () => {
+  const guide = read('gumi-apartment-interior.html');
+  const rows = [...guide.matchAll(/<tr><th scope="row"><a href="portfolio\/([^"]+)\.html">([^<]+)<\/a><\/th><td>(\d+)주<\/td>/g)];
+  const cards = [...guide.matchAll(/<article class="guide-project"><a href="portfolio\/([^"]+)\.html">([\s\S]*?)<\/article>/g)];
+  const slugs = rows.map(row => row[1]);
+  assert.deepEqual(slugs, projects.listProjects().map(p => p.slug).filter(slug => slugs.includes(slug)));
+  assert.equal(new Set(slugs).size, 12);
+  assert.deepEqual(cards.map(card => card[1]), slugs);
+  assert.ok(guide.includes('시공사례 12건') && !guide.includes('9곳'));
+  const sameArea = rows.filter(row => row[2].includes('34평'));
+  assert.equal(sameArea.length, 5);
+  assert.equal(new Set(sameArea.map(row => row[2])).size, 5);
+  for (const [, slug, label, weeks] of sameArea) {
+    const card = cards.find(c => c[1] === slug)[2];
+    const detail = read('portfolio/' + slug + '.html');
+    assert.ok(detail.includes('공사 기간 ' + weeks + '주'), slug);
+    assert.ok(card.includes('<h3>' + label + '</h3>') && card.includes('실제 공사 기간 ' + weeks + '주'), slug);
+    const photo = card.match(/<img src="([^"]+)"/)[1];
+    assert.ok(photo.startsWith('portfolio-assets/projects/' + slug + '/') && fs.existsSync(path.join(root,photo)), slug);
+  }
+});
