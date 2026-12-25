@@ -1,0 +1,104 @@
+/* The commercial project index uses the apartment estimate's list and card rhythm. */
+body.pmActive{background:#eff1f8}
+#projectBoard{--pmInk:#20283a;--pmLine:#e7eaf1;--pmMuted:#747d90;--pmPurple:#6f5be7;color:var(--pmInk);font-size:14px;line-height:1.42;min-height:100dvh}
+#projectBoard button,#projectBoard a{font-size:12px;line-height:1.4;letter-spacing:-.025em}
+.pmToolbar,.pmTools,.pmLinks,.pmHead,.pc-foot,.pmBottom{display:flex;align-items:center}
+.pmToolbar{background:white;border-bottom:1px solid #e8ebf0;position:sticky;top:0;z-index:6;padding:8px 18px;min-height:53px;gap:13px}
+.pmBrand{font:900 15px/1.25 Arial,sans-serif;letter-spacing:.18em;color:#18223b}
+#projectBoard .pmHome{border:1px solid #dfe2e8;padding:3px 10px;color:#566072;border-radius:3px;font-size:11px}
+#pmRefresh{background:transparent;border:0;color:#a3aabc;padding:5px}
+#pmRefresh:hover{color:var(--pmPurple)}
+#pmRefresh:disabled{opacity:.55}
+.pmTools{gap:8px;margin-left:auto}
+.pmTools button{color:#4d566a;border:1px solid var(--pmLine);border-radius:10px;padding:9px 13px;font-weight:700}
+.pmQuick{padding:8px 10px;color:#525b72;font-weight:600}
+.pmQuick:hover,.pmHome:hover{color:var(--pmPurple);background:#f7f6ff}
+#projectBoard .pmNew{background:var(--pmPurple);color:white;border-color:var(--pmPurple)}
+#projectBoard .pmNew:hover{background:#5d4ad5}
+.pmPage{max-width:1480px;margin:auto;padding:36px 34px 80px}
+.pmHead{justify-content:space-between;gap:10px;margin-bottom:28px}
+#pmTitle{font-size:30px;font-weight:800;letter-spacing:-.045em;color:var(--pmInk);margin:0;line-height:1.26}
+#pmCount{font-size:12px;color:#747d90;margin-top:7px}
+.pmLinks{gap:12px}
+.pmLinks button{padding:6px 15px;border-radius:8px}
+#projectBoard .pmOutline{color:#237135;border-color:#388548;background:white;font-weight:650}
+#projectBoard .pmOutline:hover{background:#f2fff5}
+#pmCompleted{color:#52607a;border:none;background:none;padding:7px 4px}
+#pmCompleted:hover{color:#4332ba}
+#pmDraft,#pmMessage,.pmEmpty{color:#56617c;background:#fff;border:1px solid var(--pmLine);border-radius:12px;padding:15px 19px;margin-bottom:20px}
+#pmMessage{font-size:14px}
+#pmDraft{display:flex;gap:12px;justify-content:space-between;width:100%;white-space:normal;text-align:left}
+#pmDraft strong{color:#5d49ca;white-space:nowrap}
+.pmEmpty{padding:52px 20px;text-align:center;color:#697288}
+.pmEmpty h2{color:var(--pmInk);font-size:17px;margin-bottom:7px}
+.pmGroup{margin:0 0 28px}
+[data-stage="estimate"]{--phase:#cd500b;--tint:#fff3ee}
+[data-stage="contracted"]{--phase:#297136;--tint:#e8f5e9}
+[data-stage="construction"]{--phase:#b86608;--tint:#fff6df}
+[data-stage="completed"]{--phase:#1565c0;--tint:#e4f1ff}
+#projectBoard .pmToggle{display:flex;gap:12px;align-items:center;justify-content:flex-start;background:none;border:none;padding:0;width:100%;margin:0 0 14px;color:var(--phase);letter-spacing:.1em;font-size:11px;font-weight:800}
+.pmToggle:before{content:'';height:1px;background:currentColor;opacity:.17;flex:1;order:1}
+.pmToggle:hover:before{opacity:.4}
+.pmToggle span{order:2;letter-spacing:0;background:var(--tint);font-weight:750;font-size:11px;border-radius:18px;padding:2px 9px}
+.pmToggle:after{content:'▲';font-size:9px;order:3;transition:transform .15s}
+.pmToggle[aria-expanded=false]:after{transform:rotate(180deg)}
+.proj-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.proj-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;cursor:pointer;background:white;padding:22px;border-radius:18px;border:1px solid var(--pmLine);box-shadow:0 8px 28px rgba(31,42,68,.05);transition:transform .15s,box-shadow .15s}
+.proj-card:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--pmPurple)}
+.proj-card:hover{box-shadow:0 14px 34px rgba(31,42,68,.09);transform:translateY(-3px)}
+#projectBoard .pcOpen{display:block;position:static;padding:0;width:100%;border:none;background:none;color:inherit;text-align:left;white-space:normal}
+.pcOpen:after{content:'';position:absolute;inset:0}
+.proj-card:focus-within{outline:2px solid var(--pmPurple);outline-offset:2px}
+.pcOpen span{display:block}
+.pc-name{font-size:17px;color:var(--pmInk);line-height:1.35;letter-spacing:-.035em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-addr{font-size:12px;margin-top:6px;color:var(--pmMuted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-total{font-size:23px;color:var(--pmInk);line-height:1.3;letter-spacing:-.01em;margin-top:20px;font-weight:800;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pc-date{color:var(--pmMuted);font-size:11px;font-weight:400;margin-top:6px}
+.pc-foot{gap:7px;margin-top:20px;border-top:1px solid var(--pmLine);padding-top:16px;pointer-events:none}
+.pc-foot>*{pointer-events:auto;position:relative}
+.pc-status-sel{width:auto;height:auto;appearance:none;cursor:pointer;border:1px solid var(--tint);border-radius:20px;background:var(--tint);color:var(--phase);font-family:inherit;font-size:11px;line-height:1.4;font-weight:800;text-align:center;text-align-last:center;padding:5px 10px;min-width:61px;margin-right:auto}
+.pc-status-sel:hover{border-color:var(--phase)}
+.pc-status-sel option{color:#20283a;background:white}
+#projectBoard .pc-foot button{font-size:11px;padding:4px 10px;font-weight:550;border:1px solid #dcdfe6;border-radius:9px;color:#5d6472}
+#projectBoard .pc-foot .pcDelete{border-color:#ea5555;color:#d02b2b}
+#projectBoard .pc-foot .pcDelete:hover{background:#fff0f0}
+.pmBottom{justify-content:center;gap:16px;flex-wrap:wrap;margin-top:25px}
+#projectBoard .pmBottom>*{border:none;background:none;font-weight:500;padding:6px 1px;color:#667189}
+#projectBoard .pmBottom>*:hover{color:#5742c8}
+.pmRecovery h3{margin:16px 0 8px}
+.pmRecovery h3:first-child{margin-top:0}
+.pmRecovery p,.pmRecovery small{color:var(--mute);font-size:13px}
+.pmRecovery .recoverItem{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;gap:14px}
+.pmRecovery .recoverItem strong{font-size:15px}
+.pmRecovery small{display:block;margin-top:3px}
+.pmRecovery button{font-size:13px;color:#5143b7}
+.pmRecovery details{margin-top:20px;font-size:14px}
+.pmRecovery summary{font-weight:650;cursor:pointer}
+.pmFacts{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}.pmFacts .facts{margin:0}#editorPhase{padding:4px 9px;margin:0;min-width:68px;vertical-align:middle}
+#title[role=button]{cursor:pointer}
+#title[role=button]:hover{color:var(--af)}
+@media(max-width:1250px){.proj-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.pmPage{padding-inline:25px}}
+@media(max-width:940px){.proj-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pmPage{padding:25px 20px 60px}}
+@media(max-width:650px){
+ .pmToolbar{padding:9px 11px;gap:7px;flex-wrap:wrap}
+ .pmBrand{font-size:13px;letter-spacing:.1em}
+ #projectBoard .pmHome{font-size:11px;padding:4px 7px}
+ #pmRefresh{padding:4px 1px}
+ .pmTools{gap:5px}
+ #projectBoard .pmTools button{font-size:11px;padding:7px 9px}
+ #pmRecover svg{display:none}
+ #projectBoard .pmQuick{display:none}
+ .pmPage{padding:22px 15px 55px}
+ #pmTitle{font-size:23px}.pmHead{margin-bottom:22px}
+ .pmLinks{gap:6px}.pmLinks button{padding:6px 9px}
+ .proj-card{padding:19px 20px;border-radius:15px}
+ #projectBoard .pmToggle{font-size:12px;padding:4px 0;margin-bottom:9px}
+ .pc-status-sel,#projectBoard .pc-foot button{font-size:12px;min-height:32px;padding:5px 12px}
+ .pc-total{margin-top:14px}.pc-foot{margin-top:15px;padding-top:12px}
+ #pmDraft{font-size:12px;padding:11px 12px}
+ .pmBottom{gap:10px}
+}
+@media(min-width:651px){#projectBoard .pmBottom .pmMobileQuick{display:none}}
+@media(max-width:590px){.proj-cards{grid-template-columns:1fr;gap:12px}}
+@media(max-width:370px){#projectBoard .pmHome{padding-inline:4px}#pmRefresh svg{width:14px}.pmToolbar{gap:4px}.pmBrand{font-size:12px}#projectBoard .pmTools button{padding:7px 6px}.pmLinks .pmOutline{display:none}}
+@media print{#projectBoard{display:none!important}body.pmActive #preview{display:none!important}body.pmActive{background:#fff}}

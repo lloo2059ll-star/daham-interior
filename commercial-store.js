@@ -94,33 +94,97 @@
       settingsVersion = await write(settingsKey,next,settingsVersion);
       try { localStorage.setItem(settingsKey,JSON.stringify(next)); } catch {}
     }
-    async function save(id, quote, total, revision) {
-      if (!quote?.name?.trim() || !Array.isArray(quote.rows) || !Number.isSafeInteger(total) || total < 0) throw Error('현장명과 견적 금액을 확인하세요.');
-      return write(quoteKey(id),{format:2,quote,total},revision);
-    }
+    // A project is never removed from the database by the dashboard. The editor uses
+    // the last server revision so an old tab cannot reopen or overwrite an archived row.
+    const phases = ['estimate','contracted','construction','completed'];
+    const stage = s => phases.includes(s) ? s : 'estimate';
+    const archivePrefix = 'daham-commercial-board-v1:legacy:';
     function decode(row) {
       const data = JSON.parse(row.value);
-      if (data.format !== 2 || data.quote.version !== 1 || !Array.isArray(data.quote.rows)) throw Error('견적 형식을 확인하세요.');
+      if (data.format !== 2 || data.quote?.version !== 1 || !Array.isArray(data.quote.rows)) throw Error('견적 형식을 확인하세요.');
       return {...data,revision:row.updated_at};
     }
-    async function open(id) {
+    function stale() {
+      const error = Error('다른 곳에서 수정된 견적입니다. 목록을 다시 불러와 주세요.');
+      error.conflict = true;
+      throw error;
+    }
+    async function load(id,expected) {
       const row = await read(quoteKey(id));
-      if (!row) throw Error('견적을 찾을 수 없습니다. 목록을 다시 확인하세요.');
+      if (!row || expected && expected !== row.updated_at) stale();
       return decode(row);
     }
-    async function list(offset=0) {
-      const {data,error} = await table().select('key,value,updated_at').like('key',quotePrefix+'%')
-        .order('updated_at',{ascending:false}).order('key').range(offset,offset+24);
-      if (error) throw Error('상가 견적 목록을 불러올 수 없습니다.');
-      return (data || []).map(row => {
+    async function save(id,quote,total,revision) {
+      if (typeof quote?.name !== 'string' || !Array.isArray(quote.rows) || !Number.isSafeInteger(total) || total < 0) throw Error('현장명과 견적 금액을 확인하세요.');
+      const previous = revision ? await load(id,revision) : null;
+      if (previous?.deletedAt) stale();
+      const record = {format:2,quote,total};
+      if (previous) {
+        // Keep exactly one previous version, without nesting older versions.
+        const before = previous.quote;
+        const changed = JSON.stringify({...before,stage:undefined}) !== JSON.stringify({...quote,stage:undefined});
+        record.backup = changed && (before.name || before.rows.length)
+          ? {quote:before,total:previous.total,revision:previous.revision} : previous.backup;
+      }
+      return write(quoteKey(id),record,revision);
+    }
+    async function open(id) {
+      const record = await load(id);
+      if (record.deletedAt) throw Error('삭제된 견적은 이전 데이터 복구에서 복구해 주세요.');
+      return record;
+    }
+    async function scan(prefix) {
+      const result = [];
+      for (let offset=0;;offset+=50) {
+        const {data,error} = await table().select('key,value,updated_at').like('key',prefix+'%')
+          .order('key').range(offset,offset+49);
+        if (error) throw Error('상가 견적 목록을 불러올 수 없습니다.');
+        const batch = data || [];
+        result.push(...batch);
+        if (batch.length < 50) return result;
+      }
+    }
+    async function projects() {
+      const [rows,metadata,old] = await Promise.all([
+        scan(quotePrefix),scan(archivePrefix),global.DahamCommercialLegacy.list(read)
+      ]);
+      const extra = new Map(metadata.map(row=>[row.key.slice(archivePrefix.length),row]));
+      const cards = [];
+      for (const row of rows) {
         const id = row.key.slice(quotePrefix.length);
         try {
-          const {total,quote,revision} = decode(row);
-          return {id,total,revision,name:quote.name,client:quote.client,area:quote.area};
-        } catch { return {id,invalid:true}; }
-      });
+          quoteKey(id);
+          const {total,quote,revision,deletedAt,backup} = decode(row);
+          cards.push({id,total,revision,name:quote.name,address:quote.address,client:quote.client,area:quote.area,
+            date:quote.date,stage:stage(quote.stage),deletedAt,backupDate:backup?.revision,backupTotal:backup?.total});
+        } catch { cards.push({id,invalid:true}); }
+      }
+      for (const entry of old) {
+        const meta = extra.get(entry.id);
+        const data = meta ? JSON.parse(meta.value) : {};
+        const revision = Date.parse(meta?.updated_at)>(Date.parse(entry.revision)||0) ? meta.updated_at : entry.revision;
+        cards.push({...entry,legacy:true,revision,metaRevision:meta?.updated_at,stage:stage(data.stage||entry.stage),deletedAt:data.deletedAt});
+      }
+      return cards.sort((a,b)=>(Date.parse(b.revision)||0)-(Date.parse(a.revision)||0));
     }
-    return {userId:user.id,catalog,baseCatalog,quick,canManage,saveRates,list,open,save};
+    async function changeCard(card,action,value) {
+      if (card.invalid || !['stage','remove','restore'].includes(action) ||
+          action==='stage' && !phases.includes(value) || Boolean(card.deletedAt)!==(action==='restore')) {
+        throw Error('프로젝트 상태를 확인하세요.');
+      }
+      const nextStage = action==='stage' ? value : stage(card.stage);
+      const deletedAt = action==='remove' ? new Date().toISOString() : null;
+      if (card.legacy) {
+        if (!global.DahamCommercialLegacy.validId(card.id)) throw Error('이전 견적 번호를 확인하세요.');
+        // Old estimates retain their original snapshot, totals and index.
+        return write(archivePrefix+card.id,{stage:nextStage,deletedAt},card.metaRevision);
+      }
+      const {revision,...record} = await load(card.id,card.revision);
+      record.quote.stage=nextStage;
+      record.deletedAt=deletedAt;
+      return write(quoteKey(card.id),record,revision);
+    }
+    return {userId:user.id,catalog,baseCatalog,quick,canManage,saveRates,projects,changeCard,open,save};
   }
   global.DahamCommercialStore = {ready:connect()};
 })(window);

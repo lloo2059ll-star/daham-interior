@@ -28,7 +28,7 @@ const methodName=r=>({wood:'현장 목공',team:'가구팀 제작',bundle:'일�
 const key='daham-commercial-working-v2:'+store.userId;
 let state,closed=new Set(),timer;
 function notify(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3700)}
-function blank(){return {version:1,name:'',client:'',contact:'',address:'',area:0,height:2600,rate:15,date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date()),start:'',end:'',memo:'',rows:[],notes:[],example:false}}
+function blank(){return {version:1,stage:'estimate',name:'',client:'',contact:'',address:'',area:0,height:2600,rate:15,date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date()),start:'',end:'',memo:'',rows:[],notes:[],example:false}}
 function item(id,qty=1,extra={}){const d=cat.get(id);return {id,uid:uid(),group:d.group,name:d.name,unit:d.unit,qty,labor:d.labor,material:d.material,desc:d.desc,method:d.alt?'team':'',mode:'direct',count:1,...extra}}
 // Keep internal measurement, linking and furniture groups when an old estimate is loaded.
 const priorTradeNames={
@@ -109,7 +109,7 @@ function parseDoc(o,transfer=false){
  if(!o||(!transfer&&o.version!==1)||!Array.isArray(o.rows)||o.rows.length>600)throw Error();
  const doc=blank(),str=(s,n=300)=>String(s??'').slice(0,n),num=(n,max=1e9)=>{if(!Number.isFinite(n)||n<0||n>max)throw Error();return n};
  for(let k of ['name','client','contact','address','date','start','end','memo'])doc[k]=str(o[k],k==='memo'?1500:250);
- doc.date=doc.date||blank().date;doc.area=num(o.area??0,10000);doc.rate=num(o.rate??15,100);doc.height=num(o.height??2600,30000)||2600;doc.example=o.example===true;doc.surfaceExample=!!o.surfaceExample;
+ doc.stage=phaseOf(o.stage);doc.date=doc.date||blank().date;doc.area=num(o.area??0,10000);doc.rate=num(o.rate??15,100);doc.height=num(o.height??2600,30000)||2600;doc.example=o.example===true;doc.surfaceExample=!!o.surfaceExample;
  doc.notes=Array.isArray(o.notes)?o.notes.slice(0,100).map(s=>str(s)):[];
  const ids=new Set();
  for(const r of o.rows){
@@ -196,6 +196,7 @@ function persist(){
 }
 function init(){
  state=blank();
+ const transfer=location.hash==='#transfer';
  try {
   const old=JSON.parse(sessionStorage.getItem(key));
   if(old?.quote){
@@ -212,23 +213,24 @@ function init(){
    const data=JSON.parse(sessionStorage.getItem(transferKey));
    if(data&&overwrite()){
     const next=parseDoc(data,true);
-    project=freshProject();state=next;cacheDraft();
+    project=freshProject();project.dirty=true;state=next;cacheDraft();
     status('가견적 가져옴 · ERP 저장 전');
     notify('문장 가견적에서 '+state.rows.length+'개 항목을 가져왔습니다.');
    }
    sessionStorage.removeItem(transferKey);
   }catch{notify('가견적을 옮기지 못했습니다. 기존 내역을 유지합니다.')}
-  history.replaceState(null,'',location.pathname);
+  history.replaceState(null,'',location.pathname+'#edit');
  }
- render();
+ if(transfer||location.hash==='#edit'){showEditor(false);render()}
+ else showBoard();
 }
-async function saveERP(manual=true){
+let saving=null;
+function saveERP(manual=true){
+ if(!saving)saving=commitERP(manual).finally(()=>{saving=null});
+ return saving;
+}
+async function commitERP(manual){
  if(project.busy)return;
- if(!state.name.trim()){
-  if(manual){notify('현장명을 입력한 뒤 저장해 주세요.');$('project').click()}
-  return;
- }
- if(!state.rows.length&&!project.id){if(manual)notify('견적 항목을 입력해 주세요.');return}
  if(project.conflict){
   if(!manual||!confirm('다른 직원이 수정한 원본을 유지하고 별도 견적으로 저장할까요?'))return;
   project=freshProject();project.dirty=true;cacheDraft();
@@ -261,41 +263,220 @@ function overwrite(){
  return !project.dirty||confirm('ERP에 저장하지 않은 수정 내용이 있습니다. 현재 내용을 바꿀까요?');
 }
 function reset(next, record=null){
+ showEditor();
  clearTimeout(pendingSave);clearFilter();closed.clear();
  project=freshProject();
  if(record){project.id=record.id;project.revision=record.revision}
- state=next;cacheDraft();render();window.scrollTo(0,0);
+ state=next;project.dirty=!record&&!state.example&&!!(state.name||state.rows.length);cacheDraft();render();window.scrollTo(0,0);
  status(record?'저장된 견적 · 변경 시 자동 저장':state.example?'예시 · ERP 저장 전':state.rows.length?'파일 불러옴 · ERP 저장 전':'새 견적 · 현장 정보를 입력하세요');
 }
-async function viewList(offset=0){
- modal('상가 견적 목록','<div class="records"><a class="older" href="estimate-commercial.html?legacy=1">이전 양식 견적 보기 (16개 공정) ›</a><div id="savedRows">견적을 불러오는 중입니다.</div></div>');
- const box=$('savedRows');
- try{
-  const rows=await store.list(offset);
-  if(!box.isConnected)return;
-  box.innerHTML=rows.map((r,i)=>r.invalid?'<p>형식을 확인할 수 없는 견적</p>':
-   `<button type="button" data-open-record="${i}"><span><strong>${esc(r.name)}</strong><small>${[r.client,r.area?fmt(r.area)+'평':'',new Date(r.revision).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'})].filter(Boolean).map(esc).join(' · ')}</small></span><b>${fmt(r.total)}원</b></button>`).join('')||
-   '<p>'+(offset?'마지막 페이지입니다.':'새 양식으로 저장한 견적이 없습니다.')+'</p>';
-  if(offset||rows.length===25)box.insertAdjacentHTML('beforeend','<div class="flex">'+(offset?'<button data-page="-25">이전</button>':'<span></span>')+(rows.length===25?'<button data-page="25">다음</button>':'')+'</div>');
-  box.onclick=async e=>{
-   const btn=e.target.closest('button');if(!btn||box.inert)return;
-   if(btn.dataset.page)return viewList(offset+Number(btn.dataset.page));
-   const selected=rows[Number(btn.dataset.openRecord)];
-   if(!selected||!overwrite())return;
-   box.inert=true;
-   try{
-    const record=await store.open(selected.id);
-    const next=parseDoc(record.quote);
-    if(!box.isConnected||!dialog.open)return;
-    dialog.close();reset(next,{id:selected.id,revision:record.revision});
-    if(budget().total!==record.total)notify('저장 금액과 산출 금액이 다릅니다. 수량과 단가를 확인하세요.');
-   }catch{if(dialog.open){const msg=document.createElement('p');msg.textContent='견적을 열 수 없습니다. 다시 시도해 주세요.';box.prepend(msg)}}
-   finally{box.inert=false}
-  };
- }catch{box.textContent='새 견적 목록을 불러오지 못했습니다. 로그인과 연결 상태를 확인해 주세요.'}
+// Project management is the commercial landing screen. Keep old and current
+// estimates together here but send edits to the calculator that produced them.
+const phaseLabels={estimate:'견적중',contracted:'계약완료',construction:'시공중',completed:'시공완료'};
+const groupTitles={estimate:'계약 전',contracted:'계약 완료',construction:'시공중',completed:'시공완료'};
+const board=$('projectBoard'), folded=new Set();
+let projects=[],completedOnly=location.hash==='#completed'||new URLSearchParams(location.search).get('view')==='completed';
+let generation=0, busyCard=false, readyBoard=false;
+const phaseOf=s=>Object.hasOwn(phaseLabels,s)?s:'estimate';
+const phaseOptions=s=>Object.entries(phaseLabels).map(([k,name])=>opt(k,name,phaseOf(s))).join('');
+const cardName=p=>p.name||p.address||'주소 미입력';
+const won=n=>n>0?'₩ '+fmt(n):'—';
+function dayText(value){
+ const date=new Date(value);
+ return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(date):'—';
 }
+function relativeTime(value){
+ const elapsed=(Date.now()-Date.parse(value))/60000;
+ if(!Number.isFinite(elapsed))return '';
+ const text=elapsed<1?'방금 전':elapsed<60?Math.floor(elapsed)+'분 전':elapsed<1440?Math.floor(elapsed/60)+'시간 전':Math.floor(elapsed/1440)+'일 전';
+ return ' · 수정 '+text;
+}
+function cardHtml(card){
+ const name=esc(cardName(card)),stage=phaseOf(card.stage);
+ return `<article class="proj-card" data-record="${projects.indexOf(card)}" data-stage="${stage}">
+  <button class="pcOpen" title="${name}" aria-label="${name} 견적 열기">
+   <span class="pc-name">${name}</span><span class="pc-addr">${esc(card.client||'고객명 미입력')}</span>
+   <span class="pc-total">${won(card.total)}</span>
+   <span class="pc-date">${esc(card.date||dayText(card.revision))}${relativeTime(card.revision)}</span>
+  </button>
+  <div class="pc-foot">
+   <select class="pc-status-sel" aria-label="${name} 진행 상태">${phaseOptions(stage)}</select>
+   <button class="pcEdit" aria-label="${name} 편집">편집</button>
+   <button class="pcDelete" aria-label="${name} 삭제">삭제</button>
+  </div>
+ </article>`;
+}
+function showDraft(){
+ const active=project.dirty||(!project.revision&&!!(state.rows.length||state.name));
+ $('pmDraft').hidden=!active;
+ $('pmDraft').firstElementChild.textContent='임시 저장 · '+(state.name||state.address||'현장명 미입력');
+}
+function paintBoard(){
+ const visible=projects.filter(c=>!c.invalid&&!c.deletedAt);
+ const n=visible.filter(c=>c.stage==='completed').length;
+ const cards=visible.filter(c=>(c.stage==='completed')===completedOnly);
+ $('pmTitle').textContent=completedOnly?'준공 현장':'프로젝트 관리';
+ $('pmCount').textContent='총 '+cards.length+'건';
+ $('pmCompleted').hidden=!completedOnly&&!n;
+ $('pmCompleted').textContent=completedOnly?'← 프로젝트 관리':'준공 현장 '+n+'건';
+ $('pmGroups').innerHTML=Object.keys(phaseLabels).map(id=>{
+  const list=cards.filter(c=>c.stage===id);
+  if(!list.length)return '';
+  return `<section class="pmGroup" data-stage="${id}">
+   <button class="pmToggle" aria-expanded="${!folded.has(id)}" aria-controls="pm-${id}">${groupTitles[id]}<span>${list.length}건</span></button>
+   <div class="proj-cards" id="pm-${id}" ${folded.has(id)?'hidden':''}>${list.map(cardHtml).join('')}</div>
+  </section>`
+ }).join('')|| (completedOnly?'<div class="pmEmpty"><h2>시공완료 프로젝트가 없습니다</h2></div>':
+  '<div class="pmEmpty"><h2>등록된 상가 프로젝트가 없습니다</h2>새 프로젝트를 선택하거나 저장한 견적 파일을 불러오세요.</div>');
+ const unavailable=projects.filter(c=>c.invalid).length;
+ $('pmMessage').hidden=!unavailable;
+ $('pmMessage').textContent=unavailable?'불러오지 못한 이전 견적 '+unavailable+'건이 있습니다. 이전 양식 견적 목록을 확인하세요.':'';
+ showDraft();
+}
+async function refreshBoard(){
+ const token=++generation;
+ $('pmRefresh').disabled=true;$('pmRecover').disabled=true;
+ try{
+  const records=await store.projects();
+  if(token!==generation)return;
+  projects=records;readyBoard=true;paintBoard();
+ }catch{
+  if(token!==generation)return;
+  if(!readyBoard)$('pmCount').textContent='목록 연결 실패';
+  $('pmMessage').textContent='목록을 갱신하지 못했습니다. 인터넷 연결을 확인한 뒤 상단 구름 버튼을 눌러 다시 시도하세요.';
+  $('pmMessage').hidden=false;
+ }finally{
+  if(token===generation){$('pmRefresh').disabled=false;$('pmRecover').disabled=!readyBoard}
+ }
+}
+function showEditor(push=true){
+ generation++;document.body.classList.remove('pmActive');
+ board.hidden=true;$('workspace').hidden=false;$('preview').hidden=true;
+ if(push&&location.hash!=='#edit')history.pushState(null,'',location.pathname+'#edit');
+ window.scrollTo(0,0);
+}
+async function showBoard(){
+ if(busyCard)return;
+ clearTimeout(pendingSave);
+ if(saving)await saving;
+ if(project.dirty&&project.revision&&!project.conflict)await saveERP(false);
+ clearTimeout(pendingSave);
+ if(dialog.open)dialog.close();
+ $('workspace').hidden=true;$('preview').hidden=true;board.hidden=false;
+ document.body.classList.add('pmActive');
+ history.replaceState(null,'',location.pathname+(completedOnly?'#completed':''));
+ showDraft();window.scrollTo(0,0);await refreshBoard();
+}
+async function startNew(){
+ if(saving)await saving;
+ if(busyCard||!overwrite())return;
+ completedOnly=false;reset(blank());project.dirty=true;cacheDraft();
+ await saveERP(false);
+}
+async function openCard(card){
+ if(card.legacy){
+  location.href='estimate-commercial.html?legacy=1&project='+encodeURIComponent(card.id);
+  return;
+ }
+ if(!overwrite())return;
+ const record=await store.open(card.id);
+ const next=parseDoc(record.quote);
+ reset(next,{id:card.id,revision:record.revision});
+ if(budget().total!==record.total)notify('저장 금액과 산출 금액이 다릅니다. 수량과 단가를 확인하세요.');
+}
+async function modifyCard(card,action,value){
+ if(action==='remove'&&!confirm('“'+cardName(card)+'” 프로젝트를 삭제할까요?\n이전 데이터 복구에서 다시 가져올 수 있습니다.'))return false;
+ if(action==='stage'&&value==='completed'&&!confirm('시공완료로 변경하고 준공 현장 목록으로 옮길까요?'))return false;
+ const rev=await store.changeCard(card,action,value);
+ if(!card.legacy&&project.id===card.id&&!project.dirty){
+  if(action==='remove'||project.revision!==card.revision){state=blank();project=freshProject()}
+  else{project.revision=rev;state.stage=action==='stage'?value:card.stage}
+  cacheDraft();
+ }
+ if(action==='stage')folded.delete(value);
+ if(action==='restore'){completedOnly=card.stage==='completed';folded.delete(card.stage);history.replaceState(null,'',location.pathname+(completedOnly?'#completed':''))}
+ notify(action==='remove'?'삭제했습니다. 이전 데이터 복구에서 되돌릴 수 있습니다.':action==='restore'?'프로젝트를 복구했습니다.':'진행 상태를 변경했습니다.');
+ await refreshBoard();
+ return true;
+}
+async function withBoardLock(fn){
+ if(busyCard)return;
+ busyCard=true;board.inert=true;
+ try{await fn()}catch(err){
+  if(dialog.open)dialog.close();
+  notify(err.message||'프로젝트를 불러오지 못했습니다.');
+  if(!board.hidden)await refreshBoard();
+ }finally{board.inert=false;busyCard=false}
+}
+$('pmGroups').onclick=e=>{
+ const toggle=e.target.closest('.pmToggle');
+ if(toggle){
+  const id=toggle.parentElement.dataset.stage;
+  if(folded.has(id))folded.delete(id);else folded.add(id);
+  toggle.setAttribute('aria-expanded',String(!folded.has(id)));$('pm-'+id).hidden=folded.has(id);return;
+ }
+ const el=e.target.closest('.proj-card');
+ if(!el||e.target.closest('select'))return;
+ const card=projects[Number(el.dataset.record)];
+ if(!card)return;
+ const remove=!!e.target.closest('.pcDelete');
+ withBoardLock(()=>remove?modifyCard(card,'remove'):openCard(card));
+};
+$('pmGroups').onchange=e=>{
+ const el=e.target.closest('select');if(!el)return;
+ const card=projects[Number(el.closest('.proj-card').dataset.record)],value=el.value;
+ if(!card)return;
+ el.value=card.stage;
+ if(value!==card.stage)withBoardLock(()=>modifyCard(card,'stage',value));
+};
+function recoverProjects(){
+ const row=(p,prev)=>`<div class="recoverItem"><div><strong>${esc(cardName(p))}</strong>
+ <small>${esc(dayText(prev?p.backupDate:p.deletedAt))} · ${won(prev?p.backupTotal:p.total)} · ${esc(p.client||'고객명 미입력')}</small></div>
+ <button data-recover="${projects.indexOf(p)}">${prev?'사본 열기':'복구'}</button></div>`;
+ const trash=projects.filter(c=>!c.invalid&&c.deletedAt);
+ const versions=projects.filter(c=>!c.invalid&&!c.deletedAt&&c.backupDate);
+ modal('이전 데이터 복구',`<div class="pmRecovery"><h3>삭제한 프로젝트 ${trash.length}건</h3>
+ ${trash.length?trash.map(c=>row(c,false)).join(''):'<p>삭제한 프로젝트가 없습니다.</p>'}
+ ${versions.length?'<details><summary>직전 저장본 '+versions.length+'건</summary><p>직전 저장본을 사본으로 엽니다. ERP 저장을 누르면 새 프로젝트로 등록됩니다.</p>'+versions.map(c=>row(c,true)).join('')+'</details>':''}
+ <div class="dialogFoot"><button id="pmImportBackup">파일 불러오기</button><button id="pmDismiss">닫기</button></div></div>`);
+ $('pmImportBackup').onclick=()=>{dialog.close();$('restore').click()};
+ $('pmDismiss').onclick=()=>dialog.close();
+ body.querySelector('.pmRecovery').onclick=e=>{
+  const btn=e.target.closest('[data-recover]');if(!btn)return;
+  const card=projects[Number(btn.dataset.recover)];
+  withBoardLock(async()=>{
+   if(card.deletedAt){
+    dialog.close();await modifyCard(card,'restore');return;
+   }
+   if(!overwrite())return;
+   const record=await store.open(card.id);
+   if(!record.backup||record.backup.revision!==card.backupDate)throw Error('직전 저장본이 바뀌었습니다. 다시 선택하세요.');
+   const next=parseDoc(record.backup.quote);
+   next.name=(next.name||'상가 견적')+' (복구본)';next.stage='estimate';
+   dialog.close();reset(next);persist();
+  });
+ };
+}
+$('pmRecover').onclick=recoverProjects;
+$('pmRefresh').onclick=refreshBoard;
+$('pmCompleted').onclick=()=>{completedOnly=!completedOnly;history.replaceState(null,'',location.pathname+(completedOnly?'#completed':''));paintBoard();window.scrollTo(0,0)};
+$('pmDraft').onclick=()=>{showEditor();render()};
+$('pmImport').onclick=()=>$('restore').click();
+for(const btn of board.querySelectorAll('[data-create-project]'))btn.onclick=startNew;
 $('erpSave').onclick=()=>saveERP();
-$('erpList').onclick=()=>viewList();
+$('erpList').onclick=()=>showBoard();
+$('editorPhase').onchange=e=>{
+ const stage=phaseOf(e.target.value);
+ if(stage==='completed'&&!confirm('이 프로젝트를 준공 현장 목록으로 옮길까요?')){e.target.value=phaseOf(state.stage);return}
+ state.stage=stage;e.target.dataset.stage=stage;persist();
+};
+$('title').onclick=()=>$('project').click();
+$('title').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('project').click()}};
+window.addEventListener('popstate',()=>{
+ if(location.hash==='#edit'&&(!project.id||!projects.some(c=>c.id===project.id&&c.deletedAt))){showEditor(false);render()}
+ else {completedOnly=location.hash==='#completed';showBoard()}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!board.hidden)refreshBoard()});
 
 function showAmounts(b){
  watchSurface(b);
@@ -409,6 +590,7 @@ function syncTotals(b){
 }
 function render(){
  const b=budget();
+ $('editorPhase').innerHTML=phaseOptions(state.stage);$('editorPhase').dataset.stage=phaseOf(state.stage);
  $('title').textContent=state.name||'현장명을 입력하세요';$('badge').textContent=state.example?(state.surfaceExample?'25평 마감 예시':'25평 미용실 예시'):'';
  $('facts').innerHTML=[['견적일',state.date],['전용면적',state.area?fmt(state.area)+'평 ('+fmt(+(state.area*3.3058).toFixed(2))+'㎡)':'미입력'],['층고',fmt(state.height)+'mm'],['고객',state.client],['주소',state.address]].filter(x=>x[1]).map(([k,v])=>`<span>${k}<b>${esc(v)}</b></span>`).join('');
  $('surfaceExample').textContent=state.example&&state.surfaceExample?'전체 공사 예시 보기':'마감 예시 보기';$('rate').value=state.rate;
@@ -772,11 +954,11 @@ $('customer').onclick=()=>{
  scrollPos=scrollY;$('paper').classList.toggle('compactQuote',b.act.length<=8);$('paper').innerHTML=previewHtml(b);$('workspace').hidden=true;$('preview').hidden=false;window.scrollTo(0,0)
 };
 $('back').onclick=()=>{$('workspace').hidden=false;$('preview').hidden=true;window.scrollTo(0,scrollPos);$('paper').innerHTML=''};
-window.addEventListener('beforeprint',()=>{$('paper').classList.toggle('compactQuote',budget().act.length<=8);$('paper').innerHTML=previewHtml(budget())});
+window.addEventListener('beforeprint',()=>{if(!board.hidden)return;$('paper').classList.toggle('compactQuote',budget().act.length<=8);$('paper').innerHTML=previewHtml(budget())});
 $('print').onclick=()=>window.print();
 $('surfaceExample').onclick=()=>{if(overwrite())reset(state.example&&state.surfaceExample?demo():sampleSurfaces())};
 $('sample').onclick=$('sample2').onclick=()=>{if(overwrite())reset(demo())};
-$('new').onclick=()=>{if(overwrite()){reset(blank());$('project').click()}};
+$('new').onclick=startNew;
 $('save').onclick=()=>{
  const data=JSON.stringify(state,null,2);
  const url=URL.createObjectURL(new Blob([data],{type:'application/json;charset=utf-8'}));
@@ -792,12 +974,12 @@ $('import').onchange=async e=>{
  catch{notify('상가 상세 견적서에서 저장한 JSON 파일을 선택하세요.')}
 };
 $('startup').hidden=true;
-$('workspace').hidden=false;
 init();
 
 }
 function showLoadError(){
  document.getElementById('workspace').hidden=true;
+ document.getElementById('projectBoard').hidden=true;
  const panel=document.getElementById('startup');
  panel.hidden=false;
  panel.querySelector('p').textContent='상가 단가표를 열지 못했습니다. 로그인과 인터넷 연결을 확인한 후 다시 시도해 주세요.';
