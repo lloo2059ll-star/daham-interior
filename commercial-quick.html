@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; form-action 'none'; base-uri 'none'">
+<title>다함 인테리어 | 문장으로 상가 가견적</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="auth.js"></script><script src="commercial-estimate-domain.js"></script><script src="commercial-store.js?v=20261226a"></script>
+<style>
+:root{--ink:#162746;--vio:#5836cf;--lilac:#f3f0ff;--line:#dce3ed;--soft:#f4f7fb;--gray:#51637d;--green:#126653;--amber:#8b470b;--sand:#fff6e5}
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:var(--ink);font:16px/1.55 "Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1270px;padding:0 26px;margin:auto}.flex{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.head{min-height:67px;padding-block:12px}.brand{font:bold 23px/1 Arial;letter-spacing:.1em}.brand:before{content:"";display:inline-block;width:12px;height:12px;border:5px solid var(--vio);border-radius:1px 14px 14px 1px;vertical-align:-2px;margin-right:8px}.sub{font-size:14px;font-weight:600;color:var(--gray);padding-left:15px;border-left:1px solid var(--line)}
+h1,h2,p,h3{margin:0}h1{font-size:1.72rem;letter-spacing:-.06em;line-height:1.35}h2{font-size:1.12rem;line-height:1.45}p,small{font-size:14px;color:var(--gray)}small{display:block;font-size:13px}
+button,textarea,input,select{color:inherit;font:inherit;letter-spacing:inherit;border:1px solid #ccd6e6;background:#fff;border-radius:7px;min-width:0}button,.link{font-size:14px;font-weight:600;padding:8px 14px;cursor:pointer}button:hover,.link:hover{color:var(--vio);border-color:var(--vio)}.link{color:var(--gray);text-decoration:none}.primary{color:white;background:var(--vio);border-color:var(--vio)}.primary:hover{color:#fff;background:#4424b0}button:focus-visible,textarea:focus,input:focus,select:focus{outline:3px solid #c4baff;border-color:var(--vio)}
+input,select{width:100%;padding:8px 10px;height:43px;font-size:16px;font-weight:600;color:var(--ink)}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#586882 50%),linear-gradient(135deg,#586882 50%,transparent 50%);background-position:calc(100% - 16px) 18px,calc(100% - 11px) 18px;background-size:5px 5px;background-repeat:no-repeat;padding-right:25px}input:invalid{background:#fff4ee;border-color:#b33928}
+textarea{display:block;width:100%;padding:14px 16px;resize:vertical;line-height:1.7;min-height:94px;background:#fbfbff;margin:13px 0 10px;font-size:17px;letter-spacing:-.025em}
+.intro{margin:23px 0 16px;align-items:baseline}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:19px 21px;min-width:0}.entry{border-top:3px solid var(--vio)}
+.badge{font-size:13px;border-radius:5px;font-weight:650;padding:4px 8px;background:var(--lilac);color:var(--vio)}.flag{color:var(--amber);background:var(--sand)}.green{color:var(--green);background:#e8f7f2}
+.taglist{display:flex;flex-wrap:wrap;gap:6px;padding-top:11px}.tag{font-size:14px;color:#4931ae;background:var(--lilac);border-radius:5px;padding:4px 9px;font-weight:550}
+.layout{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(332px,1fr);gap:18px;margin-top:17px;align-items:start}.left{display:grid;gap:16px;min-width:0}.summary{overflow:hidden;padding:0;position:sticky;top:14px;grid-column:2;grid-row:1;min-width:0}
+.blue{padding:20px 22px;color:white;background:var(--ink);border-top:3px solid #9179fb}.blue small{color:#d6dff3;font-size:14px}.blue strong{font:700 2.22rem/1.5 Arial;letter-spacing:-.03em}.blue span{font-size:1.1rem;font-weight:600}.blue p{color:#e1e6f3;margin-top:2px}.sumlist{padding:12px 22px}.totalrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;padding:7px 0}.totalrow b{font:600 16px/1.4 Arial}.totalrow.base{border-top:1px solid var(--line);margin-top:5px;padding-top:11px;font-weight:600}.totalrow.final{color:var(--vio);font-weight:700}.totalrow.final b{font-size:18px}.notice{margin:0 19px 16px;padding:12px 14px;border-radius:7px;background:var(--sand);color:#77420e;font-size:14px}.notice.done{background:#eaf7f1;color:var(--green)}.notice ul{padding-left:18px;margin:6px 0 0}.notice li+li{margin-top:4px}.summary .bottom{margin:0 21px 18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 15px;margin-top:15px}label{font-size:14px;font-weight:600;display:block}label input,label select{margin-top:5px}label small{padding-top:4px;font-weight:400}label.need>input,label.need>select{border-color:#d6a161;background-color:#fffbf4}label span{color:var(--gray);margin-left:6px;font-size:13px;font-weight:400}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--vio)}.sectionH{margin-bottom:7px}.bid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 15px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.bid:last-child{border-bottom:0;padding-bottom:0}.bid b{font-size:15px}.bid span{font:600 16px/1.35 Arial;text-align:right;white-space:nowrap}.bid small{grid-column:1/-1}.bid.pending span{color:var(--amber);font-size:14px}.bid.pending b{color:var(--amber)}
+.basis{padding:17px 2px 30px}.basis p{font-size:13px;line-height:1.65}.help{padding:7px 0 0;color:var(--gray);font-size:14px}.hint{color:var(--amber);font-size:14px;margin-top:8px}.tools{display:flex;gap:8px;flex-wrap:wrap}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);color:white;font-size:14px;background:var(--ink);border-radius:9px;padding:14px 19px;box-shadow:0 3px 12px #17284a20;z-index:4}
+[hidden]{display:none!important}.printonly{display:none}.edits{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.edits label{display:flex;gap:8px;align-items:center}.edits input{margin:0;width:18px;height:18px;accent-color:var(--vio)}.edits{margin-top:16px}.minor{padding:5px 10px;font-size:13px}
+@media(max-width:910px){.wrap{padding-inline:14px}.layout{grid-template-columns:1fr}.summary{grid-column:1;position:static}.card:not(.summary){padding:16px}.sumlist{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}.sumlist .totalrow{margin:0;padding:5px 0;border:none}.blue{padding:15px 20px}.blue strong{font-size:1.95rem}.summary .bottom{margin-bottom:14px}.intro{margin:16px 0 12px}h1{font-size:1.4rem}.sub{display:none}textarea{font-size:16px}.notice{margin-bottom:12px}}
+@media(max-width:630px){.wrap{padding-inline:11px}header .head{gap:8px}.brand{font-size:19px}.brand:before{width:9px;height:9px;border-width:4px}.intro{gap:5px}.intro p{font-size:13px}.layout,.left{gap:10px}.layout{margin-top:10px}.entry textarea{padding:10px;min-height:138px;margin:10px 0 8px;line-height:1.52}.tools{gap:5px}button,.link{font-size:13px;padding:8px 9px}.card:not(.summary){padding:14px}.sumlist{grid-template-columns:1fr;padding:9px 16px}.sumlist .totalrow{padding:3px 0}.fields{gap:11px}.fields label.long{grid-column:1/-1}.notice{margin-inline:14px}.summary .bottom{margin-inline:16px}.tag,.badge{font-size:12.5px}.taglist{gap:5px}.blue p,.notice{font-size:13px}.head{min-height:56px}.blue{padding:14px 16px}h2{font-size:16px}.help{font-size:13px}.head .tools{width:100%;justify-content:space-between}}@media(max-width:405px){.fields{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:11mm}body{font-size:10pt;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}.entry,.fields,.assumptions,.tools,button,details,#toast,.intro p,.taglist,.hint{display:none!important}.printonly{display:block;font-size:10pt;margin:3mm 0}.intro{margin:3mm 0}.layout{display:block}.card,.summary{position:static;padding:0;border:none}.sumlist{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;padding:3mm 0}.sumlist .totalrow{padding:1mm 0;border:none;margin:0}.blue{border-radius:5px;padding:3mm 5mm}.blue strong{font-size:21pt}.notice{margin:0 0 3mm;padding:2mm 4mm}.notice ul{margin:0}.summary .bottom{margin:0 0 4mm}.bid{padding:1.6mm 0;break-inside:avoid}.bid small,.basis p{font-size:8pt}.bid b,.bid span,.notice,.notice li,.totalrow,.totalrow b{font-size:10pt}.basis{padding-top:4mm}.head{padding:0;min-height:10mm}}
+@media print{.layout{margin-top:2mm}.left{display:block}.card:not(.summary){padding:0}.sectionH{margin:0}.bid{gap:.3mm 4mm;padding:1.15mm 0}.bid small,.basis p{line-height:1.36}.basis{padding-top:3mm}.notice{margin-bottom:1.4mm}.summary .bottom{margin:0 0 1mm}.head{min-height:9mm}.blue{padding:2.5mm 4mm}.sumlist{padding:1.6mm 0}.sumlist .totalrow{padding:.6mm 0}.intro,.printonly{margin:1.9mm 0}.summary .bottom small{font-size:9pt}.notice li{margin-top:0}.notice ul{line-height:1.38}.bid.pending span{font-size:10pt}.basis p:last-child{display:none}}.bid small{white-space:pre-line}#wallFields{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}#wallFields input{font-variant-numeric:tabular-nums}#wallFields small:empty{display:none}
+#wallCalc{margin:16px 0 10px;border-block:1px solid var(--line)}.equation{display:grid;grid-template-columns:70px 1fr auto;gap:9px;align-items:baseline;padding:11px 4px}.equation+.equation{border-top:1px solid var(--line)}.equation span{color:var(--gray);font-size:15px}.equation strong{font:700 17px/1.5 Arial,"Malgun Gothic",sans-serif}.equation.total{background:var(--lilac);padding-inline:10px;color:#4321a8}.equation.total b{grid-column:1 / 3}.equation.total strong{font-size:19px}
+.heightInfo{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:10px 0 12px;padding:10px 12px;background:#f2f5fa;border-radius:7px;font-size:14px}.heightInfo span{color:var(--gray)}#wallGuide{margin:9px 0 12px;font-size:14px}#convert{margin:0 0 12px}
+@media screen{.simpleWall .lineCard,.simpleWall #conditions,.simpleWall .otherIntro,.simpleWall .salonNote,.simpleWall #tags{display:none}.simpleWall .entry textarea{min-height:64px;height:65px}.simpleWall .layout{grid-template-columns:minmax(0,1.63fr) minmax(320px,1fr)}.simpleWall .notice.done{display:none}.simpleWall .summary .bottom{margin-top:5px}.simpleWall .intro p{font-size:14px}.simpleWall .assumptions h2{font-size:1.24rem}#wallSample{background:#f6f4ff;color:var(--vio);border-color:#ded6ff}}
+@media screen and (max-width:910px){.simpleWall .layout{display:flex;flex-direction:column;align-items:stretch}.simpleWall .left{order:-1}.simpleWall .entry textarea{height:82px}}
+@media(max-width:610px){#wallFields{grid-template-columns:1fr 1fr;gap:7px}#LwallM2{grid-column:1/-1}.equation{grid-template-columns:1fr auto;gap:2px;padding:9px 1px}.equation span{grid-column:1/-1;grid-row:2;font-size:14px}.equation strong{font-size:16px}.equation.total b{grid-column:1}.equation.total strong{font-size:17px}.simpleWall .entry textarea{height:92px}.simpleWall .entry .tools{flex-wrap:wrap}#wallFields label{font-size:14px}#wallFields input{padding-inline:7px}}
+@media print{.simpleWall .salonNote{display:none}.bid small{line-height:1.4}.simpleWall .bid small{font-size:11pt;line-height:1.8}.simpleWall .bid{margin-top:3mm}.simpleWall .bid b,.simpleWall .bid span{font-size:12pt}}
+@media print{body:not(.simpleWall) .bid{padding:.75mm 0}body:not(.simpleWall) .basis{padding:1.6mm 0 0}body:not(.simpleWall) .notice{padding:1.55mm 3mm}.simpleWall .notice.done{display:none}.simpleWall .bid,.simpleWall .summary .bottom{padding-block:2.5mm}.simpleWall .basis p{font-size:9pt}.simpleWall .sectionH h2{font-size:14pt}}@media screen and (max-width:630px){.simpleWall .entry textarea{height:70px}.simpleWall #mode{display:none}.simpleWall .entry .flex>small{font-size:13px}.simpleWall .entry details{margin-top:8px;padding-top:7px}.simpleWall .entry,.simpleWall .assumptions{padding:12px}.simpleWall #wallCalc{margin-top:11px}}
+
+#shopSample{color:var(--vio);background:var(--lilac);border-color:#d6ccfa}
+#openCatalog{padding:6px 11px;font-size:14px}
+.x-panel .x-title{margin-bottom:4px}
+#shopCount{font-size:14px;color:var(--vio);margin-left:3px}
+.x-panel .x-muted{font-size:14px;margin-bottom:13px}
+.x-grid{display:grid;grid-template-columns:minmax(120px,1.35fr) .76fr .88fr .88fr 1fr;text-align:right;align-items:center;gap:7px;padding:12px 10px;line-height:1.35;font-size:15px;font-variant-numeric:tabular-nums}
+.x-grid>:first-child{text-align:left}
+.x-grid.x-head{background:#f1f4f9;border-radius:7px;color:var(--gray);padding-block:9px;font-weight:600;font-size:14px}
+button.x-row{width:100%;border:none;border-radius:0;border-bottom:1px solid var(--line);margin:0;background:none;font-weight:500;transition:background .12s}
+button.x-row:hover{background:#f7f6fe}
+.x-row .x-name{font-weight:700}
+.x-row .x-name:after{content:'›';margin-left:6px;color:#7360c9;font-size:16px}
+.x-row small{grid-column:1/-1;text-align:left;line-height:1.4;color:#50607b;font-size:13px}
+.x-grid .x-qty{font-weight:650;color:#543aaa}
+.x-row .x-amount{font-weight:700}
+.x-row.x-skip{color:var(--gray);background:#f9fafc}
+.x-row.x-skip:not(.x-pending) .x-name{text-decoration:line-through}
+.x-row.x-pending .x-name,.x-row.x-pending .x-amount{color:var(--amber)}
+.x-grid.x-foot{background:var(--lilac);color:#4427a5;margin-top:5px;border-radius:7px;font-size:15px;font-weight:700}
+.x-foot strong{grid-column:1/3}
+.x-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.x-chips button{font-size:14px;line-height:1.35;padding:6px 11px;border-radius:7px}
+.x-chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#shopReminder{margin-top:12px;color:var(--gray);font-size:14px}
+#shopReminder p{margin:6px 0}
+#shopReminder .x-caution{background:var(--sand);color:var(--amber);padding:8px 11px;border-radius:6px}
+#shopRelated{margin-top:12px}
+.x-dialog{width:min(725px,95vw);padding:0;max-height:92dvh;border:1px solid var(--line);background:white;color:var(--ink);border-radius:15px;box-shadow:0 24px 70px #0a204037}
+.x-dialog[open]{display:flex;flex-direction:column}
+.x-dialog::backdrop{background:#0c1b36a0}
+body:has(.x-dialog[open]){overflow:hidden}
+#editor{width:min(550px,95vw)}
+.x-toolbar,.x-buttons{padding:17px 21px;flex:0 0 auto}
+.x-toolbar{border-bottom:1px solid var(--line)}
+.x-toolbar button[data-close]{border:none;padding:6px;color:var(--gray)}
+.x-toolbar h2{font-size:1.26rem}
+#itemSearch{margin-block:12px;background:#f8f9fe}
+.x-scroll{padding:16px 21px;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+#itemChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.x-result{margin-bottom:10px}
+.x-choice{padding:12px 13px;display:flex;flex-direction:column;align-items:stretch;font-size:15px;text-align:left;line-height:1.45}
+.x-choice small{margin:4px 0 9px;font-weight:400;line-height:1.46}
+.x-choice b{font-size:14px;color:var(--vio);margin-top:auto}
+.x-choice em{font-style:normal;font-size:13px;color:var(--green);margin-left:6px}
+.x-choice:hover{background:#f7f5ff}
+.x-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 13px;margin:12px 0}
+.x-pair label:only-child{grid-column:1/-1}
+.x-toolbar p{margin-top:6px}
+.x-formula{border-radius:8px;background:#f0f4fb;padding:11px 12px;font-weight:650;font-size:15px;line-height:1.55}
+.x-diagram svg{width:100%;height:96px;display:block}
+#rateGuide,#itemWarning{font-size:14px;color:var(--gray)}
+#itemWarning:not(:empty){margin-top:12px;color:var(--amber)}
+#rateGuide button{padding:4px 9px;font-size:14px;margin-top:5px}
+#itemTotal{margin-top:15px;border-top:1px solid var(--line)}
+#itemTotal>div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;font-size:14px}
+#itemTotal>div:last-child{background:var(--lilac);font-size:17px;padding:10px;color:var(--vio)}
+.x-buttons{display:flex;gap:9px;justify-content:flex-end;border-top:1px solid var(--line)}
+.x-buttons .x-remove{margin-right:auto;color:#913119}
+.x-buttons button{padding:9px 16px}
+.x-buttons button:disabled{opacity:.5;cursor:default}
+@media screen{.onlyExtra .otherIntro,.onlyExtra #conditions,.onlyExtra .salonNote,.onlyExtra .lineCard{display:none}.onlyExtra .assumptions{padding-block:12px}.onlyExtra .assumptions h2{font-size:16px}.onlyExtra .assumptions details{margin-top:9px;padding-top:9px}.onlyExtra .entry textarea{min-height:74px;height:77px}.onlyExtra .summary .notice.done{display:none}.onlyExtra .taglist{display:none}.onlyExtra .summary .bottom{margin-top:4px}}
+@media (min-width:911px) and (max-width:1110px){.x-grid{grid-template-columns:1.3fr .72fr .88fr .88fr 1fr;font-size:14px;padding-inline:3px;gap:4px}.x-grid.x-foot{font-size:14px}}
+@media screen and (max-width:910px){.withExtra .layout{display:flex;flex-direction:column;align-items:stretch}.withExtra .left{order:-1}.withExtra .entry textarea{min-height:92px}.withExtra .summary{width:100%}.withExtra .left{width:100%}}
+@media screen and (max-width:650px){
+.x-grid.x-head{display:none}.x-grid{grid-template-columns:minmax(110px,1fr) auto auto;gap:6px 10px;padding:13px 0}.x-row .x-amount{grid-column:3;grid-row:1}.x-row .x-qty{grid-row:1;grid-column:2}.x-grid .x-l,.x-grid .x-m{font-size:13px;color:var(--gray);grid-row:2;text-align:left}.x-grid .x-m{grid-column:2/4}.x-grid .x-l:before{content:'인건비 '}.x-grid .x-m:before{content:'자재비 '}.x-row small{grid-row:3}.x-grid.x-foot{padding:11px 7px}.x-grid.x-foot strong{grid-column:1/3}.x-grid.x-foot .x-amount{grid-column:3;grid-row:1}
+#itemChoices{grid-template-columns:1fr}.x-toolbar,.x-buttons,.x-scroll{padding:12px 14px}.x-chips button{font-size:13px;padding:6px 9px}.x-pair{gap:8px}.x-dialog{max-height:94dvh}.x-dialog .x-toolbar h2{font-size:18px}.x-panel .x-title h2{font-size:16px}.x-title button{padding:7px 9px}#shopReminder p{font-size:13px}.onlyExtra .entry textarea{height:102px}}
+@media print{.x-panel,.x-dialog,.onlyExtra .salonNote{display:none!important}.withExtra .bid{break-inside:avoid}.withExtra .bid small{font-size:8.5pt}.withExtra .notice.done{display:none}.withExtra .left{display:block}.withExtra .summary{break-inside:avoid}}
+
+#phoneShopTotal{display:none}
+@media screen and (max-width:910px){#phoneShopTotal{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;color:white;border:none;width:100%;background:var(--ink);margin-bottom:14px;padding:12px 14px;font-size:14px}#phoneShopTotal b{font-size:18px;white-space:nowrap}#phoneShopTotal small{color:#c6d5f2}.withExtra .entry #mode{display:none}}
+@media screen and (max-width:460px){.withExtra .entry .tools:has(#shopSample){display:grid;grid-template-columns:1fr 1fr;width:100%}.withExtra .entry #openCatalog+small{display:none}.withExtra .entry:has(#openCatalog) #openCatalog{font-size:13px}.withExtra .entry:has(#openCatalog) .flex:has(#openCatalog){display:none}.withExtra .entry textarea{min-height:83px;height:83px}.withExtra .entry details{padding-top:9px;margin-top:4px}.x-panel .x-muted{margin-bottom:3px;font-size:13px}}
+
+</style><style>
+.quick-trade{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;background:#f3f5f8;font-size:14px;line-height:1.35;border-bottom:1px solid var(--line);break-after:avoid;break-inside:avoid}
+.quick-trade b{font-variant-numeric:tabular-nums;color:var(--vio)}
+#items .quick-trade{margin-top:8px}
+@media print{#items .quick-trade{margin-top:.6mm;padding:.6mm 1.2mm;font-size:9pt}}
+</style></head>
+<body><div class="wrap" id="quickStatus" role="status" style="padding-block:24px">상가 단가표를 불러오는 중입니다.</div><div id="quickApp" hidden>
+<header><div class="wrap head flex"><div class="flex"><div class="brand">DAHAM</div><span class="sub">상가 견적</span></div><div class="tools"><a class="link" href="erp.html">대시보드</a><a class="link" href="estimate-commercial.html">상가 견적서</a><button id="load">불러오기</button><button id="save">파일 저장</button><button id="toDetail" class="primary">상세 견적서로 이동</button><button id="print">인쇄 / PDF</button></div></div></header>
+<main class="wrap">
+<div class="intro flex"><h1>문장으로 상가 가견적</h1><p>다함 인테리어 · 내부 검토용</p></div>
+<noscript>자바스크립트가 실행되는 Chrome이나 Edge에서 열어 주세요.</noscript>
+<section class="card entry">
+<div class="flex"><h2><label for="sentence" style="font-size:inherit">공사 내용을 적어 주세요</label></h2><div class="tools"><button id="surfSample">마감 예시</button><button id="shopSample">상가 목공 예시</button><button id="wallSample">벽 석고 30㎡</button><button id="sample">미용실 예시</button><button id="clear">새로 작성</button></div></div>
+<textarea id="sentence" maxlength="1200" rows="3" spellcheck="false" placeholder="예) 미용실 25평 양면 경대 3대 바닥 포세린 타일 벽체 석고 도장 천장 도장 기본 전기 조명"></textarea>
+<div class="flex"><div class="tools"><button class="primary" id="openCatalog" data-catalog>＋ 상가 공종 선택</button><small style="align-self:center">문장 또는 공종 목록에서 추가하세요. 선택한 항목만 합산합니다.</small></div><span class="badge" id="mode">자동 계산</span></div>
+<div id="tags" class="taglist"></div><div id="hints" class="hint" hidden></div>
+<details><summary>어떻게 입력하나요?</summary><p class="help">간접 등박스 6m, 카운터 제작 3m, 가벽 4m처럼 항목 뒤에 수량과 단위를 적습니다. 등박스는 실제 제작 길이를 입력하세요. 네 변 전체는 ‘간접 등박스 사각 둘레 3m×2m’처럼 적으면 10m로 계산됩니다. 두세 면만 만들 때는 시공할 구간의 길이만 더해서 입력하세요. 가벽은 길이에 기본 높이 2.6m를 곱합니다. 높이가 다르면 가벽 4m×2.4m처럼 적으세요.</p><p class="help">목록에서 직접 추가한 공종은 문장을 바꿔도 유지됩니다. 문장 기준으로 복원을 누르면 직접 추가한 공종과 단가 수정이 취소됩니다.</p><p class="help">‘벽 석고작업 30m2 인건비 3만원 자재비 1만원’처럼 적으면 벽 면적과 ㎡당 단가를 바로 적용합니다. 단가를 생략하면 상가 기본 단가로 계산합니다. ‘벽 석고작업 10m’는 기본 층고 2,600mm를 곱해 26㎡로 계산합니다. ㎡로 입력하면 해당 면적을 그대로 사용합니다.</p><p class="help">‘벽체 90㎡ 석고 도장’, ‘양면 경대 3대 대당 120만원’, ‘분전함 3상 35kW’, ‘전기 증설 200만원’처럼 쓸 수 있습니다. 금액은 입력 방법을 보여주기 위한 예시입니다.</p><p class="help">등록된 단어를 찾아 계산합니다. 바닥 포세린·데코타일, 벽과 천장의 석고·도장, 경대, 샴푸대, 전기·조명, 3상 변경, 증설, 준공청소를 지원합니다. 별도 상가 공종도 선택할 수 있으며 인식되지 않은 작업은 합계에서 빠집니다.</p></details>
+</section>
+<p id="printSentence" class="printonly"></p>
+<div class="layout">
+<aside class="card summary"><div class="blue"><small id="status">입력 공사 가견적 · 부가세 포함</small><div aria-live="polite"><strong id="total">—</strong><span id="won"> 원</span></div><p id="summaryNote"></p></div>
+<div id="summaryLines" class="sumlist"></div><div class="notice" id="review"></div>
+<div class="bottom"><small>일반관리비에 이윤이 포함됩니다. 금액은 100원 단위로 반올림합니다.</small></div></aside>
+<div class="left">
+<section class="card x-panel" id="shopPanel" hidden>
+ <button id="phoneShopTotal" type="button"></button>
+ <div class="flex x-title"><h2>상가 공종별 견적 <span id="shopCount"></span></h2><button type="button" class="primary" data-catalog>＋ 공종 추가</button></div>
+ <p class="x-muted">항목을 누르면 치수와 단가를 수정할 수 있습니다. 금액은 원 단위입니다.</p>
+ <div class="x-grid x-head"><span>공사 항목</span><span>적용 수량</span><span>인건비</span><span>자재비</span><span>합계</span></div>
+ <div id="shopRows"></div>
+ <div id="shopSubtotal" class="x-grid x-foot"></div>
+ <div id="shopReminder"></div>
+ <div id="shopRelated" class="x-chips"></div>
+</section>
+<section class="card assumptions">
+<div class="flex sectionH"><h2 id="conditionTitle">계산 조건</h2><button id="undo" class="minor">문장 기준으로 복원</button></div>
+<section id="wallCard" hidden>
+<div class="heightInfo"><strong id="heightInfo"></strong><span id="dailyLength"></span><button id="heightApply" class="minor" hidden>층고 2,600mm 적용</button></div><div id="wallFields" class="fields"></div>
+<div id="wallCalc" aria-live="polite"></div>
+<p id="wallGuide"></p>
+<button id="convert" hidden>㎡ 단가로 전환</button>
+</section>
+<p class="otherIntro">아래에서 바꾼 값이 우선합니다. 공사 문장에 새로운 수량과 금액을 적으면 해당 값을 다시 읽습니다.</p>
+<div class="fields" id="conditions"></div>
+<details id="allSettings"><summary>공종 선택과 단가 수정</summary><div class="edits" id="checks"></div><div class="fields" id="options"></div></details>
+</section>
+<section class="card lineCard"><div class="flex sectionH"><h2>공사비 산출 내역</h2><small>관리비·부가세 제외, 단위 원</small></div><div id="items"></div></section>
+</div></div>
+<footer class="basis"><p id="basis"></p><p class="salonNote">실측 전 가견적입니다. 산출 내역에 없는 공사는 제외합니다. 중복 구간과 마감 범위, 자재 규격을 확인하세요.</p><p>ERP에 저장하려면 상세 견적서로 이동하세요. 문장과 계산 조건은 파일로 저장할 수 있습니다.</p></footer>
+</main>
+<input type="file" id="upload" hidden accept=".json,application/json"><div id="toast" role="status" hidden></div>
+<dialog class="x-dialog" id="itemList" aria-labelledby="listHeading">
+ <div class="x-toolbar"><div class="flex"><h2 id="listHeading">상가 공종 선택</h2><button data-close aria-label="목록 닫기">닫기</button></div>
+ <input type="search" aria-label="공종 검색" id="itemSearch" placeholder="공종 검색  예) 등박스, 가벽, 선반" autocomplete="off">
+ <div id="itemGroups" class="x-chips"></div></div>
+ <div class="x-scroll"><div class="flex x-result"><strong id="listCount"></strong><small>단위당 인건비 + 자재비 · 원</small></div><div id="itemChoices"></div></div>
+</dialog>
+<dialog class="x-dialog" id="editor" aria-labelledby="editHeading">
+ <div class="x-toolbar"><div class="flex"><h2 id="editHeading">치수와 단가</h2><button data-close aria-label="편집 닫기">닫기</button></div><p id="itemScope"></p></div>
+ <div class="x-scroll" id="editorBody">
+  <div id="methodChoice" class="x-chips"></div>
+  <div id="dimFields" class="x-pair"></div>
+  <div class="x-diagram" id="dimensionSketch" hidden></div>
+  <div id="extraFormula" class="x-formula"></div>
+  <div id="costFields" class="x-pair"></div>
+  <div id="rateGuide"></div>
+  <div id="itemTotal"></div>
+  <p id="itemWarning" role="status"></p>
+ </div>
+ <div class="x-buttons"><button id="itemDelete" class="x-remove">제외</button><button id="itemCancel">취소</button><button id="itemApply" class="primary">적용</button></div>
+</dialog>
+</div>
+<script>
+'use strict';
+const quickStatus=document.getElementById('quickStatus');
+function quickFailed(){quickStatus.hidden=false;quickStatus.textContent='상가 단가표를 불러오지 못했습니다. 로그인과 연결 상태를 확인하고 다시 시도해 주세요. ';const back=document.createElement('a');back.href='erp.html';back.textContent='대시보드';quickStatus.appendChild(back)}
+if(!window.DahamCommercialStore?.ready)quickFailed();
+else window.DahamCommercialStore.ready.then(({catalog,quick})=>{
+ const uid=DAHAM_AUTH.currentUser()?.id;
+ if(!uid)throw Error('로그인이 필요합니다.');
+function parseScope(text) {
+  const notes = [];
+  const src = String(text ?? '').slice(0, 4000).normalize('NFKC').toLowerCase()
+    .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/\s+/g,'')
+    .replace(/제곱미터|평방미터|헤베|해베|m\^?2/g,'㎡')
+    .replace(/(?:벽체|벽면|벽)(?:에|은|는)?(?:목상(?:작업)?(?:후|및|과|\+)?)?석고(?:보드)?(?:작업|시공|공사|붙임)?(?:면적|수량)?(?:은|는|을|를|약|:|=)?(\d+(?:\.\d+)?(?:㎡|평))/g,'벽체$1석고')
+    .replace(/(\d+(?:\.\d+)?)㎡(?:의)?벽(?:체|면)?석고(?![^벽천바,;]*\d+㎡)/g,'벽체$1㎡석고').replace(/천정/g,'천장')
+    .replace(/삼상/g,'3상').replace(/키로와트|킬로와트/g,'kw')
+    .replace(/포세라인|포셀린|폴세린/g,'포세린').replace(/페인트|페인팅|칠공사/g,'도장')
+    .replace(/샴푸대|샴푸의자|샴푸다이/g,'샴푸대').replace(/미용경대|미용대/g,'경대')
+    .replace(/(경대|샴푸대)(양면|단면)?(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)(?=대(?!당|에)|개(?!당)|세트|조)/g,(_,a,b,c)=>a+(b||'')+['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'].indexOf(c))
+    .replace(/양쪽면/g,'양면').replace(/한쪽면/g,'단면')
+    .replace(/(석고(?:보드)?|도장|조명|타일|경대|샴푸대|증설)[x×✕](?!\d)/g,'$1제외')
+    .replace(/벽(?:체|면)?(?:와|과|및|,|·|\/|[+&])?천장/g,'벽천장')
+    .replace(/천장(?:와|과|및|,|·|\/|[+&])?벽(?:체|면)?/g,'벽천장')
+    .replace(/벽면적/g,'벽체면적').replace(/벽면/g,'벽체')
+    .replace(/(전기|전력)(?:와|및|[,·/+&])?조명/g,'전기조명')
+    .replace(/전기(?:용량|전력)(?:증설|증량)/g,'전기증설')
+    .replace(/전기(?=분전[반함]|3상)/g,'').replace(/(분전[반함])(?:을|를)?3상/g,'3상$1');
+  const off = /제외|미시공|안함|안해|하지않|없음|생략|불필요|고객(?:지급|시공|직접)|직발주|유지|존치|기존사용|재사용|별도발주/;
+  const excluded = s => off.test(s) || /^(?:은|는|을|를)?(?:x|제외|없이|빼고|안함)/.test(s);
+  const cash = s => {
+    const a = s.match(/(\d+(?:\.\d+)?)(만원?|천원|원)/);
+    return a ? Math.round(+a[1]*(a[2].startsWith('만')?10000:a[2]==='천원'?1000:1)) : null;
+  };
+  const business = src.match(/미용실|헤어샵|헤어숍|헤어살롱|이발소|바버샵|네일샵|네일숍|카페|음식점|식당|의류매장|옷가게|사무실|학원|매장|상가/)?.[0] || '상가';
+  const res = {business,area:null,wallM2:null,floor:'none',wallBoard:false,wallPaint:false,
+    ceilingBoard:false,ceilingPaint:false,electric:false,three:false,kw:null,upgrade:false,upgradeCost:null,
+    mirrors:0,mirrorType:'unknown',mirrorCost:null,shampoo:0,clean:false,notes};
+  res.wallLabor=null;res.wallMaterial=null;
+  res.wallLength=null;
+  const distance=src.match(/벽(?:체)?(?:석고(?:보드)?(?:작업|시공|공사)?|도장)?(?:총)?(?:길이|가로)?(?:약|=|:)?(\d+(?:\.\d+)?)(mm|m(?!m)|미터)/);
+  if(distance&&+distance[1]>0)res.wallLength=+distance[1]/(distance[2]==='mm'?1000:1);
+  if(!src) return res;
+  function rateFor(block,kind){
+    const chunk=block.split(kind)[1];
+    if(chunk===undefined)return null;
+    const p=chunk.match(/^(?:비|용|단가|㎡당|㎡|당|은|는|약|:|=|₩|\/)*(?:(\d+(?:\.\d+)?)만(?:([0-9]+(?:\.[0-9]+)?)천)?(\d+)?|(\d+(?:\.\d+)?)천|(\d+(?:\.\d+)?))(?:원)?(?![\d.㎡평])/);
+    if(!p)return null;
+    return Math.round((+p[1]||0)*10000+(+p[2]||+p[4]||0)*1000+(+p[3]||+p[5]||0));
+  }
+  const areaRe = /(\d+(?:\.\d+)?)(평(?!방)|㎡)/g;
+  const normalizeArea = (m,wall) => +(Number(m[1])*(wall?(m[2]==='㎡'?1:3.3058):(m[2]==='평'?1:1/3.3058))).toFixed(wall?2:3);
+  for(const m of src.matchAll(areaRe)){
+    const prefix = src.slice(0,m.index);
+    if(/벽(?:체)?(?:순|실측)?(?:면적)?(?:약|은|는|=|:)?$/.test(prefix)) {
+      res.wallM2=normalizeArea(m,true);
+    } else if(!/천장(?:면적)?(?:은|는|=|:)?$/.test(prefix) && !/석고(?:보드)?$|도장$/.test(prefix)) {
+      const a=normalizeArea(m,false);
+      if (res.area===null) res.area=a;
+      else if(Math.abs(a-res.area)>0.2) notes.push('면적이 여러 개입니다. 바닥과 천장 수량을 확인하세요.');
+    }
+  }
+  const parts = src.replace(/(^|[,;./·]|평|㎡|만(?:원)?|원|양면|단면|개|대|세트)(?=포세린|데코타일)/g,'$1바닥')
+    .replace(/(포세린(?:타일)?|데코타일|타일)바닥/g,'바닥$1')
+    .replace(/(기본전기|전기조명|기본조명)(?:공사)?및?조명/g,'전기조명')
+    .replace(/(?:계약전력|전기|전력|한전)(?:용량)?(?:증설|증량)/g,'증설')
+    .replace(/(단면|양면)(?:형)?경대/g,'경대$1')
+    .replace(/(^|[,;/평㎡])(\d+)(대|개|세트|조)(?:의)?(경대|샴푸대)/g,'$1$4$2$3')
+    .replace(/벽(?:체)?(?!(?:지|돌|천장|걸이|부등))/g,'벽체')
+    .replace(/분전함|분전반/g,'분전반');
+  const token = /경대|샴푸대|바닥|벽천장|벽체|천장|3상|증설|기본전기(?:조명)?|전기조명|기본조명|전기(?!온수기)|조명|(?:준공|입주)청소|철거|에어컨|냉난방|소방|간판|급배수|배관|온수기|가벽|배수|급수|도배|필름|덕트|화장실|방수|가구|마루|창호|도어|카운터|샷시|샤시/g;
+  const keys = Array.from(parts.matchAll(token));
+  const seen = new Set();
+  const unsupported = new Set();
+  const floor = s => /포세린/.test(s)?'porcelain':/데코타일/.test(s)?'deco':/타일/.test(s)?'tile':'none';
+  const before = parts.slice(0,keys[0]?.index??parts.length);
+  if(!excluded(before)) res.floor=floor(before);
+  if(/석고|도장/.test(before))notes.push('석고 또는 도장 부위를 벽체와 천장으로 구분해 주세요.');
+  for(const [j,m] of keys.entries()){
+    const k=m[0], s=parts.slice(m.index+k.length,keys[j+1]?.index??parts.length);
+    const disabled=excluded(s);
+    if(k==='경대'||k==='샴푸대'){
+      if(disabled) continue;
+      const count=s.match(/(\d+)(?:개|대(?!당)|세트|조|개소)/);
+      const n=count?+count[1]:null;
+      if(seen.has(k))notes.push(k+' 수량이 여러 번 나옵니다. 마지막 값을 확인하세요.');
+      if(k==='경대'){
+        res.mirrors=n;res.mirrorType=s.includes('양면')?'double':s.includes('단면')?'single':'unknown';
+        const rate=s.match(/(?:대당|개당|세트당|조당|단가|한대에|1대당|한개에|1대에|1개에)(?:은|는|약|=|:)?(\d+(?:\.\d+)?(?:만원?|천원|원))/);
+        const each=s.match(/(\d+(?:\.\d+)?(?:만원?|천원|원))씩/);
+        res.mirrorCost=rate?cash(rate[1]):each?cash(each[1]):null;
+        if (!rate&&!each&&cash(s)!==null)notes.push('경대 금액은 대당 단가로 입력하세요.');
+      }else res.shampoo=n;
+    } else if(k==='바닥'){
+      res.floor=disabled?'none':floor(s);
+      if(!disabled&&res.floor==='none')notes.push('바닥 마감재를 확인하세요.');
+    } else if(['벽체','천장','벽천장'].includes(k)){
+      const tags=Array.from(s.matchAll(/석고(?:보드)?|도장/g));
+      if(!tags.length&&!disabled)notes.push(k+'의 석고·도장 여부를 확인하세요.');
+      const allOff=/^(?:은|는)?(?:유지|제외|존치|기존유지)(?!후)/.test(s);
+      for(const [i,t] of tags.entries()){
+        const rest=s.slice(t.index+t[0].length,tags[i+1]?.index??s.length);
+        const on=!allOff&&!excluded(rest);
+        const prop=t[0]==='도장'?'Paint':'Board';
+        if(k!=='천장')res['wall'+prop]=on;
+        if(k!=='벽체')res['ceiling'+prop]=on;
+      }
+      if(k!=='천장'&&res.wallBoard&&/석고/.test(s)){
+        const block=s.split('석고')[1].split('도장')[0];
+        res.wallLabor=rateFor(block,/인건비|노무비|인건단가|노무단가|품삯/);
+        res.wallMaterial=rateFor(block,/자재비|재료비|자재단가|재료단가/);
+        if(/인건비|노무비|자재비|재료비/.test(block)&&/총액|합계|일괄/.test(block)){
+          notes.push('벽 석고 인건비와 자재비는 ㎡당 단가로 입력하세요. 입력한 총액 대신 기본단가를 적용했습니다.');
+          res.wallLabor=null;res.wallMaterial=null;
+        }
+      }
+      if(!disabled&&/1겹|한겹|1ply|1p(?:$|[^a-z])/.test(s))notes.push('석고는 두 겹 기준입니다. 한 겹 단가는 별도 확인하세요.');
+    } else if(k==='3상'){
+      res.three=!disabled;
+      const power=s.match(/(\d+(?:\.\d+)?)kw/)||parts.slice(0,m.index).match(/(\d+(?:\.\d+)?)kw(?:분전반)?$/);
+      res.kw=!disabled&&power?+power[1]:null;
+    } else if(k==='증설'){
+      res.upgrade=!disabled;res.upgradeCost=disabled?null:cash(s);
+    } else if(/전기|조명/.test(k)){
+      if(!disabled)res.electric=true;
+      if(!disabled&&/조명만|전기만/.test(k+s))notes.push('기본 전기와 조명은 묶음 단가입니다. 부분 시공비를 확인하세요.');
+    } else if(/청소/.test(k)) res.clean=!disabled;
+    else if(!disabled) unsupported.add(k);
+    seen.add(k);
+  }
+  if(/분전반/.test(parts)&&!seen.has('3상')&&!/분전반(?:은|는)?(?:유지|존치|제외)/.test(parts))unsupported.add('분전반');
+  if(unsupported.size)notes.push([...unsupported].join('·')+' 공사는 별도 확인이 필요하며 합계에 포함되지 않았습니다.');
+  if(!keys.length&&res.floor==='none'&&res.area===null)notes.push('평수와 공사 내용을 함께 입력하세요.');
+  return res;
+}
+if (typeof module!=='undefined') module.exports=parseScope;
+
+// Extract only the named extra trades. Leave all other work to parseScope.
+function parseExtraScope(text,catalog) {
+  const source=String(text??'').slice(0,4000)
+   .replace(/샴푸대\s*(?:급[\s·]*배수(?:\s*배관)?|배관)(?:\s*인입)?/gu,'급배수 인입')
+   .replace(/(벽체|벽면|벽|천정|천장|바닥)\s*(?:마감(?:재)?\s*[:：]?\s*)?(\d+(?:\.\d+)?\s*(?:㎡|m2|m²|헤베|평))\s*(스타코|스터코|유럽\s*미장|마이크로\s*시멘트|마모륨)/giu,'$1 $3 $2')
+   .replace(/(벽체|벽면|벽|천정|천장|바닥)\s*마감(?:재)?\s*[:：]?\s*(?=스타코|스터코|유럽\s*미장|마이크로\s*시멘트|마모륨|강마루|원목마루)/gu,'$1 ')
+   .replace(/벽면\s*(?=스타코|스터코|유럽\s*미장|마이크로\s*시멘트)/gu,'벽')
+   .replace(/천정(?=\s*(?:유럽|스타코|마이크로))/gu,'천장');
+  const names=new Map(),items=[],notes=[];
+  const compact=s=>s.toLowerCase().replace(/[\s·]/gu,'').replace(/천정/g,'천장').replace(/박쓰/g,'박스');
+  const esc=s=>s.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');
+  for(const entry of catalog){
+    for(const value of [entry.name,...(entry.aliases||[])]){
+      if(!value)continue;
+      const name=compact(value);
+      if(name&&!names.has(name))names.set(name,entry);
+    }
+  }
+  if(!names.size)return {rest:source,items,notes};
+  const tokens=Array.from(names.keys()).sort((a,b)=>b.length-a.length)
+    .map(v=>Array.from(v,c=>c==='장'?'[장정]':c==='스'?'[스쓰]':esc(c)).join('[\\s·]*'));
+  const hits=Array.from(source.matchAll(new RegExp(tokens.join('|'),'giu'))).filter(m=>names.has(compact(m[0])));
+  const num='(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?';
+  const area='(?:㎡|m(?:\\^?2|²)|헤베|해베|제곱미터|평방미터)';
+  const length='(?:mm|㎜|밀리미터|미리|밀리|cm|㎝|센티미터|센티|m(?!m|\\^?2|²)|미터)';
+  const unitCount='(?:개소|세트|셋트|회로|곳|개|대|조(?!명)|식|짝|단|장|자|통|본|EA|SET)(?!당)';
+  const dim=new RegExp('^('+num+')\\s*('+length+')?\\s*(?:(?:[xX×✕*]\\s*)(?:가로|세로|폭|너비|높이|층고)?|(?:세로|폭|너비|높이|층고))\\s*[:=]?\\s*('+num+')\\s*('+length+')?(?![\\d.㎡평원만])','iu');
+  const single=new RegExp('^('+num+')\\s*('+area+'|'+length+'|평(?!당)|'+unitCount+')(?![\\d])','iu');
+  const extraCount=new RegExp('^(?:[x×✕*]\\s*)?('+num+')\\s*'+unitCount,'iu');
+  const countKo=new RegExp('^(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\\s*'+unitCount,'iu');
+  const asNumber=s=>Number(s.replace(/,/g,''));
+  const inM=(n,u='')=>{
+    const unit=u.toLowerCase();
+    if(/^(?:mm|㎜|밀리미터|미리|밀리)$/.test(unit))return n/1000;
+    if(/^(?:cm|㎝|센티미터|센티)$/.test(unit))return n/100;
+    if(unit)return n;
+    return n>=100?n/1000:n<=50?n:NaN;
+  };
+  const qtyCount=s=>{
+    const m=s.match(extraCount),k=s.match(countKo);
+    if(m)return {n:asNumber(m[1]),size:m[0].length};
+    if(k)return {n:['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'].indexOf(k[1]),size:k[0].length};
+    return null;
+  };
+  const off=/^(?:[x×✕](?!\s*\d)|제외|안\s*(?:함|해)|미시공|미설치|유지|존치|생략|철거(?:만)?|재사용|기존\s*사용|빼고|없이|없음|고객\s*지급|별도\s*발주|직발주|불필요)/iu;
+  const rate=new RegExp('^(?:[,/·]\\s*)?(?:(?:'+area+'|m|개|세트|대)당\\s*)?(인건비|노무비|인건단가|노무단가|자재비|재료비|자재단가|재료단가)\\s*(?:단가\\s*)?(?:[:=은는]\\s*)?(?:₩\\s*)?('+num+')\\s*(?:(만)(?:\\s*(\\d+(?:\\.\\d+)?)\\s*(천)?)?|(천))?\\s*원?(?:\\s*\\/\\s*(?:'+area+'|m|개|세트|대))?','iu');
+  let rest='',cursor=0;
+  for(const [i,hit] of hits.entries()){
+    let entry=names.get(compact(hit[0]));
+    if(['w-stucco','w-euro','fl-micro','fl-vintage'].includes(entry.id)&&!/^(벽|바닥|천장|천정)/.test(hit[0])){
+      const recent=source.slice(0,hit.index).split(/[,;\n]/).pop().match(/천장|천정|벽|바닥/g)?.at(-1);
+      const part=recent?.startsWith('천')?'c':recent==='벽'?'w':'';
+      if(part && !(entry.id.startsWith('w-')&&part==='w')){
+        const suffix=entry.id==='fl-vintage'?'text'+'ure':entry.id.split('-')[1];
+        entry=catalog.find(d=>d.id===part+'-'+suffix)||entry;
+      }
+      if(!recent)notes.push(entry.name+' 기준으로 인식했습니다. 시공 부위를 확인하세요.');
+    }
+    const item={id:String(entry.id),qty:null};
+    let start=hit.index;
+    let pos=start+hit[0].length;
+    const stop=hits[i+1]?.index??source.length;
+    const tail=()=>source.slice(pos,stop);
+    function consume(re){
+      const m=re.exec(tail());
+      if(m)pos+=m[0].length;
+      return m;
+    }
+    const prefix=source.slice(cursor,start);
+    const preOff=/(?:철거|제외|유지|존치)\s*[:：]\s*$/.test(prefix);
+    consume(/^\s*(?:(?:작업|공사|시공|제작|설치|신설|신규|추가|조성|짜기|은|는|을|를|만|총|약|예정|수량|넓이|면적|길이|가로|폭|=|:|：)\s*)*/u);
+    if(entry.surface)consume(/^(?:(?:마감|시공|작업|도포|붙임|시공면적|면적|총|약|을|를|은|는|가로|:|=)\s*)+/u);
+    if(entry.wasteCost){
+      consume(/^(?:(?:처리비?|반출|운반|수거|비용|비|은|는|을|를|약|수량|:|=)\s*)+/u);
+      const u=tail().match(/^(?:\d[\d,]*(?:\.\d+)?|한)\s*(식|평|㎡|m²|m2|헤베)/iu);
+      if(u){
+        item.id=u[1]==='식'?'waste':'waste-area';
+        entry=catalog.find(d=>d.id===item.id);
+      }
+    }
+    if(item.id==='105')consume(/^(?:(?:사각형?|직사각형?|네\s*변|둘레|전체|테두리|길이|가로|총|제작|[:：=])\s*)+/u);
+    const warn=msg=>notes.push(entry.name+' '+msg);
+    let skip=preOff||!!consume(off);
+    if(skip){
+      consume(/^\s*/u);
+      consume(dim)||consume(single);
+    }
+    let bad=false;
+    if(!skip){
+      const pairRegex=dim.exec(tail());
+      const pair=pairRegex&&!new RegExp('^\\s*'+unitCount,'iu').test(tail().slice(pairRegex[0].length))?consume(dim):null;
+      const unit=pair?null:consume(single);
+      const count=pair||unit?null:qtyCount(tail());
+      if(pair){
+        const l=inM(asNumber(pair[1]),pair[2]),w=inM(asNumber(pair[3]),pair[4]);
+        if(!Number.isFinite(l+w)||l<=0||w<=0||l>1000||w>1000)bad=true;
+        else if(entry.kind==='partition'){item.length=l;item.height=w}
+        else if(item.id==='105'){item.length=l;item.width=w;item.qty=+(2*(l+w)).toFixed(6)}
+        else if(entry.kind==='area'){item.length=l;item.width=w;item.qty=+(l*w*(entry.unit==='평'?.3025:1)).toFixed(6)}
+        else bad=true;
+      }else if(unit){
+        const val=asNumber(unit[1]),u=unit[2];
+        if(!(val>0))bad=true;
+        else if(u==='평'){
+          if(entry.kind==='area'||entry.kind==='partition')item.qty=entry.unit==='평'?val:+(val*3.3058).toFixed(4);
+          else bad=true;
+        }else if(new RegExp('^'+area+'$','iu').test(u)){
+          if(['partition','area'].includes(entry.kind))item.qty=entry.unit==='평'?+(val*.3025).toFixed(6):val;
+          else bad=true;
+        }else if(new RegExp('^'+unitCount+'$','iu').test(u)){
+          if(entry.kind==='count'&&Number.isInteger(val))item.qty=val;
+          else bad=true;
+        }else{
+          const m=inM(val,u);
+          if(entry.kind==='length')item.qty=m;
+          else if(entry.kind==='partition')item.length=m;
+          else bad=true;
+        }
+      }else if(count){
+        pos+=count.size;
+        if(entry.kind==='count'&&Number.isInteger(count.n)&&count.n>0)item.qty=count.n;
+        else bad=true;
+      }else if(entry.kind==='count'){
+        const n=consume(/^\d+(?![.\d])(?=\s*(?:$|[,;·/+]))/);
+        if(n&&+n[0]>0)item.qty=+n[0];
+      }
+      consume(/^\s*(?:(?:시공|제작|작업|설치|신설|공사|은|는|을|를|만|씩)\s*)*/u);
+      if(entry.kind!=='count'&&(item.qty||item.length)){
+        const c=qtyCount(tail());
+        if(c){
+          pos+=c.size;
+          if(Number.isInteger(c.n)&&c.n>0)item.count=c.n;
+          else bad=true;
+          consume(/^\s*/);
+        }
+      }
+      if(/^[x×✕*]\s*\d/i.test(tail()))bad=true;
+      for(let n=0;n<2;n++){
+        const r=consume(rate);
+        if(!r)break;
+        const v=Math.round(asNumber(r[2])*(r[3]?10000:r[6]?1000:1)+Number(r[4]||0)*(r[5]?1000:1));
+        if(Number.isSafeInteger(v)&&v<=1e9)item[/^(인건|노무)/.test(r[1])?'labor':'material']=v;
+        else warn('단가가 범위를 벗어났습니다. 단가를 확인하세요.');
+        consume(/^\s*/);
+      }
+      skip=!!consume(off);
+    }
+    if(!skip){
+      if(bad){
+        if(item.id==='105'){delete item.labor;delete item.material;}
+        item.qty=null;delete item.length;delete item.width;delete item.height;delete item.count;
+        warn('수량과 단위('+entry.unit+')를 확인하세요.');
+      }else if(!item.qty&&!item.length&&entry.autoSurface)item.autoArea=true;
+      else if(!item.qty&&!item.length)warn('수량을 '+entry.unit+' 단위로 입력해 주세요.');
+      items.push(item);
+    }
+    rest+=source.slice(cursor,start)+' ';
+    cursor=pos;
+  }
+  rest+=source.slice(cursor);
+  return {rest:items.length||hits.length?rest.replace(/^[\s,;·/+]+|[\s,;·/+]+$/g,'').trim():rest.trim(),items,notes:[...new Set(notes)]};
+}
+
+
+
+
+const catalogMap=new Map(catalog.map(d=>[d.id,d]));
+const entry=id=>{const d=catalogMap.get(id);if(!d) throw Error('단가표 누락');return d};
+const unitPrice=id=>entry(id).labor+entry(id).material;
+const SHOP_CATALOG=quick.shop.map(extra=>({...entry(extra.id),...extra}));
+const base=window.DAHAM_COMMERCIAL_ESTIMATE;
+const sourceIds={'tile-floor-pressure':'tileInstall','tile-600x600-product':'tile600','paint-wall':'paintWall','paint-ceiling':'paintCeiling','floor-deco':'deco','cleaning-final':'clean','electrical-three35':'panel35','electrical-three50':'panel50'};
+const D={...base,
+ calculateLine(row){
+  const id=sourceIds[row.id];
+  if(!id)return base.calculateLine(row);
+  const d=entry(id);
+  if(id==='tile600'){
+   const l=base.calculateLine({...row,packagePrice:d.material});
+   return {...l,labor:money(l.orderQuantity*d.labor),material:money(l.orderQuantity*d.material)}
+  }
+  return base.calculateLine({...row,laborUnit:d.labor,materialUnit:d.material});
+ },
+ calculateEstimate(input){return base.calculateEstimate({lines:input.lines.map(row=>D.calculateLine(row))})}
+};
+const mirrorId=type=>type==='double'?'mirror2':type==='single'?'mirror1':null;
+const mirrorDefault=type=>mirrorId(type)?unitPrice(mirrorId(type)):null;
+const cleanMinimum=base.CATALOG.flatMap(g=>g.items).find(d=>d.id==='cleaning-final').minimumTotal;
+
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:3}), won=n=>fmt(n)+'원', money=n=>Math.round(n/100)*100;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sample='미용실 25평 경대 3개 양면 바닥 포세린 타일 마감 벽체 석고 작업 도장 마감 천장 석고작업 도장 마감 기본 전기 조명 시공 분전함 3상 변경 전기 증설';
+const wallSample='벽 석고작업 30m2';
+const defaultWallRates={wallLabor:entry('wall').labor,wallMaterial:entry('wall').material};
+const DEFAULT_HEIGHT_MM=2600;
+let heightMm=DEFAULT_HEIGHT_MM,legacy=false;
+const sampleRates={rate:15,tileL:entry('porcelain').labor,tileM:entry('porcelain').material,electricRate:unitPrice('electric'),shampooRate:unitPrice('shampoo')};
+const floorNames={none:'미포함',porcelain:'포세린 타일',tile:'일반 타일',deco:'데코타일',...{"fl-polishtile":"폴리싱 타일","fl-terrazzo":"테라조 타일","fl-mosaic":"바닥 모자이크 타일","fl-spc":"SPC 바닥재","fl-wood":"강마루","fl-laminate":"강화마루","fl-solid":"원목마루","fl-herringbone":"헤링본 마루","fl-urethane":"우레탄 바닥 코팅","fl-polish":"콘크리트 폴리싱","fl-hardener":"액상 하드너","fl-micro":"바닥 마이크로시멘트","fl-vintage":"바닥 빈티지 미장","fl-marmo":"마모륨","fl-cork":"코르크 바닥재","fl-rollcarpet":"롤카펫","fl-rubber":"고무매트","fl-sport":"스포츠 바닥재","fl-turf":"인조잔디","fl-marble":"바닥 대리석","fl-granite":"바닥 화강석","fl-caststone":"바닥 인조석","floor-lvt":"LVT","floor-pvc":"상업용 PVC 시트","floor-carpet":"카펫타일","paint-epoxy-coat":"에폭시 코팅","paint-epoxy-1":"에폭시 라이닝 1mm","paint-epoxy-3":"에폭시 라이닝 3mm"}};
+const mirrorNames={unknown:'형태 확인',single:'단면',double:'양면'};
+const tests={wallBoard:'벽체 석고',wallPaint:'벽체 도장',ceilingBoard:'천장 석고',ceilingPaint:'천장 도장',electric:'기본 전기·조명',three:'분전함 3상 변경',upgrade:'전기 증설',clean:'준공청소'};
+const rates={rate:'일반관리비 (%)',tileL:'포세린 시공비 (원/㎡)',tileM:'포세린 자재비 (원/㎡)',electricRate:'기본 전기·조명 (원/평)',shampooRate:'샴푸대 (원/대)'};
+let parsed,over={},costs={},notification;
+const state=()=>({...parsed,mirrorCost:parsed.mirrorCost??mirrorDefault(over.mirrorType??parsed.mirrorType),wallLabor:parsed.wallLabor??defaultWallRates.wallLabor,wallMaterial:parsed.wallMaterial??defaultWallRates.wallMaterial,...over,...sampleRates,...costs});
+function toast(s){clearTimeout(notification);$('toast').textContent=s;$('toast').hidden=false;notification=setTimeout(()=>$('toast').hidden=true,3500)}
+function num(k,title,v,hint='',ph='',step='any',min=0,max=1000000000){
+ return '<label id="L'+k+'">'+esc(title)+'<input data-key="'+k+'" id="'+k+'" type="number" inputmode="decimal" min="'+min+'" max="'+max+'" step="'+step+'" placeholder="'+esc(ph)+'" value="'+esc(v??'')+'"><small id="h'+k+'">'+esc(hint)+'</small></label>'
+}
+function pick(k,title,opts,v){return '<label id="L'+k+'">'+title+'<select data-key="'+k+'" id="'+k+'">'+Object.entries(opts).map(([x,y])=>'<option value="'+x+'" '+(x===v?'selected':'')+'>'+esc(y)+'</option>').join('')+'</select></label>'}
+function buildFields(){
+ const s=state();
+ $('conditions').innerHTML=num('area','전용면적 (평)',s.area,'','평수 입력','any',0.01,10000)+
+ pick('floor','바닥 마감',floorNames,s.floor)+num('mirrors','경대 수량 (대)',s.mirrors,'','수량 입력',1,0,999)+
+ pick('mirrorType','경대 형태',mirrorNames,s.mirrorType)+num('mirrorCost','경대 대당 견적 (원)',s.mirrorCost,'','제작·설치 단가',1,1)+
+ num('kw','내부 3상 변경 기준 (kW)',s.kw,'','용량 미확인',1,1,9999)+num('upgradeCost','전기 증설 별도 견적 (원)',s.upgradeCost,'분전함 변경비와 겹치지 않는 비용','확인 후 입력',1,1)+
+ num('shampoo','샴푸대 수량 (대)',s.shampoo,'도기·의자와 기존 배관 연결 포함','수량 입력',1,0,999);
+ $('wallFields').innerHTML=num('wallM2','벽 면적 (㎡)',s.wallM2,'','면적 입력','any',0.01,50000)+
+ num('wallLabor','인건비 단가 (원/㎡)',s.wallLabor,'','단가 입력',1,0)+
+ num('wallMaterial','자재비 단가 (원/㎡)',s.wallMaterial,'','단가 입력',1,0);
+ $('checks').innerHTML=Object.entries(tests).map(([k,v])=>'<label><input id="'+k+'" type="checkbox" data-key="'+k+'" '+(s[k]?'checked':'')+'>'+v+'</label>').join('');
+ $('options').innerHTML=Object.entries(rates).map(([k,v])=>num(k,v,s[k],k==='rate'?'이윤 포함, 부가세 10% 별도':'','',k==='rate'?'.01':'1',k==='rate'?0:1,k==='rate'?100:1000000000)).join('');
+ draw();
+}
+function updateText(reset=false){
+ const next=readShopText($('sentence').value,reset);
+ if(!parsed||reset||!$('sentence').value.trim())over={};
+ else{
+  for(const key of Object.keys(over))if(next[key]!==parsed[key])delete over[key];
+  if(next.wallLength!==parsed.wallLength)delete over.wallM2;
+  if(!next.wallBoard||!parsed.wallBoard){delete over.wallLabor;delete over.wallMaterial}
+  if(next.mirrorType!==parsed.mirrorType||next.mirrors===0){delete over.mirrorCost;delete over.mirrorType}
+  if(next.upgrade!==parsed.upgrade)delete over.upgradeCost;
+  if(next.three!==parsed.three)delete over.kw;
+ }
+ parsed=next;buildFields()
+}
+function getQuote(s){
+ const lines=[],missing=[],notes=[...s.notes],tags=[];
+ const area=s.area, floorM2=D.toSquareMeters(area);
+ const shop=calcShop(s);
+ const wallOnly=!shopRows.length&&s.wallBoard&&!s.wallPaint&&!s.ceilingBoard&&!s.ceilingPaint&&s.floor==='none'&&!s.electric&&!s.three&&!s.upgrade&&!s.clean&&s.mirrors===0&&s.shampoo===0;
+ const needsArea=s.floor!=='none'||s.ceilingBoard||s.ceilingPaint||s.electric||s.clean||(!shopRows.length&&!(s.wallBoard||s.wallPaint)&&!s.mirrors&&!s.shampoo&&!s.three&&!s.upgrade);
+ let wallBreakdown=null;
+ const heightM=heightMm/1000;
+ const lengthM=s.wallLength||36*Math.sqrt((area||0)/25);
+ const wall=s.wallM2||(s.wallLength?Number((lengthM*heightM).toFixed(3)):Math.round(lengthM*heightM*10)/10);
+ const wallBasis=s.wallM2?'입력 면적 '+fmt(wall)+'㎡ · 층고 '+fmt(heightMm)+'mm 기준 약 '+fmt(+(wall/heightM).toFixed(2))+'m':
+  (s.wallLength?'벽 길이 ':'추정 길이 ')+fmt(+lengthM.toFixed(3))+'m × 층고 '+fmt(heightMm)+'mm'+(wall?' ≈ '+fmt(wall)+'㎡':'');
+ const wallP=D.toPyeong(wall);
+ const push=(id,title,desc,amount)=>lines.push({id,title,desc,amount});
+ const wait=(id,title,desc)=>{push(id,title,desc,null);missing.push(title+' · '+desc)};
+ const add=(id,title,n,desc)=>{const l=D.calculateLine({id,quantity:n});push(l.categoryId,title,typeof desc==='function'?desc(l):desc,l.labor+l.material+l.expense)};
+ const item=(g,name,n,rate,desc)=>push(g,name,desc,money(n*rate));
+ tags.push(s.business);
+ if(area)tags.push(fmt(area)+'평 · '+fmt(floorM2)+'㎡');
+ if(!area&&needsArea)missing.push('전용면적을 입력하세요. 평수 기준 공사는 계산 전입니다.');
+ if(s.floor!=='none')tags.push(floorNames[s.floor]);
+ const ws=[s.wallBoard?'석고':'',s.wallPaint?'도장':''].filter(Boolean);
+ const cs=[s.ceilingBoard?'석고':'',s.ceilingPaint?'도장':''].filter(Boolean);
+ if(ws.length)tags.push('벽체 '+ws.join('·'));
+ if(cs.length)tags.push('천장 '+cs.join('·'));
+ const surfaceFloor=catalogById.get(s.floor);
+ if(area&&surfaceFloor?.floorOption){
+  const d=surfaceFloor,n=d.unit==='평'?area:floorM2,l=money(n*d.labor),m=money(n*d.material);
+  push('finish-floor',d.name,fmt(n)+d.unit+' · '+d.desc+'\n인건비 '+won(d.labor)+' × '+fmt(n)+' = '+won(l)+' / 자재비 '+won(d.material)+' × '+fmt(n)+' = '+won(m),l+m)
+ }else if(area&&s.floor==='porcelain'){
+  const amount=money(floorM2*s.tileM)+money(floorM2*s.tileL);
+  push('porcelain','바닥 포세린 타일',fmt(floorM2)+'㎡ × '+won(s.tileM+s.tileL)+'/㎡ · 600×600, 접착제·줄눈·시공 포함',amount);
+ }else if(area&&s.floor==='tile'){
+  add('tile-600x600-product','바닥 타일 자재',area,l=>'600×600, 발주 여유 15% · '+l.orderQuantity+'박스 × '+won(unitPrice('tile600')));
+  add('tile-floor-pressure','바닥 타일 압착 시공',area,fmt(area)+'평 × '+won(unitPrice('tileInstall')))
+ }else if(area&&s.floor==='deco')add('floor-deco','데코타일 3mm',area,fmt(area)+'평 × '+won(unitPrice('deco')));
+ function gypsum(l,qty){return qty+' · 목상 및 석고 2겹 · '+l.details.workerDays+'인일, 석고보드 '+l.details.boardSheets+'장, 각재 '+l.details.studBundles+'단'}
+ if(ws.length&&wall){
+  const w=fmt(wall)+'㎡'+(s.wallM2?' 입력':s.wallLength?' 길이 환산':' 가정');
+  if(s.wallBoard){
+   if(legacy)add('carpentry-wall-single','벽체 석고 단면',wallP,l=>gypsum(l,w));
+   else if(s.wallLabor==null||s.wallMaterial==null)wait('wall','벽 석고작업','인건비와 자재비 단가를 모두 입력하세요.');
+   else{
+    const labor=money(wall*s.wallLabor),material=money(wall*s.wallMaterial);
+    const laborExpr=fmt(wall)+'㎡ × '+won(s.wallLabor)+'/㎡';
+    const materialExpr=fmt(wall)+'㎡ × '+won(s.wallMaterial)+'/㎡';
+    wallBreakdown={labor,material,laborExpr,materialExpr};
+    push('wall','벽 석고작업 · '+fmt(wall)+'㎡','인건비  '+laborExpr+' = '+won(labor)+'\n자재비  '+materialExpr+' = '+won(material)+'\n목상 포함 · 단면 2겹 · 도장 별도'+(s.wallM2?'':s.wallLength?' · 길이 환산':' · 면적 추정'),labor+material);
+   }
+  }
+  if(s.wallPaint)add('paint-wall','벽체 수성도장',wallP,w+' · '+fmt(wallP)+'평 × '+won(unitPrice('paintWall')));
+  if(!s.wallM2&&!s.wallLength)notes.push(wallBasis+'. 벽 실측 면적을 우선 적용합니다.')
+ }
+ if(ws.length&&!wall)wait('wall','벽체 '+ws.join('·'),'벽 면적(㎡)을 입력하세요.');
+ if(s.ceilingBoard&&area)add('carpentry-ceiling','천장 석고',area,l=>gypsum(l,fmt(area)+'평'));
+ if(s.ceilingPaint&&area)add('paint-ceiling','천장 수성도장',area,fmt(area)+'평 × '+won(unitPrice('paintCeiling')));
+ if(s.electric){tags.push('기본 전기·조명');if(area)item('elec','기본 전기·LED 조명',area,s.electricRate,fmt(area)+'평 × '+won(s.electricRate)+' · 기본 배선과 LED 조명 일괄')}
+ if(s.mirrors!==0){
+  const type=s.mirrorType, m=s.mirrors, seats=type==='unknown'||!m?'':' · '+fmt(m*(type==='double'?2:1))+'석';
+  const label=(type==='unknown'?'':mirrorNames[type]+' ')+'경대'+(m?' '+fmt(m)+'대':'')+seats;
+  tags.push(label);
+  if(!m)wait('mirror',label,'수량 입력 필요');
+  else if(type==='unknown')wait('mirror',label,'단면 또는 양면 선택 필요');
+  else if(!s.mirrorCost)wait('mirror',label,'한 대당 제작·설치 단가 미입력');
+  else item('mirror',label,m,s.mirrorCost,fmt(m)+'대 × '+won(s.mirrorCost)+' · 경대 본체 기준, 의자 제외');
+ }
+ if(s.shampoo!==0){
+  tags.push('샴푸대'+(s.shampoo?' '+s.shampoo+'대':''));
+  if(s.shampoo)item('shampoo','샴푸대',s.shampoo,s.shampooRate,s.shampoo+'대 × '+won(s.shampooRate)+' · 준비된 배관 연결, 배관 신설 제외');
+  else wait('shampoo','샴푸대','대수 확인 필요')
+ }
+ if(s.three){
+  tags.push('3상 변경');
+  if(!s.kw)wait('panel','분전함 3상 변경','적용 용량 미확인');
+  else if(s.kw>50)wait('panel','분전함 3상 변경','50kW 초과 · 전문업체 견적 필요');
+  else add(s.kw<=35?'electrical-three35':'electrical-three50','분전함 내부 3상 변경',1,fmt(s.kw)+'kW · 내부 변경 1식, 한전 증설비 제외')
+ }
+ if(s.upgrade){
+  tags.push('전기 증설');
+  if(!s.upgradeCost)wait('upgrade','전기 증설','증설 별도 견적 미입력');
+  else item('upgrade','전기 증설',1,s.upgradeCost,'추가 부담액 1식 · 내부 3상 변경비 제외')
+ }
+ if(s.clean){tags.push('준공청소');if(area)add('cleaning-final','준공청소',area,fmt(area)+'평 × '+won(unitPrice('clean'))+' · 최소 '+won(cleanMinimum))}
+ const relevant=lines.filter(x=>['paint','tile','flooring'].includes(x.id));
+ if(relevant.length){
+  const rows=[];
+  if(s.wallPaint&&wall)rows.push({id:'paint-wall',quantity:wallP});
+  if(s.ceilingPaint&&area)rows.push({id:'paint-ceiling',quantity:area});
+  if(area&&s.floor==='deco')rows.push({id:'floor-deco',quantity:area});
+  if(area&&s.floor==='tile')rows.push({id:'tile-floor-pressure',quantity:area});
+  for(const [k,g] of Object.entries(D.calculateEstimate({lines:rows}).categories))if(g.minimumLaborAdjustment)push(k,({paint:'도장',tile:'타일',flooring:'바닥'})[k]+' 최소 인건비 보정','다함 ERP의 공종별 최소 인건비 적용',g.minimumLaborAdjustment)
+ }
+ const onlyExtra=shopRows.length>0&&!lines.length&&!needsArea;
+ if(shop.lines.length){
+  lines.push(...shop.lines);missing.push(...shop.pending);
+  notes.push(...shop.warnings);
+  if(shop.priced)tags.push('상가 공종 '+shop.priced+'건');
+ }
+ const subtotal=lines.reduce((a,b)=>a+(b.amount||0),0);
+ const totals=D.calculateCommercialTotals({labor:subtotal-shop.material,material:shop.material,expense:0},{managementRate:s.rate,profitRate:0,vatRate:10});
+ return {lines,missing,notes,tags,totals,shop,onlyExtra,wall,area,wallBreakdown,wallOnly,needsArea,wallBasis,heightM}
+}
+
+
+const shopExample='간접 등박스 6m, 카운터 제작 3m, 목재 가벽 4m, 벽 선반 2m, 히든도어 1세트';
+const catalogById=new Map(SHOP_CATALOG.map(e=>[e.id,e]));
+let shopRows=[], shopOverrides=false;
+const unitCostNotice='직선형 등박스 기본 단가는 1m당 인건비 '+won(entry('105').labor)+', 자재비 '+won(entry('105').material)+'입니다. 도장과 LED 설치는 별도입니다.';
+const shopKey=(o)=>JSON.stringify([o.id,o.qty,o.length,o.width,o.height,o.count,o.labor,o.material,...(o.autoArea?[true]:[])]);
+function newRow(o,key=''){
+ const def=catalogById.get(String(o.id));
+ const mode=def.id==='105'&&o.length&&o.width?'perimeter':(o.length&&def.kind==='area')?'rectangle':def.kind==='partition'&&!o.qty?'partition':'direct';
+ return {id:def.id,from:key,mode,autoArea:!!o.autoArea,qty:o.qty??null,length:o.length??null,height:o.height??(heightMm/1000),width:o.width??null,innerL:null,innerW:null,count:o.count??1,labor:o.labor??def.labor,material:o.material??def.material,disabled:false};
+}
+function readShopText(raw,reset=false,restored=null){
+ const x=parseExtraScope(raw,SHOP_CATALOG);
+ const result=parseScope(x.rest);
+ const fromFloor=x.items.filter(o=>catalogById.get(o.id)?.floorOption);
+ if(!restored&&fromFloor.length===1&&result.floor==='none'){
+  const f=fromFloor[0];
+  if(f.autoArea&&f.labor==null&&f.material==null){
+   result.floor=f.id;x.items=x.items.filter(o=>o!==f)
+  }
+ }
+ if(fromFloor.length>1||fromFloor.length&&['porcelain','tile','deco'].includes(result.floor))result.notes.push('바닥 마감이 여러 건입니다. 구간별 실측 면적을 확인하세요.');
+ if(fromFloor.length||x.items.length)result.notes=result.notes.filter(s=>!s.includes('평수와 공사 내용을 함께')&&!s.includes('바닥 마감재를 확인'));
+ if(x.items.some(o=>catalogById.get(o.id).group==='천장 마감')&&result.ceilingPaint)result.notes.push('천장 도장과 다른 마감을 함께 합산했습니다. 중복 여부를 확인하세요.');
+ if(x.items.some(o=>catalogById.get(o.id).group==='벽 마감')&&result.wallPaint)result.notes.push('벽 도장과 다른 마감을 함께 합산했습니다. 중복 여부를 확인하세요.');
+ if(x.items.length)result.notes=result.notes.filter(n=>!n.includes('평수와 공사 내용을 함께'));
+ result.notes.push(...x.notes.filter(n=>!n.includes('수량을 ')&&!n.includes('수량과 단위')));
+ if(restored){
+  shopRows=restored;shopOverrides=true;
+ }else{
+  const before=reset?[]:shopRows;
+  const occurrence=new Map();
+  const next=x.items.map(o=>{
+   const id=String(o.id), orig=shopKey(o);
+   const idx=(occurrence.get(id)||0)+1;
+   occurrence.set(id,idx);
+   const key=id+'-'+idx;
+   const old=before.find(r=>r.from===key);
+   if(old?.original===orig)return old;
+   const item=newRow(o,key);item.original=orig;
+   if(old?.rateEdit){
+    if(o.labor==null)item.labor=old.labor;
+    if(o.material==null)item.material=old.material;
+    item.rateEdit=true;
+   }
+   return item;
+  });
+  shopRows=next.concat(before.filter(o=>!o.from));
+  shopOverrides=shopRows.some(o=>o.changed||o.disabled||!o.from);
+ }
+ return result;
+}
+function validSavedRows(rows,priorArea=false){
+ if(!Array.isArray(rows)||rows.length>500)throw Error('rows');
+ return rows.map(o=>{
+  if(!o||!catalogById.has(o.id)||typeof o.from!=='string'||o.from.length>64||
+    typeof o.disabled!=='boolean'||!['direct','rectangle','frame','partition','perimeter'].includes(o.mode))throw Error('row');
+  const d=catalogById.get(o.id);
+  if(o.id==='105'&&priorArea){
+   const blank=newRow({id:'105'},o.from);
+   return {...blank,disabled:o.disabled,needsLength:true,changed:true};
+  }
+  if(o.mode==='frame'||o.mode==='perimeter'&&o.id!=='105'||o.mode==='rectangle'&&d.kind!=='area'||o.mode==='partition'&&d.kind!=='partition')throw Error('shape');
+  const copy={id:o.id,from:o.from,original:String(o.original||'').slice(0,400),mode:o.mode,disabled:o.disabled,rateEdit:!!o.rateEdit,changed:!!o.changed};
+  for(const k of ['qty','length','width','height','innerL','innerW','count','labor','material']){
+   if(o[k]!==null&&(!Number.isFinite(o[k])||o[k]<0||o[k]>1e9))throw Error('number');
+   copy[k]=o[k];
+  }
+  if(o.id==='105'&&o.needsLength)copy.needsLength=true;
+  if(o.autoArea&&d.autoSurface&&o.mode==='direct')copy.autoArea=true;
+  return copy;
+ });
+}
+function measureShop(o){
+ const d=catalogById.get(o.id);
+ let qty=o.qty, expression='',err='',n=o.count;
+ if(o.autoArea&&d.autoSurface&&o.mode==='direct'){const a=state().area;qty=a?(d.unit==='평'?a:D.toSquareMeters(a)):null;expression='전용면적 연동';if(!qty)err='전용면적이나 시공 수량을 입력하세요.'}
+ const pos=x=>Number.isFinite(x)&&x>0&&x<=1000;
+ if(o.mode==='partition'){
+  if(!pos(o.length)||!pos(o.height))err='길이와 높이를 m로 입력하세요.';
+  else{qty=o.length*o.height;expression=fmt(o.length)+'m × '+fmt(o.height)+'m'}
+ }else if(o.mode==='perimeter'||o.mode==='rectangle'){
+  if(!pos(o.length)||!pos(o.width))err='가로와 세로를 m로 입력하세요.';
+  else if(o.mode==='perimeter'){
+   qty=2*(o.length+o.width);expression='사각 둘레 2 × ('+fmt(o.length)+'m + '+fmt(o.width)+'m)';
+  }else{qty=o.length*o.width*(d.unit==='평'?.3025:1);expression=fmt(o.length)+'m × '+fmt(o.width)+'m'}
+ }
+ if(d.id==='105'&&o.mode==='direct'&&!(qty>0))err=o.needsLength?'이전 면적 견적입니다. 제작 길이(m)를 다시 입력하세요.':'등박스 제작 길이를 m로 입력하세요.';
+ if(d.wasteCost&&!(qty>0))err='폐기물 수량을 '+d.unit+' 단위로 직접 입력하세요.';
+ if(!err&&(!Number.isFinite(qty)||qty<=0||qty>100000||(d.kind==='count'&&!Number.isInteger(qty))))err='수량을 '+d.unit+' 단위로 입력하세요.';
+ if(!err&&(!Number.isInteger(n)||n<1||n>1000))err='동일 규격 수량은 1~1,000 사이의 정수로 입력하세요.';
+ if(!err&&(![o.labor,o.material].every(t=>Number.isInteger(t)&&t>=0&&t<=1e9)))err='인건비와 자재비를 원 단위로 입력하세요.';
+ if(!err&&!o.labor&&!o.material)err='단가가 0원입니다. 비용이 없으면 항목을 제외하세요.';
+ if(err)return {d,err,qty:null,total:null,expression:''};
+ if(n!==1)expression='('+(expression||fmt(qty)+d.unit)+') × '+fmt(n);
+ qty=+(qty*n).toFixed(d.surface?6:3);
+ if(!qty||qty>100000)return {d,err:'산출 수량을 확인하세요.',qty:null,total:null,expression:''};
+ const labor=money(o.labor*qty),material=money(o.material*qty);
+ const unitQty=fmt(qty)+d.unit;
+ return {d,qty,expression,unitQty,labor,material,total:labor+material,err:''};
+}
+function calcShop(s){
+ const rows=shopRows.map(o=>({...measureShop(o),o}));
+ const warnings=[],lines=[],pending=[],ids=new Set(),seen=new Set();
+ let wasteFirst=null;
+ for(const line of rows){
+  if(line.o.disabled||!line.d.wasteCost)continue;
+  if(!wasteFirst){wasteFirst=line.d;continue}
+  // Discard only the computed line. The next option can be used if the first is removed.
+  line.o={...line.o,disabled:true,wasteExcluded:true};
+  warnings.push('폐기물은 첫 항목인 '+wasteFirst.name+'('+wasteFirst.unit+')만 적용하고 나머지는 중복 제외했습니다. 변경하려면 첫 항목을 삭제하거나 제외하세요.');
+ }
+ let labor=0,material=0,priced=0;
+ for(const {d,o,err,expression,unitQty,labor:l,material:m,total,qty} of rows){
+  if(o.disabled)continue;
+  ids.add(o.id);
+  if(err){pending.push(d.name+' · '+err);lines.push({id:'extra',trade:d.trade,title:d.name,amount:null,desc:err});continue}
+  const sig=JSON.stringify([o.id,qty,o.labor,o.material]);
+  if(seen.has(sig))warnings.push(d.name+'의 같은 수량과 단가가 여러 번 입력됐습니다. 별도 구간인지 확인하세요.');
+  seen.add(sig);
+  priced++;labor+=l;material+=m;
+  const desc=(expression?expression+' = '+unitQty+' · ':'')+d.desc+'\n인건비 '+unitQty+' × '+won(o.labor)+' = '+won(l)+'  /  자재비 '+unitQty+' × '+won(o.material)+' = '+won(m);
+  lines.push({id:'extra',trade:d.trade,title:d.name+' · '+unitQty,amount:total,desc});
+ }
+ const has=(...list)=>list.some(id=>ids.has(String(id)));
+ if(has(180)&&has(108,201))warnings.push('카운터 제작은 본체 기준입니다. 별도 전면 목공이나 철제 하지가 제작 범위에 포함되는지 확인하세요.');
+ if(has(109)&&!has(180,108))warnings.push('곡면 가공은 추가금만 반영됩니다. 기본 카운터 제작비를 확인하세요.');
+ if(has(182)&&has(190))warnings.push('상판 두 종류가 선택됐습니다. 다른 구간인지 확인하세요.');
+ if(has(126)&&has(94))warnings.push('목재와 경량 가벽이 모두 선택됐습니다. 같은 벽이라면 한 종류만 남기세요.');
+ if(has(126,94)&&s.wallBoard)warnings.push('가벽은 양면 마감이 포함된 한쪽 면적 기준입니다. 기존 벽 석고 면적에서 가벽을 빼 주세요.');
+ if(s.floor!=='none'&&SHOP_CATALOG.some(d=>d.floorOption&&ids.has(d.id)))warnings.push('바닥 선택과 별도 바닥 마감 구간이 겹치지 않는지 확인하세요.');
+ if(has(105)&&has(121))warnings.push('등박스 단가에 포함된 단차는 천장 단차 목공 길이에서 빼 주세요.');
+ if(has(127,98,99)&&s.ceilingBoard)warnings.push('천장 목상·석고와 별도 천장 항목의 시공 구간이 겹치는지 확인하세요.');
+ if(s.electric&&SHOP_CATALOG.some(d=>d.group==='조명·전기'&&ids.has(d.id)))warnings.push('기본 전기·조명과 개별 항목을 함께 합산했습니다. 기본 공사에 포함된 기구는 제외하세요.');
+ if(has(119)&&has(342))warnings.push('대기 벤치에 하부틀이 포함됩니다. 벤치 골조와 겹치는 구간을 확인하세요.');
+ return {rows,lines,pending,priced,labor,material,warnings:[...new Set(warnings)],ids};
+}
+
+
+const tradeNames=["가설·보양","철거","폐기물","금속","창호","설비 1차","냉난방","환기·덕트","경량","소방","전기 1차","통신","방수","일반 미장","목공","타일","석재","도장","특수미장","인테리어 필름","도배","패널·흡음","바닥 마감","제작가구","유리·거울","설비 2차","전기 2차·조명","간판·사인","기성 집기","준공청소"];
+const basicTrade={"wall":"목공","ceiling":"목공","paintWall":"도장","paintCeiling":"도장","porcelain":"타일","deco":"바닥 마감","electric":"전기 1차","mirror1":"제작가구","mirror2":"제작가구","shampoo":"설비 2차","panel35":"전기 1차","upgrade":"전기 1차","clean":"준공청소","carpentry":"목공","flooring":"바닥 마감","tile":"타일","paint":"도장","elec":"전기 1차","electrical":"전기 1차","panel":"전기 1차","mirror":"제작가구","cleaning":"준공청소"};
+const boardChoices=[{"id":"wall","name":"벽 석고 작업 2P","trade":"목공","desc":"목상 포함, 한 면 두 겹 · 가벽 면적 제외, 최종 마감 별도","aliases":["벽체 석고","석고보드","벽석고작업"],"check":"wallBoard","target":"wallM2","guide":"벽 면적(㎡) 입력"},{"id":"ceiling","name":"천장 석고 작업 2P","trade":"목공","desc":"목상 포함, 석고보드 두 겹 · 최종 마감 별도","aliases":["천정 석고","석고보드","천장석고작업"],"check":"ceilingBoard","target":"area","guide":"전용면적(평) 기준 · 인일 및 발주 수량 적용"}];
+const tradePicker=["fl-demodeco","26","demo-floor-wood","32","25","33","24","waste-area","waste","202","201","fmetal","w-metal","99","c-metal","294","295","106","112","130","116","298","299","300","301","54","42","43","49","50","61","94","95","98","93","73","84","62","fl-water","tile-wall-level","w-mesh","c-mesh","fl-crack","fl-patch","wall","96","104","128","107","ceiling","127","92","105","121","122","126","120","115","129","108","109","111","125","113","117","118","119","123","124","fveneer","fpanel","198","wallTile","w-brick","fl-polishtile","fl-terrazzo","fl-mosaic","154","fl-marble","fl-granite","fl-caststone","w-strip","w-crack","134","w-skim","w-primer","c-strip","c-crack","c-joint","c-skim","c-primer","fpaint","fstain","142","w-stucco","w-euro","w-micro","w-texture","w-clay","c-stucco","c-euro","c-micro","c-texture","fl-micro","fl-vintage","137","c-sheet","141","wallpaper-paper","wallpaper-silk","wallpaper-fire","w-fabric","wallpaper-silk-ceiling","wallpaper-fire-ceiling","110","w-board","w-veneer","w-hpl","c-board","c-veneer","w-felt","w-acoustic","c-felt","c-acoustic","fl-sand","fl-grind","fl-prime","175","floor-lvt","floor-pvc","fl-marmo","floor-carpet","fl-rollcarpet","fl-wood","fl-laminate","fl-solid","fl-herringbone","paint-epoxy-coat","paint-epoxy-1","paint-epoxy-3","fl-urethane","fl-polish","fl-hardener","fl-spc","fl-cork","fl-rubber","fl-sport","fl-turf","163","176","164","180","186","187","188","storage","drawer","tall","upper","181","189","192","194","183","114","336","337","193","182","ftop","190","206","207","296","297","341","fmirror","46","47","184","185","74","79","75","211","212","213","214","215","217","218","221","305","306","308","309","310","312","342","338","339","343","fcushion"].map(id=>catalogById.get(id)||boardChoices.find(d=>d.id===id));
+function byTrade(rows,which,drawLine,amount){
+ const groups=new Map(tradeNames.map(t=>[t,[]]));
+ rows.forEach((row,index)=>{
+  const key=which(row)||'기타';
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push({row,index})
+ });
+ return Array.from(groups,([trade,lines])=>{
+  if(!lines.length)return '';
+  const prices=lines.map(v=>amount(v.row)).filter(Number.isFinite);
+  const sub=prices.length?fmt(prices.reduce((x,y)=>x+y,0))+'원':'';
+  return '<div class="quick-trade"><strong>'+esc(trade)+'</strong><b>'+sub+'</b></div>'+lines.map(v=>drawLine(v.row,v.index)).join('')
+ }).join('')
+}
+function quickTrade(l,s){
+ if(l.trade)return l.trade;
+ if(l.id==='finish-floor')return catalogById.get(s.floor)?.trade;
+ if(l.id==='paint'&&(/^천장/.test(l.title)||!s.wallPaint))return basicTrade.paintCeiling;
+ if(l.id==='wall'&&!s.wallBoard)return basicTrade.paintWall;
+ if(l.id==='carpentry'&&/^천장/.test(l.title))return basicTrade.ceiling;
+ if(l.id==='mirror'&&s.mirrorType==='double')return basicTrade.mirror2;
+ return basicTrade[l.id]
+}
+let shopGroup='추천', shopDraft=null,shopIndex=-1;
+const suggested=['105','180','126','94','215','182','183','130','117','119','113','123','121','129','54','343'];
+function drawShop(info,only){
+ const {rows,priced,material,labor,ids}=info;
+ $('shopPanel').hidden=!rows.length;
+ document.body.classList.toggle('onlyExtra',only);
+ document.body.classList.toggle('withExtra',!!rows.length);
+ $('shopCount').textContent=rows.length?priced+'건 반영':'';
+ $('shopRows').innerHTML=byTrade(rows,line=>line.d.trade,({o,d,unitQty,labor,material,total,expression,err},idx)=>{
+  const off=o.disabled,skip=off||!!err;
+  const note=o.wasteExcluded?'폐기물 중복 제외 · 앞의 폐기물 항목을 제외하면 이 항목을 적용합니다.':off?'문장에서 선택됨 · 다시 누르면 복원합니다.':err||[expression,d.desc].filter(Boolean).join(' · ');
+  return `<button class="x-grid x-row${skip?' x-skip':''}${!off&&err?' x-pending':''}" data-item="${idx}" aria-label="${esc(d.name)} ${o.wasteExcluded?'중복 제외':off?'복원':'치수와 단가 수정'}">
+    <span class="x-name">${esc(d.name)}</span><span class="x-qty">${esc(unitQty||d.unit)}</span>
+    <span class="x-l">${skip?'—':fmt(labor)}</span><span class="x-m">${skip?'—':fmt(material)}</span><span class="x-amount">${o.wasteExcluded?'중복 제외':off?'제외됨':err?'입력 필요':fmt(total)}</span>
+    <small>${esc(note)}</small></button>`;
+ },line=>line.o.disabled||line.err?null:line.total);
+ $('shopSubtotal').innerHTML='<strong>선택 항목 소계</strong><b class="x-l">'+fmt(labor)+'</b><b class="x-m">'+fmt(material)+'</b><b class="x-amount">'+fmt(labor+material)+'</b>';
+ $('shopReminder').textContent=ids.has('105')?'등박스는 실제 제작 길이만 반영합니다. LED는 설치 길이를 별도로 입력하세요.':'';
+ const related=new Set();
+ const pairs={'105':['215','93','122'],'180':['182','84','109'],'126':['130','95','128'],'94':['95','106'],'113':['114','221'],'183':['107'],'117':['118'],'215':['105'],'342':['119'],'192':['54','343'],'181':['182','184','46']};
+ for(const id of ids)for(const k of pairs[id]||[])if(!ids.has(k))related.add(k);
+ const options=Array.from(related).slice(0,5);
+ $('shopRelated').innerHTML=options.length?'<strong style="font-size:14px">함께 검토</strong>'+options.map(id=>`<button type="button" data-extra="${id}">＋ ${esc(catalogById.get(id).name)}</button>`).join(''):'';
+}
+function listShop(){
+ const groups=['추천','전체',...tradeNames.filter(t=>tradePicker.some(d=>d.trade===t))];
+ $('itemGroups').innerHTML=groups.map(g=>`<button type="button" data-group="${esc(g)}" aria-pressed="${g===shopGroup}">${esc(g)}</button>`).join('');
+ const normalize=q=>String(q).toLowerCase().replace(/[\s·]/g,'');
+ const query=normalize($('itemSearch').value);
+ const choices=shopGroup==='추천'?tradePicker.filter(d=>d.check||suggested.includes(d.id)):tradePicker;
+ const rows=query?tradePicker.filter(d=>[d.name,...d.aliases,d.trade,d.desc].some(a=>normalize(a).includes(query))):choices.filter(d=>shopGroup==='추천'||shopGroup==='전체'||d.trade===shopGroup);
+ $('listCount').textContent=(query?'검색 결과':shopGroup)+' '+rows.length+'개';
+ $('itemChoices').innerHTML=rows.map(d=>`<button class="x-choice" data-add="${d.id}"><span>${esc(d.name)}${(d.check?$(d.check).checked:shopRows.some(o=>!o.disabled&&o.id===d.id))?'<em>선택됨</em>':''}</span><small>${esc(d.desc)}</small><b>${d.check?esc(d.guide):fmt(d.labor)+' + '+fmt(d.material)+' / '+d.unit}</b></button>`).join('')||'<p>검색어를 줄이거나 다른 공종을 선택하세요.</p>';
+ $('itemChoices').parentElement.scrollTop=0;
+}
+function openCatalog(){
+ $('itemSearch').value='';shopGroup='추천';listShop();$('itemList').showModal();
+}
+function shopField(k,title,v,step='any',min=0,max=100000){
+ return `<label>${esc(title)}<input id="x-${k}" data-shop-field="${k}" type="number" inputmode="${step===1?'numeric':'decimal'}" step="${step}" min="${min}" max="${max}" value="${esc(v??'')}" placeholder="입력" required></label>`;
+}
+function shopDimensions(){
+ const o=shopDraft,d=catalogById.get(o.id),perimeter=o.mode==='perimeter';
+ const choices=o.id==='105'?[['direct','길이 입력'],['perimeter','사각 둘레']]:d.kind==='partition'?[['partition','길이 × 높이'],['direct','면적 입력']]:d.kind==='area'?[['direct','면적 입력'],['rectangle','가로 × 세로']]:[];
+ $('methodChoice').innerHTML=choices.map(([m,label])=>`<button type="button" data-method="${m}" aria-pressed="${o.mode===m}">${label}</button>`).join('');
+ const pos=(k,label)=>shopField(k,label,o[k],'any',0.001,1000);
+ let fields=o.mode==='partition'?pos('length','벽 길이 (m)')+pos('height','높이 (m)'):
+  o.mode==='direct'?shopField('qty',d.kind==='count'?'수량 ('+d.unit+')':d.kind==='length'?'제작·시공 길이 (m)':'시공 면적 ('+d.unit+')',o.qty,d.kind==='count'?1:'any',d.kind==='count'?1:.001):
+  pos('length','가로 (m)')+pos('width','세로 (m)');
+ if(d.kind!=='count')fields+=shopField('count','동일 규격 수량 (개)',o.count,1,1,1000);
+ $('dimFields').innerHTML=fields;
+ $('dimensionSketch').hidden=!perimeter;
+}
+function draftPrice(){
+ const o=shopDraft,d=catalogById.get(o.id);
+ $('costFields').innerHTML=shopField('labor','인건비 (원/'+d.unit+')',o.labor,1,0,1e9)+shopField('material','자재비 (원/'+d.unit+')',o.material,1,0,1e9);
+ $('rateGuide').innerHTML=(o.id==='105'?unitCostNotice:'상가 기본 단가입니다. 현장 단가로 수정할 수 있습니다.')+' <button id="resetItemCost" type="button">기본 단가 복원</button>';
+}
+function previewDraft(){
+ const o=shopDraft,calc=measureShop(o),d=calc.d;
+ const duplicate=shopRows.some((r,i)=>i!==shopIndex&&!r.disabled&&r.id===o.id);
+ const err=calc.err||($('editorBody').querySelector('input:invalid')?'입력 범위를 확인하세요.':'');
+ $('itemWarning').textContent=err||(duplicate?'같은 공종이 있습니다. 다른 구간만 추가해 주세요.':'');
+ $('itemApply').disabled=!!err;
+ $('extraFormula').textContent=err?(o.mode==='perimeter'?'사각 둘레 = (가로 + 세로) × 2':d.name+' · '+d.unit+' 기준'):(calc.expression?calc.expression+' = ':'적용 수량 ')+calc.unitQty;
+ if(o.mode==='perimeter'){
+  const rw=+o.length,rh=+o.width;
+  const w=rw&&rh?Math.max(36,Math.min(180,68*rw/rh)):156,h=rw&&rh?Math.max(24,Math.min(68,180*rh/rw)):66;
+  $('dimensionSketch').innerHTML='<svg role="img" aria-label="사각형의 네 변 길이를 합산" viewBox="0 0 350 96"><rect x="'+(102-w/2)+'" y="'+(48-h/2)+'" width="'+w+'" height="'+h+'" fill="none" stroke="#6346c7" stroke-width="4"/><g fill="#192751" font-size="14"><text x="210" y="39">네 변 전체 길이</text><text x="210" y="64">(가로 + 세로) × 2</text></g></svg>';
+ }
+ $('itemTotal').innerHTML=err?'':`<div><span>인건비 ${calc.unitQty} × ${won(o.labor)}</span><b>${won(calc.labor)}</b></div><div><span>자재비 ${calc.unitQty} × ${won(o.material)}</span><b>${won(calc.material)}</b></div><div><b>직접공사비</b><strong>${won(calc.total)}</strong></div>`;
+}
+function openItem(id,index=-1){
+ shopIndex=index;
+ const d=catalogById.get(id);
+ shopDraft=index<0?newRow({id,qty:d.kind==='count'&&!d.wasteCost?1:null}):{...shopRows[index]};
+ if(shopDraft.autoArea){shopDraft.qty=measureShop(shopDraft).qty;shopDraft.autoArea=false;}
+ $('editHeading').textContent=d.name;
+ $('itemScope').textContent=d.desc;
+ $('itemDelete').hidden=index<0;
+ $('itemDelete').textContent=shopDraft.from?'견적에서 제외':'항목 삭제';
+ $('itemApply').textContent=index<0?'견적에 추가':'변경 적용';
+ shopDimensions();draftPrice();previewDraft();
+ $('editor').showModal();$('editorBody').scrollTop=0;
+}
+function finishItem(remove=false){
+ if(!remove&&($('itemApply').disabled||measureShop(shopDraft).err))return;
+ let idx=shopIndex;
+ if(remove){
+  if(shopRows[idx].from)shopRows[idx].disabled=true;else shopRows.splice(idx,1);
+ }else{
+  shopDraft.changed=true;delete shopDraft.needsLength;
+  if(idx<0){idx=shopRows.length;shopRows.push(shopDraft)}else shopRows[idx]=shopDraft;
+ }
+ shopOverrides=true;
+ $('editor').close();if($('itemList').open)$('itemList').close();
+ draw();
+ if(!remove){
+  const row=$('shopRows').querySelector('[data-item="'+idx+'"]');
+  row?.focus({preventScroll:true});row?.scrollIntoView({block:'nearest'});
+ }
+}
+$('phoneShopTotal').onclick=()=>document.querySelector('.summary').scrollIntoView({block:'start'});
+const surfText='미용실 25평, 기존 데코타일 철거, 셀프레벨링, 바닥 마모륨, 벽 프라이머 30㎡, 벽 스타코 30㎡, 천장 프라이머, 천장 유럽미장';
+$('surfSample').onclick=()=>start(surfText);
+$('shopSample').onclick=()=>start(shopExample);
+for(const node of document.querySelectorAll('[data-catalog]'))node.onclick=openCatalog;
+for(const node of document.querySelectorAll('[data-close]'))node.onclick=()=>node.closest('dialog').close();
+$('itemSearch').oninput=()=>{shopGroup='전체';listShop()};
+$('itemGroups').onclick=e=>{const n=e.target.closest('[data-group]');if(n){shopGroup=n.dataset.group;$('itemSearch').value='';listShop()}};
+$('itemChoices').onclick=e=>{const n=e.target.closest('[data-add]');if(!n)return;
+ const board=boardChoices.find(d=>d.id===n.dataset.add);
+ if(!board)return openItem(n.dataset.add);
+ $('itemList').close();
+ const check=$(board.check);
+ if(!check.checked){check.checked=true;changed(check)}
+ const field=$(board.target);
+ field.focus({preventScroll:true});field.scrollIntoView({block:'center'});field.select()};
+$('shopRelated').onclick=e=>{const n=e.target.closest('[data-extra]');if(n)openItem(n.dataset.extra)};
+$('shopRows').onclick=e=>{
+ const btn=e.target.closest('[data-item]');if(!btn)return;
+ const index=+btn.dataset.item,row=shopRows[index];
+ if(row.disabled){row.disabled=false;shopOverrides=true;draw()}else openItem(row.id,index);
+};
+$('methodChoice').onclick=e=>{
+ const n=e.target.closest('[data-method]');if(!n||n.dataset.method===shopDraft.mode)return;
+ const old=measureShop(shopDraft);
+ if(n.dataset.method==='direct'&&!old.err)shopDraft.qty=+(old.qty/shopDraft.count).toFixed(3);
+ if(n.dataset.method==='partition'&&!old.err&&shopDraft.height>0)shopDraft.length=+(old.qty/shopDraft.height/shopDraft.count).toFixed(4);
+ shopDraft.mode=n.dataset.method;shopDimensions();previewDraft();
+};
+$('editorBody').oninput=e=>{
+ const key=e.target.dataset.shopField;if(!key)return;
+ shopDraft[key]=e.target.value===''?null:e.target.valueAsNumber;
+ if(['labor','material'].includes(key))shopDraft.rateEdit=true;
+ previewDraft();
+};
+$('rateGuide').onclick=e=>{
+ if(e.target.id!=='resetItemCost')return;
+ const d=catalogById.get(shopDraft.id);
+ shopDraft.labor=d.labor;shopDraft.material=d.material;shopDraft.rateEdit=true;draftPrice();previewDraft();
+};
+$('itemApply').onclick=()=>finishItem();
+$('itemCancel').onclick=()=>$('editor').close();
+$('itemDelete').onclick=()=>finishItem(true);
+
+
+function field(k,on,needs=false){
+ $('L'+k).hidden=!on;$('L'+k).classList.toggle('need',!!needs);
+ $(k).disabled=!on
+}
+function draw(){
+ const s=state();const q=getQuote(s);
+ const wall=s.wallBoard||s.wallPaint;
+ drawShop(q.shop,q.onlyExtra);
+ const simple=q.wallOnly&&!s.area&&!legacy;
+ document.body.classList.toggle('simpleWall',simple);
+ $('conditionTitle').textContent=simple?'벽 석고작업':q.onlyExtra?'기본 공종과 관리비':'계산 조건';
+ $('wallCard').hidden=!wall;
+ $('convert').hidden=!(legacy&&s.wallBoard);
+ field('wallLabor',s.wallBoard&&!legacy,s.wallLabor===null);
+ field('wallMaterial',s.wallBoard&&!legacy,s.wallMaterial===null);
+ field('area',!simple,!s.area&&q.needsArea);field('wallM2',wall,!s.wallM2&&!s.wallLength);
+ $('wallCalc').hidden=legacy||!s.wallBoard;
+ $('wallGuide').hidden=!s.wallBoard;
+ $('wallGuide').textContent=legacy?'기존 파일의 인일·자재 발주량 올림 방식을 유지했습니다. ㎡ 단가로 전환하면 금액이 달라집니다.':'목상 포함, 한쪽 면에 석고보드 2겹 기준입니다. 도장은 별도입니다. 기본 단가는 ㎡당 인건비 '+won(defaultWallRates.wallLabor)+'과 자재비 '+won(defaultWallRates.wallMaterial)+'입니다.';
+ const split=q.wallBreakdown;
+ const calculateRow=(key,expression,n)=>'<div class="equation"><b>'+key+'</b><span>'+esc(expression)+'</span><strong>'+won(n)+'</strong></div>';
+ $('wallCalc').innerHTML=split&&!$('wallFields').querySelector('input:enabled:invalid') ?
+  calculateRow('인건비',split.laborExpr,split.labor)+calculateRow('자재비',split.materialExpr,split.material)+
+  '<div class="equation total"><b>벽 석고 합계</b><strong>'+won(split.labor+split.material)+'</strong></div>':
+  '<p style="padding:12px 0">벽 면적과 ㎡당 단가를 입력하세요.</p>';
+ $('harea').textContent=s.area?'바닥·천장 기준 '+fmt(D.toSquareMeters(s.area))+'㎡':'예) 25평은 25 입력';
+ $('wallM2').placeholder=q.wall?(s.wallLength?'환산 ':'가정 ')+fmt(q.wall)+'㎡':'실측값 입력';
+ $('hwallM2').textContent=s.wallM2?'':s.wallLength?'벽 길이로 계산했습니다.':s.area?'평수로 추정한 면적입니다.':'실제 시공 면적을 입력하세요.';
+ $('heightInfo').textContent=q.wall?q.wallBasis:'기준 층고 '+fmt(heightMm)+'mm';
+ $('dailyLength').textContent=s.wallBoard?'1인당 하루 4평 가정 시 목수 2명은 하루 약 '+fmt(+(D.toSquareMeters(8)/q.heightM).toFixed(2))+'m 시공':'';
+ $('heightApply').hidden=heightMm===DEFAULT_HEIGHT_MM;
+ field('mirrors',true,s.mirrors===null);field('mirrorType',s.mirrors!==0,s.mirrorType==='unknown');field('mirrorCost',s.mirrors!==0,!s.mirrorCost);
+ $('hmirrors').textContent=s.mirrors&&s.mirrorType==='double'?'양면 '+s.mirrors+'대 · 총 '+s.mirrors*2+'석':'경대 본체 기준으로 입력';
+ $('hmirrorCost').textContent=s.mirrorType==='double'?'양면 본체 1대 기준 · 좌석별 단가 아님':'경대 본체 기준 · 단면 또는 양면 선택';
+ field('kw',s.three,!s.kw||s.kw>50);$('hkw').textContent='35kW 이하 '+won(unitPrice('panel35'))+' · 36~50kW '+won(unitPrice('panel50'));
+ field('upgradeCost',s.upgrade,!s.upgradeCost);
+ field('shampoo',true,s.shampoo===null);field('rate',true);
+ field('tileL',s.floor==='porcelain');field('tileM',s.floor==='porcelain');field('shampooRate',s.shampoo!==0);field('electricRate',s.electric);
+ const bad=document.querySelector('.assumptions input:enabled:invalid');
+ const valid=!bad&&(!q.needsArea||s.area>0)&&q.totals.grandTotal>0;
+ $('mode').textContent=(shopOverrides||Object.keys(over).length||Object.keys(costs).length)?'직접 수정 반영':'자동 계산';
+ $('tags').innerHTML=q.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
+ $('hints').textContent=q.notes.join(' ');$('hints').hidden=!q.notes.length;
+ const problems=[...q.missing];
+ if(bad)problems.unshift('표시된 입력값의 단위와 범위를 확인하세요.');
+ if(!q.lines.length&&(s.area||shopRows.length))problems.push('공사 내용을 입력하거나 아래에서 공종을 선택하세요.');
+ const check=problems.length>0||s.notes.length>0||q.shop.warnings.length>0;
+ $('status').textContent=(valid?(problems.length||s.notes.length)?'금액을 산정한 항목만 합산 · 부가세 포함':'예상 견적금액 · 부가세 포함':'계산 대기');
+ $('total').textContent=valid?fmt(q.totals.grandTotal):'—';$('won').hidden=!valid;
+ $('phoneShopTotal').innerHTML='<span>'+(q.missing.length?'부분 합계':'예상 합계')+'<small>부가세 포함 · 내역 보기</small></span><b>'+(valid?won(q.totals.grandTotal):'입력 필요')+'</b>';
+ const count=q.lines.filter(i=>i.amount!==null).length;
+ $('summaryNote').textContent=simple?'벽 석고작업'+(q.wall?' · '+fmt(q.wall)+'㎡':''):s.business+(s.area?' '+fmt(s.area)+'평':'')+' · '+count+'건 반영'+(q.missing.length?' · '+q.missing.length+'건 확인 필요':'');
+ const sr=(title,amount,cls='')=>'<div class="totalrow '+cls+'"><span>'+esc(title)+'</span><b>'+fmt(amount)+'</b></div>';
+ const t=q.totals;
+ $('summaryLines').innerHTML=valid?sr('직접공사비',t.subtotal)+sr('일반관리비 '+fmt(s.rate)+'%',t.management)+sr('공급가액',t.supplyTotal,'base')+sr('부가세 10%',t.vat)+sr('예상 합계 (원)',t.grandTotal,'final'):'';
+ const notes=[...problems,...q.notes];
+ $('review').classList.toggle('done',!notes.length);
+ $('review').innerHTML=notes.length?'<b>'+(check?(problems.length?'미반영 항목 및 확인 사항':'확인할 항목'):'산정 가정')+'</b><ul>'+notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'입력한 공종과 단가가 모두 맞는지 확인하세요.';
+ $('items').innerHTML=byTrade(q.lines,l=>quickTrade(l,s),l=>'<div class="bid '+(l.amount===null?'pending':'')+'"><b>'+esc(l.title)+'</b><span>'+(l.amount===null?'미반영':fmt(l.amount))+'</span><small>'+esc(l.desc)+'</small></div>',l=>l.amount)||'<p>인식된 공사 항목이 없습니다.</p>';
+ $('basis').textContent='상가 기본 단가와 직접 입력한 단가를 적용합니다. 타일, 샴푸대와 추가 견적의 입력 단가는 관리비와 부가세를 더하기 전 금액입니다.';
+ if(s.wallBoard&&!legacy){
+  const note='벽 석고는 면적에 인건비·자재비 단가를 각각 곱하고 각 금액을 100원 단위로 반올림합니다. 목상과 단면 석고 두 겹을 기준으로 합니다. 실제 인일과 발주 수량을 올림한 견적과 차이가 날 수 있습니다.';
+  $('basis').textContent=simple?note:$('basis').textContent+' '+note;
+ }
+ if(wall&&q.wall&&(s.wallM2||s.wallLength))$('basis').textContent=q.wallBasis+'. '+$('basis').textContent;
+ if(q.shop.ids.has('105'))$('basis').textContent+=' 등박스 제작 길이와 LED 설치 길이는 별도 산정합니다.';
+ if(q.onlyExtra&&!q.lines.length)$('summaryNote').textContent='적용할 공종을 선택하세요.';
+ $('printSentence').textContent='내부 검토용 가견적 · '+(simple?'벽 석고작업 '+fmt(q.wall)+'㎡':q.tags.join(' / '));
+ $('print').disabled=!valid
+}
+$('sentence').addEventListener('input',e=>{if(!e.isComposing)updateText()});
+$('sentence').addEventListener('compositionend',()=>updateText());
+function changed(el){
+ const k=el.dataset.key;if(!k)return;
+ if(el.type==='checkbox')over[k]=el.checked;
+ else if(el.type==='number'){
+  const v=el.value===''?null:Math.max(0,el.valueAsNumber||0);
+  if(k in sampleRates){if(v===null)delete costs[k];else costs[k]=v}
+  else over[k]=v
+ }else over[k]=el.value;
+ if(k==='mirrorType'){over.mirrorCost=mirrorDefault(over.mirrorType);$('mirrorCost').value=over.mirrorCost??''}
+ draw()
+}
+document.querySelector('.assumptions').addEventListener('input',e=>changed(e.target));
+document.querySelector('.assumptions').addEventListener('focusout',e=>{
+ const k=e.target.dataset.key;if(k&&k in sampleRates&&e.target.value===''){e.target.value=sampleRates[k];delete costs[k];draw()}
+});
+function start(text){heightMm=DEFAULT_HEIGHT_MM;legacy=false;$('sentence').value=text;costs={};updateText(true)}
+$('wallSample').onclick=()=>start(wallSample);
+$('convert').onclick=()=>{legacy=false;heightMm=DEFAULT_HEIGHT_MM;buildFields()};
+$('heightApply').onclick=()=>{heightMm=DEFAULT_HEIGHT_MM;draw()};
+$('sample').onclick=()=>start(sample);
+$('undo').onclick=()=>start($('sentence').value);
+$('clear').onclick=()=>{start('');$('sentence').focus()};
+$('print').onclick=()=>window.print();
+$('save').onclick=()=>{
+ if(document.querySelector('.assumptions input:enabled:invalid'))return toast('입력 범위를 확인하세요.');
+ const data={heightMm,version:'daham-quick-4',legacy,extras:shopRows,text:$('sentence').value,over:catalogById.get(state().floor)?.floorOption?{...over,floor:state().floor}:over,costs};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='다함_문장가견적_'+parsed.business+(state().area?'_'+state().area+'평':'')+'.json';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1600);toast('이 화면의 불러오기로 이어서 작성할 수 있습니다.')
+};
+$('load').onclick=()=>{$('upload').value='';$('upload').click()};
+$('upload').onchange=async()=>{
+ const f=$('upload').files[0];if(!f)return;
+ try{
+  if(f.size>400000)throw Error();
+  const d=JSON.parse(await f.text());
+  if(!['daham-quick-1','daham-quick-2','daham-quick-3','daham-quick-4'].includes(d.version)||typeof d.text!=='string'||d.text.length>1200)throw Error();
+  for(const [k,v] of Object.entries(d.over)){
+   if(Object.hasOwn(tests,k)){if(typeof v!=='boolean')throw Error()}
+   else if(k==='floor'){if(!Object.hasOwn(floorNames,v))throw Error()}
+   else if(k==='mirrorType'){if(!Object.hasOwn(mirrorNames,v))throw Error()}
+   else if(!['area','wallM2','wallLabor','wallMaterial','kw','upgradeCost','mirrors','mirrorCost','shampoo'].includes(k)||(v!==null&&(!Number.isFinite(v)||v<0||v>1e9)))throw Error()
+  }
+  for(const [k,v] of Object.entries(d.costs))if(!Object.hasOwn(sampleRates,k)||!Number.isFinite(v)||v<0||v>1e9)throw Error();
+  if(d.heightMm!==undefined&&![2500,DEFAULT_HEIGHT_MM].includes(d.heightMm))throw Error();
+  const hasExtras=['daham-quick-3','daham-quick-4'].includes(d.version);const restored=hasExtras?validSavedRows(d.extras,d.version==='daham-quick-3'):[];
+  if(!confirm('지금 작성 중인 내용을 선택한 파일로 바꿀까요?'))return;
+  heightMm=d.heightMm??2500;legacy=hasExtras?d.legacy===true:d.version==='daham-quick-1';$('sentence').value=d.text;shopRows=[];shopOverrides=false;parsed=hasExtras?readShopText(d.text,true,restored):parseScope(d.text);over=d.over;costs=d.costs;buildFields();toast(restored.some(o=>o.needsLength&&!o.disabled)?'기존 등박스는 길이 입력 전까지 합계에서 제외합니다.':'가견적을 불러왔습니다.')
+ }catch{toast('문장 가견적에서 저장한 JSON 파일을 선택하세요.')}
+};
+
+start(location.hash==='#finishes'?surfText:location.hash==='#shop'?shopExample:location.hash==='#wall'?wallSample:location.hash==='#sample'?sample:'');
+
+// Preserve the quick estimate's rounded amounts, pending items and separately priced finishes.
+function quickDetailPayload(s,q){
+ const area=s.area||0, wall=q.wall||0, rows=[], notes=[...q.notes];
+ const floor='바닥 마감', walls='벽 마감', ceil='천장 마감', wood='목공·가벽', electric='전기·조명', furniture='집기·제작가구';
+ const add=(id,group,name,unit,qty,labor,material,desc,attrs={})=>rows.push({id,group,name,unit,qty:qty||0,labor:labor||0,material:material||0,desc,...attrs});
+ const bundle=(id,group,name,unit,qty,price,scope)=>add(id,group,name,unit,qty,0,price,scope+(price?' · 인건비·자재비 합산단가':' · 단가 확인'),{method:'bundle'});
+ const line=(id,group,name,key,qty,unit,desc)=>{
+  const c=D.calculateLine({id:key,quantity:qty}), {laborUnit,materialUnit}=c.applied;
+  if(key==='tile-600x600-product')return add(id,group,name,'박스',c.orderQuantity,entry('tile600').labor,entry('tile600').material,'600×600 · 발주 여유 15%');
+  if(key.startsWith('carpentry-')){
+   const d=c.details;
+   return add(id,group,name,'식',qty?1:0,c.labor,c.material,qty?fmt(qty)+'평 · '+d.workerDays+'인일 · 석고 2겹 '+d.boardSheets+'장 · 각재 '+d.studBundles+'단':'평수 입력 후 인건비와 자재비 확인');
+  }
+  add(id,group,name,unit,qty,laborUnit,materialUnit,desc);
+  const rest=qty?c.labor-money(qty*laborUnit):0;
+  if(rest>0)add('min-'+id,group,name+' 최소 인건비 보정','식',1,rest,0,'가견적 기준 · 면적 변경 시 재확인');
+ };
+ const surf=catalogById.get(s.floor);
+ if(surf?.floorOption)add(surf.id,surf.group,surf.name,surf.unit,surf.unit==='평'?area:D.toSquareMeters(area),surf.labor,surf.material,surf.desc,{mode:'floor'});
+ if(s.floor==='porcelain')add('porcelain',floor,'바닥 포세린 타일','㎡',D.toSquareMeters(area),s.tileL,s.tileM,'600×600 · 접착제·줄눈·시공 포함');
+ if(s.floor==='tile'){
+  line('tile600',floor,'바닥 타일 자재','tile-600x600-product',area,'박스','');
+  line('tileInstall',floor,'바닥 타일 압착 시공','tile-floor-pressure',area,'평','타일 본품 별도');
+ }
+ if(s.floor==='deco')line('deco',floor,'데코타일 3mm','floor-deco',area,'평','바닥 마감');
+ if(s.wallBoard){
+  if(legacy)line('wallLegacy',wood,'벽체 석고 단면 2P','carpentry-wall-single',D.toPyeong(wall),'평','');
+  else{
+   const valid=s.wallLabor!=null&&s.wallMaterial!=null;
+   add('wall',wood,'벽 석고작업 2P','㎡',wall,valid?s.wallLabor:0,valid?s.wallMaterial:0,'목상 포함 · 단면 2겹 · 도장 별도'+(!s.wallM2&&!s.wallLength?' · 추정 면적':''));
+  }
+ }
+ if(s.wallPaint)line('paintWall',walls,'벽체 수성도장','paint-wall',D.toPyeong(wall),'평',wall?fmt(wall)+'㎡ 환산':'면적 확인');
+ if(s.ceilingBoard)line('ceiling',wood,'천장 목상·석고 2P','carpentry-ceiling',area,'평','');
+ if(s.ceilingPaint)line('paintCeiling',ceil,'천장 수성도장','paint-ceiling',area,'평','석고 별도');
+ if(s.electric){
+  if(s.electricRate===unitPrice('electric')&&money(area*entry('electric').labor)+money(area*entry('electric').material)===money(area*s.electricRate))add('electric',electric,'기본 전기·LED 조명','평',area,entry('electric').labor,entry('electric').material,'기본 배선·LED 조명');
+  else bundle('electric',electric,'기본 전기·LED 조명','평',area,s.electricRate,'기본 배선·LED 조명');
+ }
+ if(s.mirrors!==0){
+  const side=s.mirrorType, known=side==='double'||side==='single', n=s.mirrors||0;
+  const title=known?mirrorNames[side]+' 경대':'경대 (단면·양면 확인)';
+  const scope=known&&n?fmt(n)+'대 · '+fmt(side==='double'?2*n:n)+'석 · 의자 제외':'본체 기준 · 의자 제외';
+  const id=known?(side==='double'?'mirror2':'mirror1'):'mirrorUnknown';
+  if(known&&s.mirrorCost===unitPrice(id)&&s.mirrorCost)add(id,furniture,title,'대',n,entry(id).labor,entry(id).material,scope,{method:'team'});
+  else if(known&&s.mirrorCost)bundle(id,furniture,title,'대',n,s.mirrorCost,scope);
+  else add(id,furniture,title,'대',n,0,0,scope+' · 제작 단가 확인',{method:'team'});
+ }
+ if(s.shampoo!==0){
+  if(s.shampooRate===unitPrice('shampoo'))add('shampoo','설비·방수','샴푸대','대',s.shampoo,entry('shampoo').labor,entry('shampoo').material,'기존 배관 연결 · 배관 신설 별도');
+  else bundle('shampoo','설비·방수','샴푸대','대',s.shampoo,s.shampooRate,'기존 배관 연결 · 배관 신설 별도');
+ }
+ if(s.three){
+  if(s.kw>0&&s.kw<=50)line(s.kw<=35?'panel35':'panel50',electric,'분전함 내부 3상 변경',s.kw<=35?'electrical-three35':'electrical-three50',1,'식',fmt(s.kw)+'kW · 증설 별도');
+  else add('panelOther',electric,'분전함 3상 변경','식',1,0,0,s.kw?'50kW 초과 · 별도 견적':'용량 확인 후 단가 입력');
+ }
+ if(s.upgrade)bundle('upgrade',electric,'전기 증설','식',1,s.upgradeCost,'분전함 내부 변경비 제외');
+ if(s.clean)line('clean','청소·경비','준공청소','cleaning-final',area,'평','최소 '+won(cleanMinimum));
+ for(const l of q.lines)if(l.title.endsWith('최소 인건비 보정'))add('min-'+l.id,l.id==='paint'?(s.wallPaint?walls:ceil):floor,l.title,'식',1,l.amount,0,'가견적 기준 · 면적 변경 시 재확인');
+ if(rows.some(r=>r.id.startsWith('min-')||r.id==='ceiling'||r.id==='wallLegacy'))notes.push('인일·발주량과 최소 인건비 보정은 가견적 기준입니다. 면적 변경 시 다시 확인하세요.');
+ const grouped={"철거·폐기물":[24,25,26,32,33],"설비·방수":[54,42,43,49,46,47,50,61,62,184,185],"전기·조명":[215,217,218,211,212,213,214,221,84,74,79,75,73],"목공·가벽":[126,94,105,121,122,127,120,95,128,104,107,115,129,96,108,109,111,113,117,118,119,125,123],"천장 마감":[93,92,98,99],"벽 마감":[134,137,142,110,124],"바닥 마감":[175,163,176,164],"금속·유리·도어":[202,206,201,106,112,130,116,207],"집기·제작가구":[180,181,183,114,186,187,188,189,342,336,337,338,339,341,192,193,194,343],"집기·가구 마감":[141,154,182,190,198],"매장 전면·간판":[294,295,296,297,298,299,300,301,305,306,308,309,310,312]}, teamItems=[180,181,183,114,186,187,188,189,336,337,192,193,194];
+ for(const {d,o,qty,err,expression} of q.shop.rows){
+  if(o.disabled)continue;
+  const group=Object.keys(grouped).find(g=>grouped[g].includes(+d.id))||d.group;
+  const attrs=teamItems.includes(+d.id)||['drawer','storage','tall','upper'].includes(d.id)?{method:'team'}:{};
+  if(o.autoArea&&d.autoSurface)attrs.mode='floor';
+  // A missing rate should not erase a measured length or count.
+  const measured=err&&!o.labor&&!o.material?measureShop({...o,labor:1}):null;
+  if((!err||measured?.qty)&&(o.mode==='perimeter'||o.mode==='partition')){
+   attrs.mode=o.mode;attrs.length=o.length;attrs.count=o.count;
+   if(o.mode==='perimeter')attrs.width=o.width;else attrs.height=o.height;
+  }
+  if(err)notes.push(d.name+' · '+err);
+  const desc=err?err:(expression&&!attrs.mode?expression+' · ':'')+d.desc;
+  add(d.id,group,d.name,d.unit,err?measured?.qty||0:qty,o.labor,o.material,desc,attrs);
+ }
+ return {name:s.business+(area?' '+fmt(area)+'평':'')+' 인테리어',area,height:heightMm,rate:s.rate,rows,notes:[...new Set(notes)]};
+}
+if($('toDetail')){
+ if(location.protocol==='file:')$('toDetail').hidden=true;
+ $('toDetail').onclick=()=>{
+  const bad=document.querySelector('.assumptions input:enabled:invalid');
+  if(bad){bad.reportValidity();return;}
+  const s=state(),q=getQuote(s),data=quickDetailPayload(s,q);
+  if(!data.rows.length)return toast('견적서로 옮길 항목을 먼저 입력하세요.');
+  if(data.rows.reduce((a,r)=>a+money(r.qty*r.labor)+money(r.qty*r.material),0)!==q.totals.subtotal)
+   return toast('금액이 일치하지 않습니다. 수량과 단가를 확인하세요.');
+  try{sessionStorage.setItem('daham-transfer-v1:'+uid,JSON.stringify(data));}
+  catch{return toast('브라우저의 임시 저장을 허용하고 다시 시도하세요.');}
+  location.href='estimate-commercial.html?from=quick#transfer';
+ };
+}
+
+
+ quickStatus.hidden=true;document.getElementById('quickApp').hidden=false;
+}).catch(quickFailed);
+</script></body></html>

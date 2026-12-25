@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다함 인테리어 | 상가 상세 견적서</title>
+<meta name="theme-color" content="#111f3d">
+<link rel="manifest" href="manifest.json">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="auth.js"></script>
+<link rel="stylesheet" href="commercial-editor.css?v=20261226a">
+</head>
+<body>
+<div id="startup" role="status"><strong>DAHAM</strong><p>상가 견적 단가표를 불러오는 중입니다.</p>
+<div hidden id="startupActions"><a href="commercial-editor.html">다시 시도</a><a href="estimate-commercial.html?legacy=1">이전 견적 목록</a><a href="erp.html">대시보드</a></div></div>
+<div id="workspace" hidden>
+<header><div class="bar frame">
+<a class="brand home" aria-label="ERP 대시보드" href="erp.html"><svg viewBox="0 0 32 32" aria-hidden="true" width="30" height="30"><path fill="currentColor" d="M2 30V2h14l14 11v17H18V16L9 9v21ZM11 2l12 9v14h2V15L11 4Z" fill-rule="evenodd"/></svg>DAHAM</a>
+<nav><a href="commercial-editor.html" aria-current="page">상가 견적서</a><a href="commercial-quick.html">문장 가견적</a><a href="commercial-rates.html">기본단가</a><a href="erp.html">대시보드</a></nav>
+<div class="actions">
+<button id="new"><i data-i="plus"></i>새 견적</button><button id="erpList"><i data-i="folder"></i>견적 목록</button>
+<button id="erpSave" class="dark"><i data-i="save"></i>ERP 저장</button></div>
+</div></header>
+<main class="frame">
+<aside id="left"><div class="sidehead flex"><strong>시공 순서</strong><small id="nGroups"></small></div><select id="tradeJump" aria-label="공정 이동"></select><div id="nav"></div>
+<button class="example" id="sample"><i data-i="reset"></i>미용실 예시 보기</button></aside>
+<section class="content">
+<div class="sheet project">
+<div class="flex"><div class="overline">상가 상세 견적서<span id="badge"></span></div><button class="plain" id="project"><i data-i="edit"></i>현장 정보 수정</button></div>
+<h1 id="title"></h1>
+<div class="facts" id="facts"></div>
+<div class="filebar"><span id="syncState" role="status"></span><div><button id="restore" class="plain">파일 불러오기</button><span aria-hidden="true">·</span><button id="save" class="plain">파일 저장</button></div>
+<input id="import" type="file" accept=".json,application/json" hidden></div>
+</div>
+<div class="gridtools"><div class="gridSearch"><input id="filterRows" type="search" placeholder="공정·항목 검색" aria-label="공정·항목 검색"><span id="nRows"></span></div>
+<div class="inline"><button id="only" aria-pressed="false">입력분만</button><button id="toggle">전체 접기</button><button id="pick" class="primary"><i data-i="plus"></i>항목 추가</button></div></div>
+<div id="surfaces" hidden></div><div id="surfaceWarnings"></div>
+<div id="notes"></div><div id="sections"></div>
+<p class="fine">수량을 입력한 항목만 합산합니다. 금액은 원 단위로 표시하며 인건비와 자재비를 각각 100원 단위로 반올림합니다. 수량이나 단가를 눌러 수정하고, 항목명을 눌러 산출 기준을 변경할 수 있습니다.</p>
+<button id="sample2" class="example"><i data-i="reset"></i>미용실 예시 보기</button>
+</section>
+<aside id="right"><div class="sheet summary">
+<div class="flex"><h2>견적 합계</h2><small>부가세 포함</small></div>
+<div class="amt"><b id="total"></b>원</div>
+<div class="split"><span></span></div><div id="costs"></div>
+<div class="line flex"><strong>직접공사비</strong><b id="base"></b></div>
+<div class="flex rate"><label>일반관리비 <input type="number" id="rate" min="0" max="100" step="0.01" aria-label="일반관리비율">%</label><b id="management"></b></div>
+<div class="flex"><span>공급가액</span><b id="supply"></b></div>
+<div class="flex"><span>부가세 10%</span><b id="tax"></b></div>
+<div id="alert"></div>
+<button id="customer" class="primary"><i data-i="doc"></i>고객용 견적서</button>
+<div class="under">일반관리비에 이윤 포함</div>
+</div>
+<div class="sheet tradeCost"><h3>철거·폐기물</h3><button data-cost-trade="철거"><span>철거 공사</span><b id="demoCost"></b></button><button data-cost-trade="폐기물"><span>폐기물</span><b id="trashCost"></b></button><div id="disposalNote"></div></div>
+<div class="smallActions"><button class="plain" id="surfaceExample">마감 예시 보기</button></div>
+<div class="foot"><a href="estimate-commercial.html?legacy=1">이전 양식 견적 보기 ›</a></div>
+</aside>
+</main>
+<div class="mobbar"><button id="mobTotal">합계 <b></b>원</button><button id="mobAdd" class="primary">+ 항목 추가</button></div></div>
+<section id="preview" hidden><div class="bar frame"><div class="brand">DAHAM</div><div class="actions"><button id="back">편집으로 돌아가기</button><button id="print" class="primary">인쇄 / PDF</button></div></div><article id="paper"></article></section>
+<dialog id="dialog"><div class="dlgTitle flex"><h2 id="dlgTitle"></h2><button id="close" aria-label="닫기" class="icon"><i data-i="close"></i></button></div><div id="dlgBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="commercial-store.js?v=20261226a"></script><script src="commercial-editor.js?v=20261226a"></script>
+</body></html>

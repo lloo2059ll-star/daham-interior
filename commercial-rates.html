@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>다함 인테리어 | 상가 견적 기본단가</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="auth.js"></script>
+<script src="price-management.js"></script>
+<script src="commercial-store.js?v=20261226a"></script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20252d;--muted:#616975;--line:#e1e4e8;--accent:#cf4908;--soft:#fff2e9;--blue:#225faa}
+body{margin:0;font:15px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;color:var(--ink);background:#f4f5f7;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.frame{width:min(1060px,94%);margin:auto}
+header{border-bottom:1px solid var(--line);background:white}
+nav,.tools,.actions,.row,.fields,.title{display:flex;align-items:center;gap:10px}
+nav{min-height:58px;gap:23px}
+nav strong{font:900 20px Arial;color:var(--accent)}
+a{color:var(--ink);font-size:14px;font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline}nav a:last-child{margin-left:auto;color:var(--muted)}
+h1{font-size:26px;letter-spacing:-.05em;margin:24px 0 2px}p{margin:0;color:var(--muted);font-size:14px}
+.sticky{position:sticky;top:0;z-index:2;background:#f4f5f7;padding:15px 0 9px}
+input,button,select{border:1px solid #d8dde3;border-radius:7px;background:white;color:inherit;font:inherit;padding:8px 10px;min-width:0}
+button,select{font-weight:650;cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+button:not(:disabled):hover{border-color:var(--accent)}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input[readonly]{border-color:transparent;background:#f7f8fa}
+#search{width:290px;flex:1}
+#save{background:var(--accent);color:white;border-color:var(--accent);min-width:96px}
+.actions{margin-left:auto}
+.notice{display:flex;gap:8px;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--muted)}
+#feedback{font-weight:600;text-align:right}
+#feedback.error{color:#b4211e}
+#catalog{padding-bottom:80px}
+section{border-radius:10px;border:1px solid var(--line);background:white;overflow:hidden;margin-bottom:13px}
+.row{padding:9px 16px;gap:16px;border-top:1px solid #edf0f5;scroll-margin-top:175px}
+.title{flex:1;min-width:0;justify-content:space-between;font-weight:650}
+.title span{font-size:13px;color:var(--muted);font-weight:500;min-width:3.5em;text-align:center}
+.row.head{border:0;background:#fafbfc;padding-block:12px}
+h2{font-size:17px;margin:0}h2 b{color:var(--accent);font-size:14px;margin-right:8px}
+.fields{flex:0 0 50%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:right;font-variant-numeric:tabular-nums}
+.head .fields{font-size:13px;font-weight:650}
+.fields :first-child{color:#b74712}
+.fields :nth-child(2){color:var(--blue)}
+.fields input{width:100%;text-align:right;padding:6px 8px;scroll-margin-top:180px}
+.fields input.changed{background:var(--soft);border-color:#ea9c68}
+.fields input[aria-invalid=true]{background:#ffebeb;border-color:#c73737}
+output{font-weight:700}
+small{display:inline-block;color:var(--muted);margin-left:7px;font-weight:500;font-size:12px}
+#empty{padding:50px 0;text-align:center}
+@media(max-width:740px){
+ body{font-size:14px}.frame{width:94%}nav{gap:12px;min-height:50px}nav strong{font-size:17px}a{font-size:13px}
+ h1{font-size:22px;margin-top:16px}.tools{flex-wrap:wrap;gap:7px}.sticky{padding:11px 0 7px}
+ .tools select{width:41%}.actions{width:100%;gap:7px}.actions button{flex:1}
+ .row{display:block;padding:10px 12px}.row.head{display:flex;flex-wrap:wrap;gap:5px;padding-block:8px}
+ .head .fields{flex:1 1 100%;font-size:12px}.fields{gap:6px;margin-top:5px}.head .fields{margin:0}
+ .fields input{font-size:16px;padding:7px 5px}output{font-size:14px}
+ .notice{font-size:12px}.notice span:first-child{flex-shrink:0}
+ h2{font-size:16px}#search{font-size:16px;padding:7px}
+}
+</style>
+</head>
+<body>
+<header><nav class="frame"><strong>DAHAM</strong><a href="estimate-commercial.html">상가 견적서</a><a href="price-commercial.html?legacy=1">이전 양식 단가</a></nav></header>
+<main class="frame">
+  <h1>상가 견적 기본단가</h1>
+  <p>새 견적에 적용할 단가를 원 단위로 입력하세요. 저장된 견적의 금액은 그대로 유지됩니다.</p>
+  <div class="sticky">
+    <div class="tools">
+      <select id="trade" aria-label="공정 선택" disabled><option value="">전체 공정</option></select>
+      <input id="search" type="search" aria-label="공정·품목 검색" placeholder="공정·품목 검색" disabled>
+      <div id="actions" class="actions" hidden>
+        <button id="restore">전체 기본값 복원</button>
+        <button id="save" disabled>단가 저장</button>
+      </div>
+    </div>
+    <div class="notice">
+      <span id="count"></span><span id="feedback" role="status" aria-live="polite">단가를 불러오고 있습니다.</span>
+    </div>
+  </div>
+  <div id="catalog"></div>
+  <p id="empty" hidden>일치하는 품목이 없습니다. 공정이나 검색어를 바꿔 주세요.</p>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ko-KR');
+const normalize=s=>s.replace(/\s+/g,'').toLowerCase();
+function statusMessage(text,error=false){
+  el('feedback').textContent=text;
+  el('feedback').classList.toggle('error',error);
+}
+function money(raw){
+  const value=raw.trim();
+  if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value))return null;
+  const amount=Number(value.replaceAll(',',''));
+  return Number.isSafeInteger(amount)?amount:null;
+}
+function init({catalog,baseCatalog,canManage,saveRates}){
+  const base=new Map(baseCatalog.map(item=>[item.id,item]));
+  const trades=[...new Set(catalog.map(item=>item.trade))];
+  const groups=[],fields=[],rows=[];
+  let saving=false;
+  const changed=new Set(),invalid=new Set();
+  const readOnly='조회 전용 · 대표 또는 관리자만 변경할 수 있습니다.';
+  const number=i=>String(i+1).padStart(2,'0');
+  const create=(tag,parent,className,text)=>{
+    const child=document.createElement(tag);
+    if(className)child.className=className;
+    if(text!=null)child.textContent=text;
+    parent.append(child);
+    return child;
+  };
+  function updateControls(){
+    el('save').disabled=saving||!changed.size||invalid.size>0;
+    el('restore').disabled=saving;
+    if(invalid.size)statusMessage('단가에 0 이상의 정수를 입력하세요.',true);
+    else statusMessage(!canManage?readOnly:changed.size?`${changed.size}개 단가 변경 · 저장 전`:'');
+  }
+  function makeRow(group,item,alt){
+    const row=create('div',group.node,'row');
+    const title=create('div',row,'title'),label=create('div',title,'',item.name);
+    const method=item.alt?(alt?'현장 목공':'가구팀 제작'):'';
+    if(method)create('small',label,'',method);
+    create('span',title,'',item.unit);
+    const cells=create('div',row,'fields'),inputs=[];
+    const rates=record=>alt?record.alt:[record.labor,record.material];
+    const defaults=rates(base.get(item.id)),effective=rates(item);
+    const display=()=>{
+      const values=inputs.map(input=>money(input.value));
+      total.textContent=values.includes(null)?'—':fmt(values[0]+values[1]);
+    };
+    for(const [i,kind] of ['인건비','자재비'].entries()){
+      const input=create('input',cells);
+      input.inputMode='numeric';input.readOnly=!canManage;
+      input.setAttribute('aria-label',[item.name,method,kind].filter(Boolean).join(' '));
+      input.value=fmt(effective[i]);
+      inputs.push(input);
+      const field={input,saved:effective[i],initial:defaults[i]};
+      fields.push(field);
+      const mark=()=>{
+        const n=money(input.value);
+        if(n===null)invalid.add(input);else invalid.delete(input);
+        if(n!==field.saved)changed.add(input);else changed.delete(input);
+        input.classList.toggle('changed',changed.has(input));
+        input.setAttribute('aria-invalid',String(n===null));
+        display();
+      };
+      field.mark=mark;
+      input.addEventListener('input',()=>{mark();updateControls()});
+      input.addEventListener('blur',()=>{const n=money(input.value);if(n!==null)input.value=fmt(n)});
+    }
+    const total=create('output',cells);
+    display();
+    return {row,values:()=>inputs.map(input=>money(input.value))};
+  }
+  for(const [i,trade] of trades.entries()){
+    const caption=number(i)+' '+trade;
+    el('trade').add(new Option(caption,trade));
+    const group={trade,node:create('section',el('catalog'))};
+    groups.push(group);
+    const head=create('div',group.node,'row head');
+    const h=create('h2',create('div',head,'title'));
+    create('b',h,'',number(i));h.append(trade);
+    const headings=create('div',head,'fields');
+    for(const name of ['인건비','자재비','합계'])create('span',headings,'',name);
+    for(const item of catalog.filter(x=>x.trade===trade)){
+      const team=makeRow(group,item,false),wood=item.alt?makeRow(group,item,true):null;
+      rows.push({item,group,team,wood,search:normalize([caption,item.name,item.alias,item.sub,wood?'현장 목공 가구팀 제작':''].join(' '))});
+    }
+  }
+  function filter(){
+    const query=normalize(el('search').value),trade=el('trade').value;
+    let count=0;
+    const visible=new Set();
+    rows.forEach(({item,group,team,wood,search})=>{
+      const show=(!trade||item.trade===trade)&&search.includes(query);
+      team.row.hidden=!show;
+      if(wood)wood.row.hidden=!show;
+      if(show){count++;visible.add(group)}
+    });
+    groups.forEach(group=>group.node.hidden=!visible.has(group));
+    el('count').textContent=`${visible.size}개 공정 · ${count}개 품목`;
+    el('empty').hidden=!!count;
+  }
+  for(const id of ['trade','search']){
+    el(id).disabled=false;
+    el(id).addEventListener('input',()=>{filter();window.scrollTo(0,0)});
+  }
+  filter();
+  updateControls();
+  if(!canManage)return;
+  el('actions').hidden=false;
+  window.addEventListener('beforeunload',event=>{
+    if(changed.size){event.preventDefault();event.returnValue=''}
+  });
+  el('restore').onclick=()=>{
+    if(!confirm('검색 결과와 관계없이 모든 공정의 단가를 초기값으로 되돌릴까요? 단가 저장을 눌러야 적용됩니다.'))return;
+    fields.forEach(field=>{field.input.value=fmt(field.initial);field.mark()});
+    updateControls();
+  };
+  el('save').onclick=async()=>{
+    if(saving||invalid.size||!changed.size)return;
+    const data=rows.map(({item,team,wood})=>{
+      const [labor,material]=team.values();
+      return {id:item.id,labor,material,...(wood?{alt:wood.values()}:{})};
+    });
+    saving=true;
+    fields.forEach(field=>field.input.readOnly=true);
+    updateControls();statusMessage('저장 중…');
+    let failure;
+    try{
+      await saveRates(data);
+      fields.forEach(field=>{field.saved=money(field.input.value);field.mark()});
+    }catch(error){failure=error.message||'저장할 수 없습니다. 다시 시도해 주세요.'}
+    finally{
+      saving=false;
+      fields.forEach(field=>field.input.readOnly=false);
+      updateControls();
+    }
+    statusMessage(failure||'단가를 저장했습니다. 새 견적부터 적용됩니다.',!!failure);
+  };
+}
+(async()=>{
+  if(!await DAHAM_AUTH.ready)return;
+  const store=window.DahamCommercialStore;
+  if(!store)throw new Error('단가 연결을 확인해 주세요.');
+  init(await store.ready);
+})().catch(error=>statusMessage(error.message||'단가를 불러올 수 없습니다. 새로고침해 주세요.',true));
+</script>
+</body>
+</html>
