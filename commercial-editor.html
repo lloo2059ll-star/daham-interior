@@ -7,6 +7,7 @@
 <script src="auth.js"></script>
 <link rel="stylesheet" href="commercial-editor.css?v=20261226c">
 <link rel="stylesheet" href="commercial-projects.css?v=20261226c">
+<link rel="stylesheet" href="commercial-layout.css?v=20261226d">
 </head>
 <body>
 <div id="startup" role="status"><strong>DAHAM</strong><p>상가 견적 단가표를 불러오는 중입니다.</p>
@@ -43,52 +44,99 @@
   </div>
 </section>
 <div id="workspace" hidden>
-<header><div class="bar frame">
-<a class="brand home" aria-label="ERP 대시보드" href="erp.html"><svg viewBox="0 0 32 32" aria-hidden="true" width="30" height="30"><path fill="currentColor" d="M2 30V2h14l14 11v17H18V16L9 9v21ZM11 2l12 9v14h2V15L11 4Z" fill-rule="evenodd"/></svg>DAHAM</a>
-<nav><a href="commercial-editor.html" aria-current="page">상가 견적서</a><a href="commercial-quick.html">문장 가견적</a><a href="commercial-rates.html">기본단가</a><a href="erp.html">대시보드</a></nav>
-<div class="actions">
-<button id="new"><i data-i="plus"></i>새 프로젝트</button><button id="erpList"><i data-i="folder"></i>프로젝트 관리</button>
-<button id="erpSave" class="dark"><i data-i="save"></i>ERP 저장</button></div>
-</div></header>
-<main class="frame">
-<aside id="left"><div class="sidehead flex"><strong>시공 순서</strong><small id="nGroups"></small></div><select id="tradeJump" aria-label="공정 이동"></select><div id="nav"></div>
-<button class="example" id="sample"><i data-i="reset"></i>미용실 예시 보기</button></aside>
-<section class="content">
-<div class="sheet project">
-<div class="flex"><div class="overline">상가 상세 견적서<span id="badge"></span></div><button class="plain" id="project"><i data-i="edit"></i>현장 정보 수정</button></div>
-<h1 id="title" role="button" tabindex="0" title="현장 정보 수정"></h1>
-<div class="pmFacts"><select id="editorPhase" aria-label="프로젝트 진행 상태" class="pc-status-sel"></select><div class="facts" id="facts"></div></div>
-<div class="filebar"><span id="syncState" role="status"></span><div><button id="restore" class="plain">파일 불러오기</button><span aria-hidden="true">·</span><button id="save" class="plain">파일 저장</button></div>
-<input id="import" type="file" accept=".json,application/json" hidden></div>
+<header class="quoteBar">
+  <a href="erp.html" class="toHome">← 홈</a><a href="erp.html" class="logo">DAHAM</a>
+  <button id="erpList">← 목록</button><b class="shortName"></b>
+  <select id="editorPhase" aria-label="프로젝트 진행 상태" class="pc-status-sel"></select>
+  <span id="syncState" role="status"></span>
+  <div class="quoteActions">
+    <button id="new">새 프로젝트</button><button data-fold="expand">전체 펼치기</button><button data-fold="collapse">전체 접기</button>
+    <button id="erpSave" class="primary">저장</button><button data-contract class="tint">계약서 작성</button>
+    <button data-summary>견적 요약서</button><button data-preview>상세 견적서</button>
+    <a href="schedule.html">일정표</a><button class="primary" data-print>인쇄 / PDF</button>
+  </div>
+</header>
+<div class="quoteWrap">
+  <div class="trail"><button data-list>현장</button> › <span class="shortName"></span> › 견적</div>
+  <div class="quoteHero">
+    <div class="heroInfo">
+      <div class="eyebrow">PROJECT ESTIMATE <span id="badge"></span></div>
+      <h1 id="title" role="button" tabindex="0" title="현장 정보 수정"></h1>
+      <div id="facts"></div>
+    </div>
+    <div class="heroTools"><button id="customer">고객 보기</button><button data-save>저장</button><button class="primary" data-contract>계약서 작성</button></div>
+  </div>
+  <div class="quoteTabs" aria-label="현장 메뉴">
+    <button data-scroll="projectInfo">개요</button><button data-scroll="estimateGrid" aria-current="page">견적</button>
+    <button data-contract>계약</button><a href="schedule.html">공정</a><a href="order.html">발주</a>
+    <a href="spec.html">시방서</a><a href="worklog.html">현장기록</a><a href="payment.html">정산</a><a href="completion.html">준공·A/S</a>
+    <a class="quickLink" href="commercial-quick.html">문장 가견적</a><a href="commercial-rates.html">기본단가</a>
+  </div>
+  <main class="quoteColumns">
+    <aside id="left">
+      <div class="sidehead flex"><strong>공종</strong><small id="nGroups"></small></div>
+      <select id="tradeJump" aria-label="공정 이동"></select><div id="nav"></div>
+      <button class="example" id="sample">미용실 예시 보기</button>
+    </aside>
+    <section class="content">
+      <section class="sheet" id="projectInfo">
+        <div class="flex"><div><h2>프로젝트 정보</h2><p>고객과 공사 정보를 확인하면서 견적을 작성합니다.</p></div>
+        <button id="project">현장 정보 수정</button></div>
+        <div class="clientGrid">
+          <label>현장명<input data-info="name" maxlength="250" placeholder="상호 또는 현장명"></label>
+          <label>고객명<input data-info="client" maxlength="250" placeholder="고객명 입력"></label>
+          <label>연락처<input data-info="contact" type="tel" maxlength="250" placeholder="010-0000-0000"></label>
+          <label class="wide">시공지 주소<input data-info="address" maxlength="250" placeholder="상세 주소 입력"></label>
+          <label>평수<input data-info="area" type="number" step="any" min="0" max="10000" placeholder="평"></label>
+          <label>층고 (mm)<input data-info="height" type="number" step="1" min="1" max="30000" required></label>
+          <label>견적일<input data-info="date" type="date" required></label>
+          <label>입주예정일<input data-info="moveIn" type="date"></label>
+          <label>착공일<input data-info="start" type="date"></label>
+          <label>준공일<input data-info="end" type="date"></label>
+        </div>
+      </section>
+      <section class="sheet" id="estimateGrid">
+        <div class="gridtools">
+          <div><h2>견적 작성</h2><p id="nRows"></p></div>
+          <div class="gridSearch"><input id="filterRows" type="search" placeholder="항목 검색" aria-label="공정·항목 검색"></div>
+          <div class="inline"><button id="only" aria-pressed="false">입력분만</button><button id="toggle">전체 접기</button><button id="pick" class="primary">+ 항목 추가</button></div>
+        </div>
+        <div id="surfaces" hidden></div><div id="surfaceWarnings"></div>
+        <div id="notes"></div><div id="sections"></div>
+        <p class="fine">수량을 입력한 항목만 합산합니다. 인건비와 자재비를 각각 100원 단위로 반올림합니다. 산출 기준은 항목명을 눌러 변경하세요.</p>
+        <button id="sample2" class="example">미용실 예시 보기</button>
+      </section>
+    </section>
+    <aside id="right">
+      <div class="sheet summary">
+        <div class="eyebrow">TOTAL ESTIMATE</div>
+        <div class="quoteAmount"><span>최종 견적 금액</span><div><b id="total"></b>원</div></div>
+        <div class="split" hidden><span></span></div><div id="costs"></div>
+        <div class="flex"><strong>직접공사비</strong><b id="base"></b></div>
+        <div class="flex"><span>일반관리비</span><b id="management"></b></div>
+        <div class="flex"><span>공급가액</span><b id="supply"></b></div>
+        <div class="flex"><span>부가세 10%</span><b id="tax"></b></div>
+        <div class="rate"><label>프로젝트 관리비율 <span><input type="number" id="rate" min="0" max="100" step="0.01" aria-label="일반관리비율"> %</span></label>
+          <p>이 현장에만 적용되며 이윤이 포함됩니다.</p></div>
+        <div id="alert"></div>
+      </div>
+      <div class="sheet nextDocs"><h2>문서 · 다음 단계</h2>
+        <button data-preview>상세 견적서</button><button data-contract>계약서 작성</button>
+        <a href="schedule.html">공사 일정으로 이동</a><button data-print>PDF · 인쇄</button>
+        <div class="fileTools"><button id="restore">파일 불러오기</button><button id="save">파일 저장</button></div>
+        <input id="import" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div class="sheet tradeCost"><h3>철거·폐기물</h3><button data-cost-trade="철거"><span>철거 공사</span><b id="demoCost"></b></button><button data-cost-trade="폐기물"><span>폐기물</span><b id="trashCost"></b></button><div id="disposalNote"></div></div>
+      <div class="smallActions"><button class="plain" id="surfaceExample">마감 예시 보기</button></div>
+      <div class="foot"><a href="estimate-commercial.html?legacy=1">이전 양식 견적 보기 ›</a></div>
+    </aside>
+  </main>
 </div>
-<div class="gridtools"><div class="gridSearch"><input id="filterRows" type="search" placeholder="공정·항목 검색" aria-label="공정·항목 검색"><span id="nRows"></span></div>
-<div class="inline"><button id="only" aria-pressed="false">입력분만</button><button id="toggle">전체 접기</button><button id="pick" class="primary"><i data-i="plus"></i>항목 추가</button></div></div>
-<div id="surfaces" hidden></div><div id="surfaceWarnings"></div>
-<div id="notes"></div><div id="sections"></div>
-<p class="fine">수량을 입력한 항목만 합산합니다. 금액은 원 단위로 표시하며 인건비와 자재비를 각각 100원 단위로 반올림합니다. 수량이나 단가를 눌러 수정하고, 항목명을 눌러 산출 기준을 변경할 수 있습니다.</p>
-<button id="sample2" class="example"><i data-i="reset"></i>미용실 예시 보기</button>
-</section>
-<aside id="right"><div class="sheet summary">
-<div class="flex"><h2>견적 합계</h2><small>부가세 포함</small></div>
-<div class="amt"><b id="total"></b>원</div>
-<div class="split"><span></span></div><div id="costs"></div>
-<div class="line flex"><strong>직접공사비</strong><b id="base"></b></div>
-<div class="flex rate"><label>일반관리비 <input type="number" id="rate" min="0" max="100" step="0.01" aria-label="일반관리비율">%</label><b id="management"></b></div>
-<div class="flex"><span>공급가액</span><b id="supply"></b></div>
-<div class="flex"><span>부가세 10%</span><b id="tax"></b></div>
-<div id="alert"></div>
-<button id="customer" class="primary"><i data-i="doc"></i>고객용 견적서</button>
-<div class="under">일반관리비에 이윤 포함</div>
+<div class="mobbar"><button id="mobTotal">합계 <b></b>원</button><button data-contract>계약서 작성</button><button id="mobAdd" class="primary">+ 항목 추가</button></div>
 </div>
-<div class="sheet tradeCost"><h3>철거·폐기물</h3><button data-cost-trade="철거"><span>철거 공사</span><b id="demoCost"></b></button><button data-cost-trade="폐기물"><span>폐기물</span><b id="trashCost"></b></button><div id="disposalNote"></div></div>
-<div class="smallActions"><button class="plain" id="surfaceExample">마감 예시 보기</button></div>
-<div class="foot"><a href="estimate-commercial.html?legacy=1">이전 양식 견적 보기 ›</a></div>
-</aside>
-</main>
-<div class="mobbar"><button id="mobTotal">합계 <b></b>원</button><button id="mobAdd" class="primary">+ 항목 추가</button></div></div>
-<section id="preview" hidden><div class="bar frame"><div class="brand">DAHAM</div><div class="actions"><button id="back">편집으로 돌아가기</button><button id="print" class="primary">인쇄 / PDF</button></div></div><article id="paper"></article></section>
+<section id="preview" hidden><div class="bar frame"><div class="brand">DAHAM</div><div class="actions"><button id="back">편집으로 돌아가기</button><button data-contract>계약서 작성</button><button id="print" class="primary">인쇄 / PDF</button></div></div><article id="paper"></article></section>
 <dialog id="dialog"><div class="dlgTitle flex"><h2 id="dlgTitle"></h2><button id="close" aria-label="닫기" class="icon"><i data-i="close"></i></button></div><div id="dlgBody"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="commercial-estimate-domain.js"></script><script src="commercial-legacy.js?v=20261226c"></script>
-<script src="commercial-store.js?v=20261226c"></script><script src="commercial-editor.js?v=20261226c"></script>
+<script src="commercial-store.js?v=20261226c"></script><script src="commercial-contract.js?v=20261226d"></script><script src="commercial-editor.js?v=20261226d"></script>
 </body></html>

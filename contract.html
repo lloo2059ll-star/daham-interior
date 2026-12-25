@@ -240,6 +240,25 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink)
   .scope-table .num-cell{font-size:9px}
   .scope-table tr.subtotal td{padding:6px 8px;font-size:11px}
   .scope-table tbody tr{break-inside:avoid;page-break-inside:avoid}
+  .commercial-mode .scope-table input{padding:0 2px!important}
+  .commercial-mode .scope-table tbody td{padding:2px 8px}
+  .commercial-mode .scope-table td,.commercial-mode .scope-table input{font-size:11px!important;line-height:1.2}
+  .commercial-mode.dense-scope .scope-table tbody td{padding:1px 8px;font-size:10.5px!important}
+  .commercial-mode.dense-scope .scope-table input{padding:0;font-size:10.5px!important}
+  .commercial-mode .page{min-height:296mm}
+  .commercial-mode .toolbar+.page{padding:10mm 14mm}
+  .commercial-mode .page .terms-list li{margin-bottom:3px;font-size:10.5px;line-height:1.45}
+  .commercial-mode .page .payment-cell,.commercial-mode .page .period-cell{padding:10px}
+  .commercial-mode .page .amount-grid,.commercial-mode .page .period-grid,.commercial-mode .page .payment-grid,.commercial-mode .page .bank-box{margin-bottom:12px}
+  .commercial-mode .page .margin-calc-row .calc-btn{display:none!important}
+  .commercial-mode .page .terms-list+.p-footer{margin-top:15px;padding-top:8px}
+  .commercial-mode .scope-table+.p-footer{margin-top:10px;padding-top:6px}
+  .commercial-mode.dense-scope .cover-top{margin-bottom:6px}
+  .commercial-mode.dense-scope .cover-title-block{margin:6px 0}
+  .commercial-mode.dense-scope .cover-title-ko{line-height:1.15;margin-bottom:3px}
+  .commercial-mode.dense-scope .toolbar+.page .sec-hdr{margin:6px 0 4px;padding-bottom:2px}
+  .commercial-mode.dense-scope .party-row{padding:1px 0}
+  .commercial-mode.dense-scope .party-row input{padding:1px 2px!important}
 
   /* ── 나머지 섹션 잘림 방지 ── */
   .amount-grid,.payment-grid,.period-grid,
@@ -412,7 +431,43 @@ button,.btn{border-radius:9px!important;font-weight:800!important}
 </style>
 
 <link rel="stylesheet" href="operations-ui.css">
-<script src="auth.js"></script></head>
+<style>
+.commercial-loading .page,.commercial-loading .tb-actions>button{display:none!important}
+.commercial-error{margin:32px auto;padding:20px;max-width:540px;background:white;border-radius:12px}
+.commercial-mode .tb-brand{min-width:0;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.commercial-mode .margin-calc-row{flex-wrap:wrap}
+/* The general conditions in the shared form are separate from special terms. */
+.commercial-mode .page ul.terms-list{display:block!important}
+.commercial-mode .terms-list li{line-height:1.6}
+@media screen and (max-width:820px){
+ .commercial-mode .toolbar{padding:6px 8px;height:auto;min-height:50px}
+ .commercial-mode .tb-brand{display:none!important}
+ .commercial-mode .cover-brand-lg{font-size:18px;line-height:1.15}
+ .commercial-mode .cover-title-block{margin:18px 0}
+ .commercial-mode .cover-title-ko{font-size:23px;letter-spacing:.12em;line-height:1.5}
+ .commercial-mode .cover-title-en{font-size:9px;letter-spacing:.2em}
+ .commercial-mode .cover-meta{font-size:10px;flex:none}
+ .commercial-mode .cover-en-label{font-size:9px;letter-spacing:.2em}
+ .commercial-mode .cover-divider,.commercial-mode .cover-intro,.commercial-mode .sec-hdr{margin:12px 0}
+ .commercial-mode .sec-hdr{flex-wrap:wrap;gap:6px}
+ .commercial-mode .sec-en{font-size:11px;letter-spacing:.08em}
+ .commercial-mode .sec-ko{font-size:13px}
+ .commercial-mode .tb-actions{flex-wrap:wrap;gap:5px;width:100%;justify-content:center}
+ .commercial-mode .tb-actions .tb-btn{font-size:12px;padding:8px}
+ .commercial-mode .page{width:100%;min-height:0;margin-top:12px;padding:18px 14px;overflow-wrap:anywhere}
+ .commercial-mode .parties,.commercial-mode .amount-grid,.commercial-mode .sig-grid{grid-template-columns:1fr}
+ .commercial-mode .payment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .commercial-mode .period-grid,.commercial-mode .bank-box{grid-template-columns:minmax(0,1fr);gap:5px}
+ .commercial-mode .party-card,.commercial-mode .amount-cell,.commercial-mode .payment-cell,.commercial-mode .period-cell{min-width:0}
+ .commercial-mode .page input{max-width:100%}
+ .commercial-mode .page .ph-brand{font-size:14px}
+ .commercial-mode .scope-table td,.commercial-mode .scope-table th{padding:6px 4px}
+ .commercial-mode .scope-table input{width:112px}
+ .commercial-mode .scope-table td:last-child{width:128px}
+}
+</style>
+<script src="auth.js"></script>
+<script src="commercial-contract.js?v=20261226d"></script></head>
 <body class="operations-ui operations-document">
 
 <!-- TOOLBAR -->
@@ -765,8 +820,9 @@ function buildTable(items) {
     tr.style.background = i % 2 === 0 ? '#fff' : '#fafafa';
     tr.innerHTML =
       '<td class="num-cell">' + String(i+1).padStart(2,'0') + '</td>'
-      + '<td style="font-size:12.5px;font-weight:500">' + (item.name||'') + '</td>'
+      + '<td style="font-size:12.5px;font-weight:500"></td>'
       + '<td class="row-sum"><input type="text" inputmode="numeric" id="s-amt-' + i + '" placeholder="—" oninput="onAmtInput(this)"></td>';
+    tr.cells[1].textContent = item.name || '';
     tbody.appendChild(tr);
   });
 }
@@ -807,6 +863,7 @@ function getSupply(){
 }
 
 function saveVatPct(){
+  if (commercialMode) return;
   try{
     var s=JSON.parse(localStorage.getItem('daham_settings')||'{}');
     s.vatPct=parseFloat(document.getElementById('vat-pct').value)||0;
@@ -824,7 +881,9 @@ function calcPayment() {
   const supply  = getSupply();
   const mPct    = parseFloat(document.getElementById('margin-pct').value) || 0;
   const vatPct  = Math.min(10, Math.max(0, parseFloat(document.getElementById('vat-pct').value) || 0));
-  const margin  = r100(supply * mPct / 100);
+  const margin  = commercialQuote?.kind === 'legacy'
+    ? commercialQuote.management + commercialQuote.profit
+    : r100(supply * mPct / 100);
   const vat     = r100((supply + margin) * vatPct / 100);
   const total   = supply + margin + vat;
 
@@ -914,6 +973,10 @@ document.addEventListener('input', function(e) {
 
 /* ── 초기화 ── */
 function resetAll() {
+  if (commercialMode) {
+    if (confirm('계약서에서 편집한 내용을 지우고 원래 상가 견적을 다시 불러올까요?')) location.reload();
+    return;
+  }
   if(!confirm('입력된 내용을 모두 초기화하시겠습니까?')) return;
   document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(function(el){ el.value=''; });
   document.getElementById('margin-pct').value = '10';
@@ -941,14 +1004,14 @@ function showToast(msg) {
 var _linkedProjId = null;
 
 /* ── 견적서 연동 불러오기 ── */
-function importFromEstimate() {
-  const raw = localStorage.getItem('dahamContractData');
+function importFromEstimate(commercial) {
+  const raw = commercial || localStorage.getItem('dahamContractData');
   if (!raw) return;
   try {
-    const data = JSON.parse(raw);
-    localStorage.removeItem('dahamContractData');
+    const data = commercial || JSON.parse(raw);
+    if (!commercial) localStorage.removeItem('dahamContractData');
 
-    if (data.projId) _linkedProjId = data.projId;
+    if (!commercial && data.projId) _linkedProjId = data.projId;
 
     var sectionItems = (Array.isArray(data.sectionTotals) && data.sectionTotals.length)
       ? data.sectionTotals : null;
@@ -959,6 +1022,7 @@ function importFromEstimate() {
         var el = document.getElementById('s-amt-'+i);
         var total = (item.total > 0 ? item.total : 0) || ((item.labor||0) + (item.material||0));
         if (el && total > 0) el.value = amtFmt(total);
+        if (el && commercialQuote?.kind === 'legacy') el.readOnly = true;
       });
     } else if (Array.isArray(data.sectionTotals)) {
       data.sectionTotals.forEach(function(tot, i) {
@@ -995,12 +1059,12 @@ function importFromEstimate() {
       ta.style.height = ta.scrollHeight + 'px';
     });
     showToast('✓ 견적서 데이터를 불러왔습니다.');
-  } catch(e) { console.error(e); }
+  } catch(e) { if (commercial) throw e; console.error(e); }
 }
 
 /* ── 최종 계약 금액을 견적 프로젝트에 저장 ── */
 function saveContractTotal(total) {
-  if (!_linkedProjId || !(total > 0)) return;
+  if (commercialMode || !_linkedProjId || !(total > 0)) return;
   try {
     var projects = JSON.parse(localStorage.getItem('daham_detail_v2') || '[]');
     var p = projects.find(function(x){ return x.id === _linkedProjId; });
@@ -1023,9 +1087,63 @@ function updateConsentCheck(){
 function dahamConfirm(msg, fn){ if(confirm(msg)) fn(); }
 
 /* ── 초기 실행 ── */
-buildTable(currentItems);
-loadVatPct();
-importFromEstimate();
+// A commercial draft belongs to this login and this tab. Apartment imports
+// continue to use the existing localStorage flow only on their own route.
+const commercialMode = new URLSearchParams(location.search).get('from') === 'commercial';
+let commercialQuote = null;
+async function loadCommercialContract() {
+  const back = document.getElementById('back-btn');
+  back.href = 'estimate-commercial.html';
+  back.firstElementChild.textContent = '← 상가 견적서';
+  document.body.classList.add('commercial-mode','commercial-loading');
+  try {
+    if (!window.DahamCommercialContract) throw Error('견적 연결을 불러오지 못했습니다. 견적서에서 다시 열어 주세요.');
+    const q = await window.DahamCommercialContract.read();
+    commercialQuote = q;
+    const legacy = q.kind === 'legacy';
+    back.href = (legacy ? 'estimate-commercial.html?legacy=1&project=' : 'commercial-editor.html?project=') +
+      encodeURIComponent(q.id) + (legacy ? '' : '#edit');
+    const rate = document.getElementById('margin-pct');
+    rate.max = '100';
+    rate.step = 'any';
+    rate.previousElementSibling.textContent = '일반관리비';
+    document.getElementById('vat-pct').value = q.vatRate;
+    document.querySelector('.amount-label').textContent = '직접공사비';
+    document.querySelectorAll('.amount-label')[1].textContent = q.profit ? '일반관리비 + 이윤' : '일반관리비';
+    document.getElementById('amt-supply').readOnly = true;
+    if (legacy) {
+      // Earlier quotes may include fixed profit. Preserve the actual breakdown.
+      rate.readOnly = true;
+      if (q.profit) {
+        const extra = document.createElement('span');
+        extra.textContent = ' + 이윤 ' + fmt(q.profit);
+        rate.nextElementSibling.after(extra);
+      }
+    }
+    document.querySelector('.tb-brand').textContent = 'DAHAM · ' + (q.name || '상가 계약서');
+    document.body.classList.toggle('dense-scope', q.sections.length > 19);
+    document.body.classList.remove('commercial-loading');
+    importFromEstimate({sectionTotals:q.sections,client:q.client,marginRate:q.rate});
+    if (amtParse(document.getElementById('total-display').value) !== q.total)
+      throw Error('견적 총액과 계약 금액이 다릅니다. 견적서를 다시 확인해 주세요.');
+  } catch(error) {
+    document.body.classList.add('commercial-loading');
+    const notice = document.createElement('p');
+    notice.className = 'commercial-error';
+    notice.setAttribute('role','alert');
+    notice.textContent = error.message || '상가 견적서에서 계약서 작성을 다시 눌러 주세요.';
+    document.querySelector('.toolbar').after(notice);
+  }
+}
+if (commercialMode) {
+  loadCommercialContract();
+} else {
+  buildTable(currentItems);
+  loadVatPct();
+  importFromEstimate();
+}
+
+
 
 (function(){
   if(new URLSearchParams(location.search).get('from')==='estimate'){

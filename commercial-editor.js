@@ -28,7 +28,7 @@ const methodName=r=>({wood:'현장 목공',team:'가구팀 제작',bundle:'일�
 const key='daham-commercial-working-v2:'+store.userId;
 let state,closed=new Set(),timer;
 function notify(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3700)}
-function blank(){return {version:1,stage:'estimate',name:'',client:'',contact:'',address:'',area:0,height:2600,rate:15,date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date()),start:'',end:'',memo:'',rows:[],notes:[],example:false}}
+function blank(){return {version:1,stage:'estimate',name:'',client:'',contact:'',address:'',area:0,height:2600,rate:15,date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date()),start:'',end:'',moveIn:'',memo:'',rows:[],notes:[],example:false}}
 function item(id,qty=1,extra={}){const d=cat.get(id);return {id,uid:uid(),group:d.group,name:d.name,unit:d.unit,qty,labor:d.labor,material:d.material,desc:d.desc,method:d.alt?'team':'',mode:'direct',count:1,...extra}}
 // Keep internal measurement, linking and furniture groups when an old estimate is loaded.
 const priorTradeNames={
@@ -108,7 +108,7 @@ function demo(){
 function parseDoc(o,transfer=false){
  if(!o||(!transfer&&o.version!==1)||!Array.isArray(o.rows)||o.rows.length>600)throw Error();
  const doc=blank(),str=(s,n=300)=>String(s??'').slice(0,n),num=(n,max=1e9)=>{if(!Number.isFinite(n)||n<0||n>max)throw Error();return n};
- for(let k of ['name','client','contact','address','date','start','end','memo'])doc[k]=str(o[k],k==='memo'?1500:250);
+ for(let k of ['name','client','contact','address','date','start','end','moveIn','memo'])doc[k]=str(o[k],k==='memo'?1500:250);
  doc.stage=phaseOf(o.stage);doc.date=doc.date||blank().date;doc.area=num(o.area??0,10000);doc.rate=num(o.rate??15,100);doc.height=num(o.height??2600,30000)||2600;doc.example=o.example===true;doc.surfaceExample=!!o.surfaceExample;
  doc.notes=Array.isArray(o.notes)?o.notes.slice(0,100).map(s=>str(s)):[];
  const ids=new Set();
@@ -177,7 +177,7 @@ function status(message, error=false) {
  $('syncState').textContent=message;
  $('syncState').classList.toggle('bad',error);
  $('erpSave').disabled=project.busy;
- $('erpSave').textContent=project.conflict?'사본 저장':'ERP 저장';
+ $('erpSave').textContent=project.conflict?'사본 저장':'저장';
 }
 function cacheDraft() {
  try {
@@ -220,6 +220,15 @@ function init(){
    sessionStorage.removeItem(transferKey);
   }catch{notify('가견적을 옮기지 못했습니다. 기존 내역을 유지합니다.')}
   history.replaceState(null,'',location.pathname+'#edit');
+ }
+ const fromProject=new URLSearchParams(location.search).get('project');
+ if(!transfer&&location.hash==='#edit'&&fromProject){
+  history.replaceState(null,'',location.pathname+'#edit');
+  if(fromProject!==project.id){
+   if(project.dirty){showBoard();notify('작성 중인 견적이 있습니다. 목록에서 현장을 선택해 주세요.');return}
+   if(/^[a-zA-Z0-9-]{8,64}$/.test(fromProject)){resumeProject(fromProject);return}
+   showBoard();return
+  }
  }
  if(transfer||location.hash==='#edit'){showEditor(false);render()}
  else showBoard();
@@ -468,7 +477,7 @@ $('erpList').onclick=()=>showBoard();
 $('editorPhase').onchange=e=>{
  const stage=phaseOf(e.target.value);
  if(stage==='completed'&&!confirm('이 프로젝트를 준공 현장 목록으로 옮길까요?')){e.target.value=phaseOf(state.stage);return}
- state.stage=stage;e.target.dataset.stage=stage;persist();
+ state.stage=stage;e.target.dataset.stage=stage;persist();syncProjectInfo();
 };
 $('title').onclick=()=>$('project').click();
 $('title').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('project').click()}};
@@ -575,7 +584,7 @@ function blockTemplate(b,i,list){
 }
 function syncTotals(b){
  showAmounts(b);
- $('nRows').textContent=b.rows.length+'건 입력';
+ $('nRows').textContent=b.rows.length?b.rows.length+'건 입력':'공종을 선택한 뒤 수량을 입력하세요.';
  const demolition=b.blocks.find(t=>t.g==='철거'),disposal=b.blocks.find(t=>t.g==='폐기물');
  $('demoCost').textContent=fmt(demolition.total)+'원';$('trashCost').textContent=fmt(disposal.total)+'원';
  const w=disposal.list.find(x=>x.r.id==='waste-area'||x.r.id==='waste');
@@ -591,8 +600,7 @@ function syncTotals(b){
 function render(){
  const b=budget();
  $('editorPhase').innerHTML=phaseOptions(state.stage);$('editorPhase').dataset.stage=phaseOf(state.stage);
- $('title').textContent=state.name||'현장명을 입력하세요';$('badge').textContent=state.example?(state.surfaceExample?'25평 마감 예시':'25평 미용실 예시'):'';
- $('facts').innerHTML=[['견적일',state.date],['전용면적',state.area?fmt(state.area)+'평 ('+fmt(+(state.area*3.3058).toFixed(2))+'㎡)':'미입력'],['층고',fmt(state.height)+'mm'],['고객',state.client],['주소',state.address]].filter(x=>x[1]).map(([k,v])=>`<span>${k}<b>${esc(v)}</b></span>`).join('');
+ syncProjectInfo();
  $('surfaceExample').textContent=state.example&&state.surfaceExample?'전체 공사 예시 보기':'마감 예시 보기';$('rate').value=state.rate;
  $('nGroups').textContent=groups.length+'개 공정';
  $('nav').innerHTML=b.blocks.map(({g,list},i)=>`<button class="navItem" data-jump="${i}" aria-label="${alias(g)}">${tradeBadge(g)}${alias(g)}<em>${list.length||''}</em></button>`).join('');
@@ -914,7 +922,7 @@ function edit(r,existing,back,source=null){
 $('project').onclick=()=>{
  modal('현장 정보 수정',`<form id="projectForm"><div class="form">${field('name','현장명',state.name,'text','required','full')}${field('client','고객명',state.client)}${field('contact','연락처',state.contact,'tel')}${field('address','현장 주소',state.address,'text','','full')}
  ${number('area','전용면적 (평)',state.area,10000)}${number('height','층고 (mm)',state.height,30000,1,1)}<small class="full">전용면적·층고에 연동된 항목만 수량이 자동 변경됩니다. 실측 수량은 그대로 유지합니다.</small>
- ${field('date','견적일',state.date,'date','required','full')}${field('start','착공 예정일',state.start,'date')}${field('end','완료 예정일',state.end,'date')}${textArea('memo','고객용 특기사항',state.memo)}</div>${footer('적용')}</form>`);
+ ${field('date','견적일',state.date,'date','required')}${field('moveIn','입주예정일',state.moveIn,'date')}${field('start','착공 예정일',state.start,'date')}${field('end','완료 예정일',state.end,'date')}${textArea('memo','고객용 특기사항',state.memo)}</div>${footer('적용')}</form>`);
  $('cancel').onclick=()=>dialog.close();
  $('projectForm').onsubmit=e=>{e.preventDefault();if($('f-start').value&&$('f-end').value&&$('f-start').value>$('f-end').value){$('f-end').setCustomValidity('완료일이 착공일보다 빠릅니다.');$('f-end').reportValidity();return}
   for(const [k,v] of new FormData(e.target))state[k]=['area','height'].includes(k)?+v:v.trim();
@@ -922,6 +930,88 @@ $('project').onclick=()=>{
  };
  $('projectForm').oninput=()=>$('f-end').setCustomValidity('')
 };
+
+// Keep the editor fields and the existing project dialog on the same draft.
+const infoFields = [...document.querySelectorAll('#projectInfo [data-info]')];
+function syncProjectInfo() {
+ const name = state.name || state.address || '새 프로젝트';
+ $('title').textContent=name;
+ document.querySelectorAll('.shortName').forEach(el=>el.textContent=name);
+ $('badge').textContent=state.example?(state.surfaceExample?'마감 예시':'미용실 예시'):'';
+ $('facts').textContent=[state.client||'고객 미입력',state.area?fmt(state.area)+'평':'평수 미입력',phaseLabels[phaseOf(state.stage)]].join('　·　');
+ for(const input of infoFields) {
+  if(document.activeElement!==input)input.value=state[input.dataset.info]||'';
+ }
+}
+for(const input of infoFields){
+ input.addEventListener('input',()=>{
+  const k=input.dataset.info;
+  if(!input.validity.valid)return;
+  state[k]=input.type==='number'?Number(input.value):input.value.trim();
+  state.example=false;
+  persist();
+  if(input.type==='number')render();else syncProjectInfo();
+ });
+ input.addEventListener('blur',()=>{
+  if(!input.validity.valid)notify('입력 범위를 확인해 주세요. 직전 값으로 복원했습니다.');
+  input.value=state[input.dataset.info]||'';
+ });
+}
+function summaryHtml(b) {
+ const body=previewHtml(b);
+ const rows=b.blocks.filter(v=>v.total>0).map(v=>'<tr><td>'+esc(alias(v.g))+'</td><td>'+fmt(v.total)+'원</td></tr>').join('');
+ return body.replace('상가 공사 견적서','상가 견적 요약서').replace(/<section>[\s\S]*<\/section>/,'<table><tbody>'+rows+'</tbody></table>');
+}
+let transferring=false, summaryMode=false;
+async function openContract(){
+ if(transferring)return;
+ const b=budget();
+ if(b.missing.length)return notify('수량이나 단가가 빠진 '+b.missing.length+'개 항목을 확인해 주세요.');
+ if(!b.total)return notify('견적 금액을 입력한 뒤 계약서를 작성해 주세요.');
+ if(state.start&&state.end&&state.start>state.end)return notify('준공일이 착공일보다 빠릅니다.');
+ transferring=true;
+ const panel=$('preview').hidden?$('workspace'):$('preview');
+ panel.inert=true;
+ try{
+  if(saving)await saving;
+  if(project.conflict)return notify('다른 곳에서 수정한 견적입니다. 목록에서 다시 열거나 사본을 저장하세요.');
+  if(project.dirty||!project.revision)await saveERP(true);
+  if(!project.revision||project.dirty||project.busy||project.conflict)return;
+  const record=await store.open(project.id);
+  if(record.revision!==project.revision||record.total!==b.total){
+   return notify('저장된 견적이 변경되었습니다. 목록에서 다시 열어 금액을 확인해 주세요.');
+  }
+  if(!window.DahamCommercialContract)throw Error('계약서 연결을 불러오지 못했습니다. 새로고침 후 다시 시도하세요.');
+  await window.DahamCommercialContract.launch({
+   kind:'current',id:project.id,revision:project.revision,name:state.name,
+   client:{name:state.client,address:state.address,phone:state.contact,workStart:state.start,workEnd:state.end,moveIn:state.moveIn},
+   sections:b.blocks.filter(v=>v.total>0).map(v=>({name:alias(v.g),total:v.total})),
+   base:b.base,management:b.management,profit:0,rate:state.rate,vatRate:10,tax:b.tax,total:b.total
+  });
+ }catch(error){notify(error.message||'계약서로 이동할 수 없습니다.')}
+ finally{panel.inert=false;transferring=false}
+}
+document.querySelectorAll('[data-contract]').forEach(el=>el.onclick=openContract);
+document.querySelector('[data-save]').onclick=()=>$('erpSave').click();
+document.querySelector('[data-list]').onclick=()=>$('erpList').click();
+document.querySelectorAll('[data-scroll]').forEach(el=>el.onclick=()=>$(el.dataset.scroll).scrollIntoView());
+document.querySelectorAll('[data-fold]').forEach(el=>el.onclick=()=>{
+ closed=el.dataset.fold==='expand'?new Set():new Set(groups);
+ render();
+});
+document.querySelectorAll('[data-preview],[data-summary],[data-print]').forEach(el=>el.onclick=()=>{
+ if($('customer').disabled)return notify('수량을 입력한 다음 견적서를 확인해 주세요.');
+ showPreview(el.hasAttribute('data-summary'));
+ if(el.hasAttribute('data-print')&&!$('preview').hidden)window.print();
+});
+async function resumeProject(id){
+ try{
+  const record=await store.open(id);
+  reset(parseDoc(record.quote),{id,revision:record.revision});
+ }catch{
+  await showBoard();notify('연결된 견적을 열 수 없습니다. 프로젝트 목록에서 확인해 주세요.');
+ }
+}
 
 function previewHtml(b){
  const client=state.client?esc(state.client)+' 고객님':'';
@@ -948,13 +1038,15 @@ function previewHtml(b){
  <p><small>현장 실측, 자재 사양 및 공사 범위에 따라 금액이 달라질 수 있습니다.</small></p></div>`
 }
 let scrollPos=0;
-$('customer').onclick=()=>{
+$('customer').onclick=()=>showPreview(false);
+function showPreview(summary){
  const b=budget();if(!b.act.length)return;
- if(b.missing.length&&!confirm('금액이 확정되지 않은 항목 '+b.missing.length+'건을 별도 협의로 표기하고 제외할까요?'))return;
- scrollPos=scrollY;$('paper').classList.toggle('compactQuote',b.act.length<=8);$('paper').innerHTML=previewHtml(b);$('workspace').hidden=true;$('preview').hidden=false;window.scrollTo(0,0)
-};
-$('back').onclick=()=>{$('workspace').hidden=false;$('preview').hidden=true;window.scrollTo(0,scrollPos);$('paper').innerHTML=''};
-window.addEventListener('beforeprint',()=>{if(!board.hidden)return;$('paper').classList.toggle('compactQuote',budget().act.length<=8);$('paper').innerHTML=previewHtml(budget())});
+ summaryMode=summary;
+ if(b.missing.length&&!confirm('금액이 확정되지 않은 항목 '+b.missing.length+'건을 별도 협의로 표기하고 제외할까요?')){summaryMode=false;return}
+ scrollPos=scrollY;$('paper').classList.toggle('compactQuote',b.act.length<=8);$('paper').innerHTML=summaryMode?summaryHtml(b):previewHtml(b);$('workspace').hidden=true;$('preview').hidden=false;window.scrollTo(0,0)
+}
+$('back').onclick=()=>{summaryMode=false;$('workspace').hidden=false;$('preview').hidden=true;window.scrollTo(0,scrollPos);$('paper').innerHTML=''};
+window.addEventListener('beforeprint',()=>{if(!board.hidden)return;$('paper').classList.toggle('compactQuote',budget().act.length<=8);$('paper').innerHTML=summaryMode?summaryHtml(budget()):previewHtml(budget())});
 $('print').onclick=()=>window.print();
 $('surfaceExample').onclick=()=>{if(overwrite())reset(state.example&&state.surfaceExample?demo():sampleSurfaces())};
 $('sample').onclick=$('sample2').onclick=()=>{if(overwrite())reset(demo())};

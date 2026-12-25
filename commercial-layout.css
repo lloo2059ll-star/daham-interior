@@ -1,0 +1,188 @@
+/* The apartment editor's three-column layout. The project board and printed
+   estimate keep their own styles. */
+:root{--navy:#111827;--violet:#7563ea;--quoteLine:#e4e9f2;--muted:#73829d}
+body:not(.pmActive){--a:#6655db;--ap:#f0edff;--af:#7563ea;--line:var(--quoteLine);--fg:#152139;--mute:#6d7d98;--lab:#475a77;--blue:#485c78;--bg:#f2f5fa}
+body:not(.pmActive) :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--violet)}
+body:not(.pmActive) button.primary{background:var(--violet);color:#fff;border-color:var(--violet)}
+body:not(.pmActive) button.primary:hover{background:#6351dc}
+#workspace{--sticky:64px;font-size:13px;letter-spacing:-.015em}
+.quoteBar,.quoteActions,.heroTools,.quoteTabs,.trail,.quoteHero,.fileTools{display:flex;align-items:center;gap:8px}
+.quoteBar{height:64px;gap:12px;padding:0 28px;z-index:10;background:white;border-bottom:1px solid var(--line)}
+.quoteBar .logo{font:800 16px Arial,sans-serif;letter-spacing:.16em}
+.quoteBar .toHome{font-size:12px;border:1px solid var(--line);padding:3px 9px}
+.quoteBar .shortName{max-width:150px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#workspace :is(.quoteBar button,.quoteActions a,.gridtools button,:where(#project),.heroTools button,.nextDocs button,.nextDocs a){
+ border-radius:10px;border:1px solid var(--quoteLine);padding:8px 13px;font-size:13px;font-weight:650;line-height:1.4;min-height:36px;color:#43516c;box-shadow:0 2px 6px #182b4905
+}
+#workspace :is(.quoteBar,.gridtools,.heroTools) button.primary{background:var(--violet);border-color:var(--violet);color:white}
+#workspace button.primary:hover{background:#6454dd}
+.quoteActions{margin-left:auto;gap:6px}
+#workspace .quoteActions .tint{color:var(--a);background:#f6f4ff;border-color:#dcd6ff}
+#editorPhase{width:auto;flex:none;font-size:12px;border-radius:9px}
+#workspace #syncState{color:#71809b;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;font-size:11px}
+#workspace #syncState.bad{color:#b42318}
+.quoteWrap{margin:0 auto;padding:22px 28px 90px;max-width:1500px}
+.trail{font-size:12px;color:#7585a0;margin:0 2px 14px}
+.trail button{padding:0;background:none;border:none;color:inherit;font-size:inherit}
+.quoteHero{background:var(--navy);padding:24px 26px;border-radius:20px;color:white;align-items:flex-start;justify-content:space-between}
+.eyebrow{color:#9286ff;font:800 10px/1.45 Arial,sans-serif;letter-spacing:.12em}
+.quoteHero .eyebrow{color:#afa5ff}
+#workspace #badge:not(:empty){color:#ddd6ff;background:#ffffff19;padding:3px 7px;border-radius:8px;letter-spacing:0}
+#workspace #title{color:white;margin:5px 0;font-size:30px;line-height:1.3;letter-spacing:-.045em;font-weight:800;cursor:pointer}
+#facts{font-size:13px;color:#c7cfe2}
+#workspace .heroTools #customer{width:auto;margin:0}
+#workspace .heroTools button{color:#fff;border:1px solid #ffffff29;background:#ffffff16;min-height:40px;padding:9px 15px}
+#workspace .heroTools button:hover{background:#ffffff2e}
+#workspace .heroTools .primary{background:var(--violet);border-color:var(--violet)}
+.quoteTabs{overflow:auto;background:white;padding:5px;border-radius:14px;border:1px solid var(--line);gap:4px;margin:14px 0 16px;scrollbar-width:thin;box-shadow:0 6px 20px #11182707}
+.quoteTabs :is(a,button){border:0;background:none;border-radius:9px;font-size:13px;font-weight:600;color:#51617b;padding:7px 14px;flex:none}
+.quoteTabs :is(a,button):hover,.quoteActions a:hover,#workspace .nextDocs :is(a,button):hover{background:#f4f2ff;color:#5a4bc9}
+.quoteTabs button[aria-current]{color:#6655df;background:#ece9ff;font-weight:750}
+.quickLink{margin-left:auto}
+.quoteColumns{display:grid;align-items:start;grid-template-columns:220px minmax(0,1fr) 340px;gap:16px}
+.quoteColumns>*{min-width:0}
+.quoteColumns aside{top:78px;max-height:calc(100dvh - 90px)}
+#workspace #left{color:#f4f6fa;background:var(--navy);padding:12px;border-radius:18px;scrollbar-color:#39435a var(--navy)}
+#left .sidehead{color:#aab6ca;background:var(--navy);padding:7px 9px 9px;letter-spacing:.12em;font-size:11px}
+#left .sidehead small{font-size:11px;color:#aab6ca;letter-spacing:0}
+#workspace #left .navItem{color:#e1e7f1;background:transparent;padding:9px 10px;border:0;border-radius:9px;gap:9px;font-size:13px;line-height:1.45;font-weight:650;margin-bottom:3px}
+#workspace #left .navItem:hover{background:#ffffff14}
+#workspace #left .navItem.on{background:var(--violet);color:white}
+#left .navItem .tradeNo{color:#8594b2;font-size:11px;font-weight:550}
+#left .navItem em{color:#acb8cf;font-size:12px}
+#left .navItem.on :is(.tradeNo,em){color:#eeebff}
+#left .example{background:transparent;color:#d1c9ff;border-color:#ffffff29;font-size:13px}
+#workspace .sheet:not(.block){border:1px solid #eaeef4;border-radius:17px;box-shadow:0 8px 30px #1521390c}
+#workspace h2,#workspace h3{font-size:14px;font-weight:750;letter-spacing:-.02em;color:#1a2942}
+#projectInfo,#estimateGrid{scroll-margin-top:calc(var(--sticky) + 12px)}
+#projectInfo{padding:17px 19px;margin-bottom:12px}
+#projectInfo p,#workspace #nRows,.summary p{color:var(--muted);font-size:11px;margin-top:2px;line-height:1.45;white-space:normal}
+.clientGrid{margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px}
+.clientGrid label{min-width:0;font-size:11px;color:#7485a1;font-weight:600}
+.clientGrid label:first-child,.clientGrid .wide{grid-column:span 2}
+.clientGrid input,.gridSearch input{background-color:#f7f9fc;color:#26334a;border:1px solid #e1e7f1;border-radius:9px;min-height:36px;padding-block:6px;font-size:13px}
+.clientGrid input{display:block;min-width:0;max-width:100%;height:36px;margin-top:3px;padding-inline:9px;font-weight:500}
+.clientGrid input:focus{background:white}
+.clientGrid ::placeholder,.gridSearch ::placeholder{color:#78859a}
+#workspace #estimateGrid{overflow:visible;padding:0 12px 14px}
+.gridtools{margin:0 -12px 8px;padding:17px 19px;border-bottom:1px solid var(--line)}
+#workspace .gridtools h2{font-size:16px}
+.gridSearch{justify-content:flex-end}
+.gridSearch input{max-width:210px}
+#workspace .block{border-radius:14px;box-shadow:none;border-color:var(--line);margin-bottom:10px}
+#workspace .blockHead{border-radius:14px;min-height:49px}
+#workspace .blockHead .opener{font-weight:750;font-size:15px;color:#1d2a44}
+#workspace .blockHead .tradeNo,.headCosts strong,.blockHead .add{color:var(--a)}
+#workspace .headCosts :is(.lab,.mat),#workspace .dot{color:var(--mute)}
+#workspace .headCosts b{font-weight:650}
+#workspace .headCosts{font-size:12px}
+#workspace .ledger thead th{background:#f7f9fc;font-size:11px;color:#73839d;border-right:0}
+#workspace .ledger tr.priced td{background:#f8f7ff}
+#workspace .ledger tr.priced td:first-child{box-shadow:inset 3px 0 var(--violet)}
+#workspace .ledger tr.priced .sum{color:#6051d1}
+#workspace .ledger .cell:focus{outline-color:#887aff}
+#workspace .ledger .cell:hover{border-color:#aea3fc}
+#workspace .ledger td{border-color:#edf0f5}
+#workspace .ledger tfoot td{background:#f5f7fc}
+#workspace .ledger tfoot td:first-child{border-radius:0 0 0 14px}
+#workspace .ledger tfoot td:last-child{border-radius:0 0 14px 0}
+#workspace .ledger tr:hover td{background-color:#f2f1ff}
+#workspace .summary,.nextDocs,#workspace .tradeCost{padding:16px;margin-bottom:18px}
+.quoteAmount{background:var(--violet);padding:19px 20px;border-radius:15px;margin:7px 0 15px;color:white;font-weight:700}
+.quoteAmount span{display:block;color:#d7d3ff;font-size:11px;margin-bottom:4px}
+.quoteAmount div{font-size:30px;font-weight:800;line-height:1.32;letter-spacing:-.045em}
+#workspace .summary .flex{font-size:13px;color:#75839d;margin:0;border-bottom:1px solid #edf0f6;padding:10px 2px}
+#workspace .summary .flex b{color:#273651}
+#workspace .summary .flex b:after{content:'원'}
+#workspace .dot:before{display:none}
+#workspace #costs{border-top:1px solid #edf0f6;padding-top:5px}
+#workspace .rate{background:#f3f1ff;border:1px solid #e0dbff;padding:12px 13px;margin:13px 0 0;border-radius:12px}
+.rate label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#655f89}
+#workspace #rate{background:white;border:1px solid #d9d3ff;color:#6554e4;border-radius:9px;padding:5px;width:62px}
+#workspace .rate p{color:#736b9e;margin-top:6px}
+#workspace .nextDocs :is(button,a){width:100%;justify-content:flex-start;margin-top:6px}
+#workspace .fileTools button{justify-content:center}
+@media(min-width:1650px){.quoteWrap{max-width:1680px}}
+@media(max-width:1450px){
+ .quoteColumns{grid-template-columns:192px minmax(0,1fr) 298px;gap:14px}
+ .quoteWrap{padding-inline:22px}
+ #workspace .quoteBar{padding:0 18px;gap:9px}
+ #workspace :is(.quoteBar button,.quoteActions a,.gridtools button){padding-inline:9px;font-size:12px}
+ #workspace #syncState{max-width:144px}
+ .quoteAmount div{font-size:27px}
+ .gridtools{padding-inline:14px}
+ #workspace .ledger :is(.cell,td,.itemName){font-size:13px}
+}
+@media(max-width:1250px){
+ .quoteActions [data-fold]{display:none}
+ .quoteWrap{padding-inline:16px}
+}
+@media(max-width:1190px){
+ #workspace{--sticky:124px}
+ .quoteColumns{grid-template-columns:minmax(0,1fr) 265px;gap:12px}
+ #workspace #left{padding:8px 10px;align-items:center;top:64px;border-radius:14px}
+ #workspace #nav{padding-bottom:0;scrollbar-width:none}
+ #workspace #left .navItem{margin:0;gap:5px}
+ #workspace #tradeJump{background:#263149;color:white;border-color:#374057;font-size:12px;border-radius:8px}
+ .quoteTabs :is(a,button){padding-inline:11px}
+ .quoteActions #new,.quoteBar .shortName{display:none}
+}
+@media(max-width:1020px){
+ .quoteColumns{grid-template-columns:minmax(0,1fr)}
+ #workspace #right{max-height:none;position:static}
+ .quoteActions [data-summary],.quoteActions a{display:none}
+ #workspace .quoteBar{height:56px;padding-inline:12px}
+ #workspace #left{top:56px}
+ .quoteTabs{scrollbar-width:none}
+ #workspace{--sticky:111px}
+ .quoteWrap{padding:14px 12px 92px}
+ .quoteAmount div{font-size:30px}
+}
+@media(max-width:760px){
+ #workspace .quoteBar{gap:7px;height:52px;justify-content:space-between}
+ .quoteActions button:not(#erpSave),.quoteBar .toHome{display:none}
+ .quoteActions{margin-left:0}
+ .quoteBar .logo{font-size:14px}
+ #workspace #syncState{flex:1}
+ #workspace .quoteBar button,#workspace #editorPhase{font-size:12px;min-height:32px;padding:5px 7px}
+ .quoteWrap{padding:12px 10px 88px}
+ .quoteHero{flex-direction:column;gap:16px;padding:19px}
+ #workspace #title{font-size:23px}
+ .heroTools{width:100%}
+ #workspace .heroTools button{flex:1;min-height:36px;padding:7px 10px}
+ .trail{margin-bottom:10px}
+ .quoteTabs{margin:10px 0}
+ .quoteTabs :is(a,button){padding-inline:12px}
+ #workspace #left{top:52px;padding:6px;align-items:center;gap:5px}
+ #workspace #left .navItem{font-size:12px;padding:7px}
+ #workspace{--sticky:100px}
+ .quoteColumns{gap:10px}
+ #projectInfo{padding:14px}
+ .clientGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .clientGrid input{font-size:13px;padding:6px;appearance:none}
+ .clientGrid label:first-child{grid-column:span 2}
+ #projectInfo .flex p{display:none}
+ #workspace #project{padding:6px 10px;font-size:12px;min-height:32px}
+ #workspace #estimateGrid{padding:0 6px 12px}
+ .gridtools{margin-inline:-6px;padding:12px}
+ .gridSearch{flex:1;min-width:100px}
+ #workspace #nRows{max-width:140px}
+ #workspace .blockHead{padding:8px 6px;min-height:41px}
+ #workspace .blockHead .opener{font-size:14px}
+ #workspace .ledger.table tbody tr.priced{background:#f7f6ff;box-shadow:inset 3px 0 var(--violet)}
+ #workspace .ledger.table tbody tr.priced td{box-shadow:none;background:none}
+ #workspace .ledger.table tbody .cell{font-size:13px}
+ #workspace .mobbar{align-items:center;padding-inline:10px;gap:5px}
+ #workspace .mobbar button{font-size:12px;padding:8px 7px}
+ #workspace #mobTotal{min-width:0;flex-wrap:wrap;gap:2px;padding-inline:0}
+ #workspace #mobTotal b{font-size:15px}
+ #preview>.bar{padding:10px;justify-content:center}
+ #preview .brand:not(#paper .brand){display:none}
+ #preview>.bar button{font-size:12px;padding:6px}
+}
+@media(max-width:365px){
+ #workspace .heroTools button{font-size:12px;padding-inline:7px}
+ #workspace #syncState{display:none}
+ #workspace .quoteBar{gap:4px}
+ #workspace .blockHead .opener{font-size:13px}
+}
