@@ -184,3 +184,21 @@ test('Gumi guide compares five 34-pyeong projects and keeps table, cards and pho
     assert.ok(photo.startsWith('portfolio-assets/projects/' + slug + '/') && fs.existsSync(path.join(root,photo)), slug);
   }
 });
+
+test('Songjeong cases compare the sink and worktop layout before the gallery and link both ways', () => {
+  const cases = ['songjeong-samwoo-32', 'songjeong-dongyang-42'];
+  for (const [i, slug] of cases.entries()) {
+    const html = read('portfolio/' + slug + '.html');
+    const intro = html.match(/<div class="do-case-context" id="kitchen-layout">([\s\S]*?)<\/div>\s*<div class="do-detail-images"/);
+    assert.ok(intro, slug);
+    assert.equal((intro[1].match(/<h2>/g) || []).length, 2);
+    assert.match(intro[1], /싱크볼/);
+    assert.match(intro[1], i === 0 ? /가스레인지/ : /하부 조명/);
+    const destinations = links(intro[1]).map(m => m[1]);
+    assert.ok(destinations.includes(cases[1-i] + '.html#kitchen-layout'));
+    assert.ok(destinations.includes('../gumi-apartment-interior.html#compare'));
+    for (const photo of ['kitchen.webp', i === 0 ? 'dining.webp' : 'kitchen-close.webp']) {
+      assert.ok(html.includes('/' + slug + '/' + photo + '"'));
+    }
+  }
+});
