@@ -202,3 +202,25 @@ test('Songjeong cases compare the sink and worktop layout before the gallery and
     }
   }
 });
+
+test('portfolio offers static scope, room and estimate paths with verified Okgye durations', () => {
+  const intro = read('portfolio.html').split('<div class="portfolio-intro">')[1].split('<div class="do-grid">')[0];
+  const nav = intro.match(/<nav class="portfolio-guides"[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(nav, 'comparison navigation missing above the project grid');
+  const paths = links(nav[1]).map(m => m[1]);
+  assert.deepEqual(paths, [
+    'gumi-apartment-interior.html#compare',
+    'gumi-apartment-interior.html#rooms',
+    'interior-cost-duration.html'
+  ]);
+  for (const href of paths) {
+    const [file, section] = href.split('#');
+    const target = read(file);
+    if (section) assert.ok(target.includes('id="' + section + '"'), href);
+  }
+  for (const [slug, name, weeks] of [['okgye-epyeon-35', 'e편한세상', 3], ['okgye-umilin', '우미린', 5]]) {
+    const project = read('portfolio/' + slug + '.html');
+    assert.ok(project.includes(name) && project.includes('공사 기간 ' + weeks + '주'), slug);
+    assert.ok(intro.includes(name + ' ' + weeks + '주'), slug);
+  }
+});
