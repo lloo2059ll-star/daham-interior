@@ -224,3 +224,34 @@ test('portfolio offers static scope, room and estimate paths with verified Okgye
     assert.ok(intro.includes(name + ' ' + weeks + '주'), slug);
   }
 });
+
+test('legacy portfolio fallback shares the current list canonical and ordered static cards', () => {
+  const legacy = read('portfolio-detail.html');
+  const current = read('portfolio.html');
+  const canonical = '<link rel="canonical" href="https://daham-interior.com/portfolio.html">';
+  const grid = html => html.match(/<div class="do-grid">([\s\S]*?)<\/div>/)[1];
+  for (const page of [legacy, current]) {
+    assert.deepEqual(page.match(/<link\b[^>]*rel="canonical"[^>]*>/g), [canonical]);
+    assert.deepEqual(links(grid(page)).map(m => m[1]), projects.listProjects().map(p => 'portfolio/' + p.slug + '.html'));
+  }
+  assert.equal(grid(legacy), grid(current));
+  assert.ok(!read('sitemap.xml').includes('portfolio-detail.html'));
+});
+
+test('legacy project bookmarks still open the requested case and unknown keys stay on the list', () => {
+  const vm = require('node:vm');
+  const page = read('portfolio-detail.html');
+  assert.match(page, /data-initial-screen="portfolio"/);
+  assert.match(page, /<script defer src="\/portfolio-static-domain\.js">[\s\S]*<script defer src="\/website-redesign-legacy\.js">/);
+  const script = new vm.Script(read('website-redesign-legacy.js'));
+  function destinations(search) {
+    const calls = [];
+    const location = { search, replace: href => calls.push(href) };
+    script.runInNewContext({ window: { DAHAM_PORTFOLIO_STATIC: projects }, location, URLSearchParams });
+    return calls;
+  }
+  for (const {slug} of projects.listProjects()) {
+    assert.deepEqual(destinations('?project=' + slug), ['/portfolio/' + slug + '.html']);
+  }
+  for (const search of ['', '?project=', '?project=unknown-case']) assert.deepEqual(destinations(search), []);
+});
