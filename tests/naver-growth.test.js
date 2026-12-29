@@ -255,3 +255,21 @@ test('legacy project bookmarks still open the requested case and unknown keys st
   }
   for (const search of ['', '?project=', '?project=unknown-case']) assert.deepEqual(destinations(search), []);
 });
+
+test('commercial cases show distinct layouts before photos and connect to the matching duration table', () => {
+  const table = read('interior-cost-duration.html').match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
+  for (const [slug, other, detail] of [
+    ['indong-restaurant-50', 'sinpyeong-salon-40', /테이블[\s\S]*통로[\s\S]*카운터/],
+    ['sinpyeong-salon-40', 'indong-restaurant-50', /거울[\s\S]*선반[\s\S]*샴푸/],
+  ]) {
+    const page = read('portfolio/' + slug + '.html');
+    const start = page.indexOf('<div class="do-case-context" id="shop-layout">');
+    const end = page.indexOf('<div class="do-detail-images">');
+    assert.ok(start > page.indexOf('</h1>') && start < end, slug);
+    const context = page.slice(start, end);
+    assert.match(context, detail);
+    assert.equal(context.match(/<section><h2>/g).length, 2);
+    assert.deepEqual(links(context).map(m => m[1]), [other + '.html#shop-layout', '../interior-cost-duration.html']);
+    assert.ok(links(table).some(m => m[1] === 'portfolio/' + slug + '.html'));
+  }
+});
