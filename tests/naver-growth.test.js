@@ -273,3 +273,24 @@ test('commercial cases show distinct layouts before photos and connect to the ma
     assert.ok(links(table).some(m => m[1] === 'portfolio/' + slug + '.html'));
   }
 });
+
+test('house and apartment kitchen comparisons lead to the matching photos and room guide', () => {
+  const cases = [
+    ['songjeong-house-23', /소파[\s\S]*싱크볼[\s\S]*냉장고/, 'prugio-castle-a-32.html#kitchen-layout'],
+    ['daegu-sangin-hwasung', /창 아래[\s\S]*조리대[\s\S]*복도/, 'sagok-epyeon-33.html#kitchen'],
+  ];
+  for (const [slug, description, comparison] of cases) {
+    const page = read('portfolio/' + slug + '.html');
+    const start = page.indexOf('<div class="do-case-context" id="kitchen-layout">');
+    const photos = page.indexOf('<div class="do-detail-images" id="project-photos">');
+    assert.ok(start > page.indexOf('</h1>') && start < photos, slug);
+    const section = page.slice(start, photos);
+    assert.match(section, description);
+    const targets = links(section).map(link => link[1]);
+    assert.deepEqual(targets, [comparison, '../gumi-apartment-interior.html#rooms']);
+    for (const target of targets) {
+      const [file, id] = target.split('#');
+      assert.equal(read(path.join('portfolio', file)).split('id="' + id + '"').length, 2);
+    }
+  }
+});
