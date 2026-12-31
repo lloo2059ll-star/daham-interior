@@ -35,7 +35,7 @@ test('Samgu 51 case gives the homepage a descriptive contextual route and a trut
   assert.match(samgu, /<a href="\.\.\/">구미 인테리어 시공사례 전체 보기<\/a>/);
 
   const sitemap = read('sitemap.xml');
-  assert.match(sitemap, /<loc>https:\/\/daham-interior\.com\/portfolio\/okgye-samgu-trinity-51\.html<\/loc><lastmod>2026-12-25<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/daham-interior\.com\/portfolio\/okgye-samgu-trinity-51\.html<\/loc><lastmod>2026-12-31<\/lastmod>/);
 });
 
 // The guide must provide static, accessible routes to the expanded verified cases.
