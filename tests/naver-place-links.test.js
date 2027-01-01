@@ -69,3 +69,29 @@ test('priority project cards link their specific public Naver post and their pub
     assert.ok(entity.spatialCoverage.name.endsWith(slug.startsWith('prugio') ? '송정동' : '옥계동'));
   }
 });
+
+test('the apartment guide pairs the two featured case cards with their own Naver articles', () => {
+  const guide = read('gumi-apartment-interior.html');
+  const cards = Array.from(guide.matchAll(/<article class="guide-project">([\s\S]*?)<\/article>/g), m => m[1]);
+  for (const slug of ['prugio-castle-a-32', 'okgye-samgu-trinity-51']) {
+    const path = 'portfolio/' + slug + '.html';
+    const card = cards.find(html => html.includes('href="' + path + '"'));
+    assert.ok(card, slug);
+    const page = records(read(path)).find(record => record['@type'] === 'WebPage');
+    const posts = Array.from(card.matchAll(/<a [^>]*href="(https:\/\/blog\.naver\.com\/[^"]+)"[^>]*>/g));
+    assert.deepEqual(posts.map(match => match[1]), [page.relatedLink], slug);
+    assert.match(posts[0][0], /rel="noopener noreferrer"/);
+    assert.match(posts[0][0], /target="_blank"/);
+  }
+});
+
+test('customers can find the office from the guide and return to the case list from the 51-pyeong page', () => {
+  const guide = read('gumi-apartment-interior.html');
+  const prepare = guide.match(/<section id="prepare"[\s\S]*?<\/section>/)[0];
+  assert.ok(prepare.includes('href="' + place + '"'));
+  assert.match(prepare, /사무실/);
+  const consult = read('portfolio/okgye-samgu-trinity-51.html').match(/<section class="case-links" id="consult">[\s\S]*?<\/section>/)[0];
+  assert.match(consult, /href="\.\.\/portfolio\.html">구미 인테리어 시공사례 전체 보기/);
+  assert.ok(consult.includes('href="../construction-process.html#communication"'));
+  assert.ok(consult.includes('href="../inquiry.html?source=website_project"'));
+});

@@ -30,12 +30,17 @@ test('high-impression Samgu 51 case leads with its renovation type and verified 
   assert.match(samgu, /<meta property="og:description" content="[^"]*곡선[^"]*간접조명[^"]*공사 기간 6주[^"]*">/);
 });
 
-test('Samgu 51 case gives the homepage a descriptive contextual route and a truthful sitemap update', () => {
+test('Samgu 51 keeps a home breadcrumb and both updated pages have current sitemap dates', () => {
   const samgu = read('portfolio/okgye-samgu-trinity-51.html');
-  assert.match(samgu, /<a href="\.\.\/">구미 인테리어 시공사례 전체 보기<\/a>/);
-
+  assert.ok(samgu.includes('<a href="../">홈</a>'));
   const sitemap = read('sitemap.xml');
-  assert.match(sitemap, /<loc>https:\/\/daham-interior\.com\/portfolio\/okgye-samgu-trinity-51\.html<\/loc><lastmod>2026-12-31<\/lastmod>/);
+  for (const file of ['portfolio/okgye-samgu-trinity-51.html', 'gumi-apartment-interior.html']) {
+    const entry = sitemap.split('<url>').find(row => row.includes('<loc>https://daham-interior.com/' + file + '</loc>'));
+    assert.ok(entry, file);
+    const date = entry.match(/<lastmod>([0-9]{4}-[0-9]{2}-[0-9]{2})<\/lastmod>/);
+    assert.ok(date && date[1] >= '2027-01-02', file);
+    assert.equal(new Date(date[1]).toISOString().slice(0, 10), date[1]);
+  }
 });
 
 // The guide must provide static, accessible routes to the expanded verified cases.
