@@ -8,6 +8,28 @@ const projects = require('../portfolio-static-domain.js');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const links = html => [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
 
+test('estimate guide pairs actual 35-pyeong schedules with distinct scope questions', () => {
+  const section = read('interior-cost-duration.html').match(/<section id="estimate-35">([\s\S]*?)<\/section>/);
+  assert.ok(section, 'missing comparison of same-size estimates');
+  const cards = [...section[1].matchAll(/<article>([\s\S]*?)<\/article>/g)];
+  const cases = [
+    ['okgye-epyeon-35', '3주', /아일랜드.*전기/],
+    ['imeun-kolon-35', '4주', /수납장.*선반/],
+    ['okgye-umilin', '5주', /욕조.*샤워.*철거/],
+  ];
+  assert.equal(cards.length, cases.length);
+  cases.forEach(([slug, duration, scope], i) => {
+    const card = cards[i][1];
+    const file = 'portfolio/' + slug + '.html';
+    assert.deepEqual(links(card).map(m => m[1]), [file]);
+    assert.equal(projects.findProject(slug).area, '35평');
+    assert.ok(read(file).split('</head>').pop().includes('공사 기간 ' + duration));
+    assert.ok(card.includes(duration));
+    assert.match(card.replace(/\s+/g, ' '), scope);
+    assert.ok(card.includes('?'));
+  });
+});
+
 test('homepage exposes the owner-selected five case links before JavaScript loads', () => {
   const section = read('index.html').match(/<nav\b[^>]*class="local-project-links"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(section, 'static project navigation missing');
