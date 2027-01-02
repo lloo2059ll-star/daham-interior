@@ -10,11 +10,12 @@ export async function authorization(apiKey, apiSecret, date, salt) {
 }
 
 export async function sendReceipt(input, request=fetch) {
-  const { apiKey,apiSecret,sender,phone,text,inquiryId }=input;
+  const { apiKey,apiSecret,sender,phone,text,inquiryId,imageId }=input;
   if (!/^[a-zA-Z0-9_-]+$/.test(apiKey||'') || !apiSecret ||
       !/^[0-9]{8,11}$/.test(sender||'') || !/^010[0-9]{8}$/.test(phone||'') ||
       typeof text!=='string' || !text.trim() || encoder.encode(text).length>2000 ||
       !/^[a-f0-9-]{36}$/i.test(inquiryId||'')) return result('failed');
+  if(imageId!==undefined && !/^[A-Za-z0-9_-]{16,100}$/.test(imageId))return result('failed');
   const salt=crypto.randomUUID().replaceAll('-','');
   const date=new Date().toISOString();
   try {
@@ -23,7 +24,7 @@ export async function sendReceipt(input, request=fetch) {
       method:'POST',redirect:'error',
       headers:{Authorization:auth,'Content-Type':'application/json'},
       signal:AbortSignal.timeout(8000),
-      body:JSON.stringify({messages:[{to:phone,from:sender,text,type:encoder.encode(text).length>90?'LMS':'SMS',country:'82',
+      body:JSON.stringify({messages:[{to:phone,from:sender,text,type:imageId?'MMS':encoder.encode(text).length>90?'LMS':'SMS',country:'82',...(imageId?{imageId}:{}),
         autoTypeDetect:false,customFields:{inquiryId}}],strict:true,allowDuplicates:false,showMessageList:true}),
     });
     const body=await response.json().catch(()=>null);

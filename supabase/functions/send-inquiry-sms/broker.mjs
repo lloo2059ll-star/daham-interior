@@ -20,10 +20,11 @@ export async function handleRelay(request,{enabled,rpc}) {
   const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
   try{
     if(body.action==='claim'&&Object.keys(body).length===2&&['test','live'].includes(body.mode)){
-      const {data,error}=await rpc('claim_inquiry_sms_relay',{p_hash:hash,p_mode:body.mode});
+      const {data,error}=await rpc('claim_inquiry_sms_relay_v2',{p_hash:hash,p_mode:body.mode});
       if(error)return json({error:error.code==='42501'?'unauthorized':'broker_failed'},error.code==='42501'?401:500);
       const job=data?.[0];
-      return json({job:job?{inquiry_id:job.inquiry_id,phone:job.phone,receipt_text:job.receipt_text,is_test:job.is_test,claim_id:job.claim_id}:null});
+      if(job&&typeof job.attach_card!=='boolean')return json({error:'broker_failed'},500);
+      return json({job:job?{inquiry_id:job.inquiry_id,phone:job.phone,receipt_text:job.receipt_text,is_test:job.is_test,claim_id:job.claim_id,attach_card:job.attach_card===true}:null});
     }
     if(body.action==='finish'&&Object.keys(body).length===5&&uuid.test(body.inquiry_id??'')&&uuid.test(body.claim_id??'')&&
       ['accepted','failed','uncertain'].includes(body.status)&&

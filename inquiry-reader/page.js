@@ -47,19 +47,20 @@
           const box=document.createElement('textarea'); box.rows=6; box.maxLength=2000;
           box.value='안녕하세요, 다함 인테리어입니다. 견적 문의 감사드립니다. 접수 내용 확인 후 연락드리겠습니다.';
           label.append(box);
+          const cardLabel=document.createElement('label');const card=document.createElement('input');card.type='checkbox';card.checked=info.card_available===true;card.disabled=!info.card_available;cardLabel.append(card,document.createTextNode('회사 명함 이미지 첨부(MMS)'));
           const size=document.createElement('p');
           const button=document.createElement('button'); button.type='button'; button.textContent='문자 발송 요청';
-          const update=()=>{const bytes=new TextEncoder().encode(box.value.trim()).length; size.textContent=(bytes>90?'LMS':'SMS')+' · '+bytes+'/2000 bytes · 등록된 문의 연락처로만 발송';button.disabled=bytes===0||bytes>2000;};
-          box.addEventListener('input',update); update();
+          const update=()=>{const bytes=new TextEncoder().encode(box.value.trim()).length; size.textContent=(card.checked?'MMS':bytes>90?'LMS':'SMS')+' · '+bytes+'/2000 bytes · 등록된 문의 연락처로만 발송';button.disabled=bytes===0||bytes>2000;};
+          box.addEventListener('input',update); card.addEventListener('change',update); update();
           const confirmText=document.createElement('p'); confirmText.textContent='해당 문의에 대한 첫 접수 안내만 발송하세요. 발송 후 재발송할 수 없습니다.';
           button.addEventListener('click',async()=>{
             if(busy||button.disabled||!window.confirm('이 문의에 입력하신 안내 문자를 1건 발송 요청하시겠습니까?'))return;
             busy=true;button.disabled=true;box.disabled=true;state.textContent='발송 요청 중…';
-            try{const result=await api.requestSms(row.id,box.value);state.textContent='문자 상태: '+(states[result]||'확인 필요');label.remove();button.remove();size.remove();confirmText.remove();show('발송 요청이 접수되었습니다. 새로 고침하여 발송 상태를 확인하세요.');}
+            try{const result=await api.requestSms(row.id,box.value,card.checked);state.textContent='문자 상태: '+(states[result]||'확인 필요');label.remove();cardLabel.remove();button.remove();size.remove();confirmText.remove();show('발송 요청이 접수되었습니다. 새로 고침하여 발송 상태를 확인하세요.');}
             catch(e){state.textContent='발송 요청 결과 확인 필요. 새로 고침 후 상태를 확인하세요.';show(state.textContent);}
             finally{busy=false;}
           });
-          section.append(label,size,confirmText,button);
+          section.append(label,cardLabel,size,confirmText,button);
         }
         article.append(section);
       }
