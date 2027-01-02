@@ -3,5 +3,6 @@ Allow: /
 Disallow: /erp.html
 Disallow: /login.html
 Disallow: /website-admin.html
+Disallow: /inquiry-reader/
 
 Sitemap: https://daham-interior.com/sitemap.xml
