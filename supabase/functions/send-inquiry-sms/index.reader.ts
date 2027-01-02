@@ -8,7 +8,7 @@ Deno.serve(async(request)=>{
   const supabase=enabled?createClient(url,serviceKey,{auth:{persistSession:false}}):null;
   return handleRelay(request,{enabled,rpc:(name:string,args:Record<string,unknown>)=>{
     if(!supabase)throw Error("disabled");
-    if(name==="claim_inquiry_sms_relay"&&args.p_mode!=="live")throw Error("reader_live_mode_only");
+    if(name==="claim_inquiry_sms_relay_v2"&&args.p_mode!=="live")throw Error("reader_live_mode_only");
     return supabase.rpc(name,args);
   }});
 });

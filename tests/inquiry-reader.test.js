@@ -63,6 +63,13 @@ test('reader explicitly requests one inquiry message via scoped RPC, never sends
  await h.api.login('reader@example.invalid','fake-password');
  assert.equal((await h.api.smsStatus([id]))[0].state,'ready');
  assert.equal(await h.api.requestSms(id,'다함 인테리어 견적 문의 감사합니다.'),'pending');
- assert.deepEqual(JSON.parse(h.calls[3].options.body),{p_id:id,p_text:'다함 인테리어 견적 문의 감사합니다.'});
+ assert.deepEqual(JSON.parse(h.calls[3].options.body),{p_id:id,p_text:'다함 인테리어 견적 문의 감사합니다.',p_attach_card:false});
  assert.match(h.calls[3].url,/\/rpc\/request_website_inquiry_sms$/);
+});
+test('reader can select only the fixed business card, with no arbitrary file ID',async()=>{
+ const id='00000000-0000-4000-8000-000000000001';
+ const h=harness([{data:{access_token:'reader-token'}},{data:[{id}]},{data:'pending'}]);
+ await h.api.login('reader@example.invalid','fake-password');
+ assert.equal(await h.api.requestSms(id,'다함 인테리어 견적 문의 감사합니다.',true),'pending');
+ assert.deepEqual(JSON.parse(h.calls[2].options.body),{p_id:id,p_text:'다함 인테리어 견적 문의 감사합니다.',p_attach_card:true});
 });

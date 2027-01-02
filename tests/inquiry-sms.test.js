@@ -61,7 +61,7 @@ const relay=()=>import('../scripts/inquiry-sms-relay/worker.mjs');
 const broker=()=>import('../supabase/functions/send-inquiry-sms/broker.mjs');
 const token='a'.repeat(64),claimId='00000000-0000-4000-8000-000000000002';
 const env={INQUIRY_SMS_ENABLED:'true',RELAY_URL:'https://example.supabase.co/functions/v1/send-inquiry-sms',RELAY_TOKEN:token,RELAY_MODE:'test',SOLAPI_API_KEY:base.apiKey,SOLAPI_API_SECRET:base.apiSecret,SOLAPI_SENDER_NUMBER:base.sender};
-const job={inquiry_id:base.inquiryId,phone:base.sender,receipt_text:base.text,is_test:true,claim_id:claimId};
+const job={inquiry_id:base.inquiryId,phone:base.sender,receipt_text:base.text,is_test:true,claim_id:claimId,attach_card:false};
 const resp=(body,status=200)=>new Response(JSON.stringify(body),{status});
 test('broker hashes token, exposes only job projection and accepts no arbitrary query or recipient',async()=>{
  const {handleRelay}=await broker();
@@ -74,7 +74,7 @@ test('broker hashes token, exposes only job projection and accepts no arbitrary 
  assert.equal(calls.length,0);
  const reply=await handleRelay(req({action:'claim',mode:'test'}),{enabled:true,rpc});
  assert.deepEqual(await reply.json(),{job});
- assert.equal(calls[0][0],'claim_inquiry_sms_relay');
+ assert.equal(calls[0][0],'claim_inquiry_sms_relay_v2');
  assert.equal(calls[0][1].p_hash,require('node:crypto').createHash('sha256').update(token).digest('hex'));
  assert.equal((await handleRelay(req({action:'claim',mode:'test'}),{enabled:true,rpc:async()=>({error:{code:'42501'}})})).status,401);
  const finish=await handleRelay(req({action:'finish',inquiry_id:base.inquiryId,claim_id:claimId,status:'accepted',message_id:'M1'}),{enabled:true,rpc:async(name,args)=>{assert.equal(name,'finish_inquiry_sms_relay');assert.equal(args.p_claim_id,claimId);return {data:true};}});
@@ -129,4 +129,20 @@ test('authorized text can use LMS and rejects >2000 UTF-8 bytes',async()=>{
  });
  assert.equal(used,1); assert.deepEqual(result,{status:'accepted',messageId:'MLMS1'});
  assert.deepEqual(await sendReceipt({...base,text:'가'.repeat(667)},async()=>{throw Error('must not send');}),{status:'failed',messageId:null});
+});
+test('approved card uses MMS with the server-configured image ID only',async()=>{
+ const {sendReceipt}=await load();
+ const {runRelay}=await relay();
+ const card='ST01FZ_SYNTHETIC_CARD_IMAGE_1234';let calls=0;
+ const reply={groupInfo:{count:{registeredSuccess:1,registeredFailed:0}},failedMessageList:[],messageList:[{messageId:'MMMS1',statusCode:'2000'}]};
+ assert.deepEqual(await sendReceipt({...base,imageId:card},async(url,init)=>{
+  calls++;const m=JSON.parse(init.body).messages[0];assert.equal(m.type,'MMS');assert.equal(m.imageId,card);return resp(reply);
+ }),{status:'accepted',messageId:'MMMS1'});
+ assert.equal(calls,1);
+ await assert.rejects(runRelay(env,async(url,init)=>{if(url===env.RELAY_URL)return resp({job:{...job,attach_card:true}});throw Error('must not send');}),/card/);
+ const summary=await runRelay({...env,SOLAPI_BUSINESS_CARD_IMAGE_ID:card},async(url,init)=>{
+  if(url===env.RELAY_URL){return JSON.parse(init.body).action==='claim'?resp({job:{...job,attach_card:true,imageId:'ATTACKER'}}):resp({finished:true});}
+  const m=JSON.parse(init.body).messages[0];assert.equal(m.type,'MMS');assert.equal(m.imageId,card);return resp(reply);
+ });
+ assert.deepEqual(summary,{accepted:1,failed:0,uncertain:0});
 });
