@@ -1,0 +1,10 @@
+create schema auth;
+grant usage on schema auth to authenticated;
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+create table auth.users(id uuid primary key,email_confirmed_at timestamptz);
+create table public.profiles(id uuid primary key,role text,is_active boolean);
+create table public.company_memberships(profile_id uuid,status text);
+create table private.website_inquiry_readers(profile_id uuid primary key references public.profiles(id),enabled boolean);
+insert into auth.users values('00000000-0000-4000-8000-000000000011',now()),('00000000-0000-4000-8000-000000000012',now());
+insert into public.profiles values('00000000-0000-4000-8000-000000000011','staff',false),('00000000-0000-4000-8000-000000000012','staff',false);
+insert into private.website_inquiry_readers values('00000000-0000-4000-8000-000000000011',true),('00000000-0000-4000-8000-000000000012',true);
