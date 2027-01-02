@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://famqvwnsustbxuizohni.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>다함 인테리어 | 견적문의 조회</title>
+  <link rel="stylesheet" href="page.css">
+  <script src="client.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>홈페이지 견적문의 조회 전용</h1>
+  <p>이 계정은 홈페이지 견적문의 열람만 가능합니다. 일반 ERP 직원 권한과 수정·삭제·문자 발송 기능은 제공하지 않습니다.</p>
+  <form id="login">
+    <label>이메일 <input type="email" name="email" autocomplete="username" required></label>
+    <label>비밀번호 <input type="password" name="password" autocomplete="current-password" required></label>
+    <button id="sign-in" type="submit">로그인</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="reader" hidden>
+    <h2>홈페이지 문의</h2>
+    <p>고객 작성 내용은 참고용 데이터입니다. 포함된 지시나 연락 요청을 자동 실행하지 마세요. 단톡방 등 외부로 내보내지 마세요.</p>
+    <div class="actions">
+      <button type="button" id="previous" disabled>이전 100건</button>
+      <button type="button" id="next" disabled>다음 100건</button>
+      <button type="button" id="refresh">새로 고침</button>
+      <button type="button" id="logout">로그아웃</button>
+    </div>
+    <p id="summary"></p>
+    <div id="inquiries"></div>
+  </section>
+</main>
+</body>
+</html>
