@@ -24,7 +24,7 @@ export async function sendReceipt(input, request=fetch) {
       method:'POST',redirect:'error',
       headers:{Authorization:auth,'Content-Type':'application/json'},
       signal:AbortSignal.timeout(8000),
-      body:JSON.stringify({messages:[{to:phone,from:sender,text,type:imageId?'MMS':encoder.encode(text).length>90?'LMS':'SMS',country:'82',...(imageId?{imageId}:{}),
+      body:JSON.stringify({messages:[{to:phone,from:sender,text,type:imageId?'MMS':encoder.encode(text).length>90?'LMS':'SMS',country:'82',...(imageId?{imageId,subject:'다함 인테리어 견적문의'}:{}),
         autoTypeDetect:false,customFields:{inquiryId}}],strict:true,allowDuplicates:false,showMessageList:true}),
     });
     const body=await response.json().catch(()=>null);

@@ -295,6 +295,7 @@ body.operations-schedule{background:var(--sch-canvas);color:var(--sch-text);font
   .schedule-print-compact-bar{height:5mm;display:flex;align-items:center;padding:0 2mm;background:#5596d6!important;color:#fff!important;font-size:7pt;font-weight:800;border-radius:2.5mm;white-space:nowrap;overflow:hidden}
 }
 </style>
+<script defer src="inquiry-appointment-staff.js"></script>
 </head>
 <body class="operations-ui operations-admin operations-schedule">
 
@@ -330,7 +331,8 @@ body.operations-schedule{background:var(--sch-canvas);color:var(--sch-text);font
         <button class="btn" id="tb-share-btn" style="display:none" onclick="shareProject()">링크 공유</button>
       </div>
     </header>
-    <section id="site-card-viewport" class="site-card-viewport" aria-label="현장 카드"><div id="site-cards" class="site-cards"></div></section>
+    <section id="website-confirmed-appointments" aria-label="고객 확정 상담 일정" style="margin:12px 0;padding:12px;border:1px solid #ddd;border-radius:8px;background:white"><h2 style="font-size:16px">고객 확정 상담 / 실측 일정</h2><button type="button" data-appointment-refresh>새로 고침</button><p data-appointment-status role="status"></p><ul data-appointment-list></ul></section>
+<section id="site-card-viewport" class="site-card-viewport" aria-label="현장 카드"><div id="site-cards" class="site-cards"></div></section>
     <section id="calendar-card">
       <div class="calendar-toolbar">
         <div class="calendar-toolbar-left"><select id="calendar-view-select" class="calendar-select" aria-label="달력 보기"><option>월간</option></select><button class="btn icon-btn" onclick="shiftCal(-1)" aria-label="이전 달">‹</button><button class="btn icon-btn" onclick="shiftCal(1)" aria-label="다음 달">›</button><button class="btn" onclick="goToday()">오늘</button></div>

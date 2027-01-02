@@ -136,13 +136,13 @@ test('approved card uses MMS with the server-configured image ID only',async()=>
  const card='ST01FZ_SYNTHETIC_CARD_IMAGE_1234';let calls=0;
  const reply={groupInfo:{count:{registeredSuccess:1,registeredFailed:0}},failedMessageList:[],messageList:[{messageId:'MMMS1',statusCode:'2000'}]};
  assert.deepEqual(await sendReceipt({...base,imageId:card},async(url,init)=>{
-  calls++;const m=JSON.parse(init.body).messages[0];assert.equal(m.type,'MMS');assert.equal(m.imageId,card);return resp(reply);
+  calls++;const m=JSON.parse(init.body).messages[0];assert.equal(m.type,'MMS');assert.equal(m.imageId,card);assert.equal(m.subject,'다함 인테리어 견적문의');return resp(reply);
  }),{status:'accepted',messageId:'MMMS1'});
  assert.equal(calls,1);
  await assert.rejects(runRelay(env,async(url,init)=>{if(url===env.RELAY_URL)return resp({job:{...job,attach_card:true}});throw Error('must not send');}),/card/);
  const summary=await runRelay({...env,SOLAPI_BUSINESS_CARD_IMAGE_ID:card},async(url,init)=>{
   if(url===env.RELAY_URL){return JSON.parse(init.body).action==='claim'?resp({job:{...job,attach_card:true,imageId:'ATTACKER'}}):resp({finished:true});}
-  const m=JSON.parse(init.body).messages[0];assert.equal(m.type,'MMS');assert.equal(m.imageId,card);return resp(reply);
+  const m=JSON.parse(init.body).messages[0];assert.equal(m.type,'MMS');assert.equal(m.imageId,card);assert.equal(m.subject,'다함 인테리어 견적문의');return resp(reply);
  });
  assert.deepEqual(summary,{accepted:1,failed:0,uncertain:0});
 });

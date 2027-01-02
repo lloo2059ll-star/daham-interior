@@ -28,7 +28,7 @@ test('isolated reader can sign in and retrieve inquiries only from scoped RPC', 
   ]);
   assert.equal(h.calls[1].options.headers.Authorization,'Bearer reader-token');
   assert.deepEqual(JSON.parse(h.calls[1].options.body),{p_limit:100,p_offset:0});
-  assert.deepEqual(Object.keys(h.api).sort(),['login','logout','refresh','requestSms','smsStatus']);
+  assert.deepEqual(Object.keys(h.api).sort(),['addressPresence','appointmentRequests','appointmentStatus','login','logout','refresh','registerAppointment','requestSms','smsStatus','submitAppointmentRequest']);
 });
 test('failed reader authorization forgets its token and cannot refresh', async () => {
   const h=harness([{data:{access_token:'unauthorized-token'}},{ok:false,status:403,data:{message:'forbidden'}}]);
@@ -72,4 +72,47 @@ test('reader can select only the fixed business card, with no arbitrary file ID'
  await h.api.login('reader@example.invalid','fake-password');
  assert.equal(await h.api.requestSms(id,'다함 인테리어 견적 문의 감사합니다.',true),'pending');
  assert.deepEqual(JSON.parse(h.calls[2].options.body),{p_id:id,p_text:'다함 인테리어 견적 문의 감사합니다.',p_attach_card:true});
+});
+
+test('reader registers only a server-verified inquiry confirmation, no arbitrary date/method/phone',async()=>{
+ const id='00000000-0000-4000-8000-000000000001',confirmationId='00000000-0000-4000-8000-000000000002';
+ const h=harness([{data:{access_token:'reader-token'}},{data:[{id}]},{data:[{inquiry_id:id,confirmation_id:confirmationId,state:'confirmed'}]},{data:'appointment-id'}]);
+ await h.api.login('reader@example.invalid','fake-password');
+ assert.equal((await h.api.appointmentStatus([id]))[0].state,'confirmed');
+ await assert.rejects(()=>h.api.registerAppointment(id,'invalid'),/잘못된/);
+ assert.equal(await h.api.registerAppointment(id,confirmationId),'appointment-id');
+ assert.deepEqual(JSON.parse(h.calls[3].options.body),{p_inquiry_id:id,p_confirmation_id:confirmationId});
+ assert.match(h.calls[3].url,/\/rpc\/register_website_inquiry_appointment$/);
+});
+test('staff-only queue panel is separately rendered in consultation and calendar routes',()=>{
+ for(const file of ['consult.html','schedule.html']){
+  const html=read(file);assert.match(html,/inquiry-appointment-staff\.js/);assert.match(html,/id="website-confirmed-appointments"/);
+ }
+ const js=read('inquiry-appointment-staff.js');assert.match(js,/rpc\/list_website_inquiry_appointments/);
+ assert.doesNotMatch(js,/localStorage|sync_data|innerHTML/);
+ assert.match(js,/Asia\/Seoul/);
+});
+
+test('reader fetches only original detailed-address presence, no contact values',async()=>{
+ const id='00000000-0000-4000-8000-000000000001';
+ const h=harness([{data:{access_token:'reader-token'}},{data:[{id}]},{data:[{inquiry_id:id,address_detail_provided:true}]}]);
+ await h.api.login('reader@example.invalid','fake-password');
+ assert.equal((await h.api.addressPresence([id]))[0].address_detail_provided,true);
+ assert.match(h.calls[2].url,/\/rpc\/get_website_inquiry_address_presence$/);
+ assert.deepEqual(JSON.parse(h.calls[2].options.body),{p_ids:[id]});
+ await assert.rejects(()=>h.api.addressPresence(Array(101).fill(id)),/범위/);
+ assert.match(read('inquiry-reader/page.js'),/상세주소.*제공됨.*없음.*확인 필요/);
+});
+
+test('reader transcribes incomplete reply as pending request only, requiring attestation',async()=>{
+ const id='00000000-0000-4000-8000-000000000001';
+ const h=harness([{data:{access_token:'reader-token'}},{data:[{id}]},{data:[{inquiry_id:id,state:'not_recorded'}]},{data:'pending-request-id'}]);
+ await h.api.login('reader@example.invalid','fake-password');
+ assert.equal((await h.api.appointmentRequests([id]))[0].state,'not_recorded');
+ await assert.rejects(()=>h.api.submitAppointmentRequest(id,{method:'site',attested:false}),/고객 회신/);
+ assert.equal(await h.api.submitAppointmentRequest(id,{method:'site',date:'2027-01-10',attested:true}),'pending-request-id');
+ assert.deepEqual(JSON.parse(h.calls[3].options.body),{p_inquiry_id:id,p_requested_date:'2027-01-10',p_requested_time:null,p_method:'site',p_site_address:null,p_site_address_detail:null,p_customer_reply_attested:true});
+ assert.match(h.calls[3].url,/\/rpc\/submit_website_inquiry_appointment_request$/);
+ assert.match(read('inquiry-reader/page.js'),/확정 전/);
+ assert.match(read('inquiry-appointment-staff.js'),/list_website_inquiry_appointment_requests/);
 });
