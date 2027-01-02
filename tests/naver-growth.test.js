@@ -30,6 +30,24 @@ test('estimate guide pairs actual 35-pyeong schedules with distinct scope questi
   });
 });
 
+test('the three 35-pyeong case pages lead to the matching estimate comparison', () => {
+  const target = '../interior-cost-duration.html#estimate-35';
+  const guide = read('interior-cost-duration.html');
+  assert.equal(guide.split('id="estimate-35"').length, 2);
+  for (const [slug, topic] of [
+    ['okgye-epyeon-35', '주방'],
+    ['imeun-kolon-35', '수납장'],
+    ['okgye-umilin', '욕실'],
+  ]) {
+    const page = read('portfolio/' + slug + '.html');
+    const anchors = links(page).filter(m => m[1] === target);
+    assert.equal(anchors.length, 1, slug);
+    assert.ok(anchors[0][2].includes(topic) && anchors[0][2].includes('견적'), slug);
+    assert.ok(page.indexOf(target) > page.indexOf('</h1>'));
+    assert.ok(page.indexOf(target) < page.indexOf(slug === 'okgye-umilin' ? 'class="case-actions"' : 'id="project-photos"'));
+  }
+});
+
 test('homepage exposes the owner-selected five case links before JavaScript loads', () => {
   const section = read('index.html').match(/<nav\b[^>]*class="local-project-links"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(section, 'static project navigation missing');
