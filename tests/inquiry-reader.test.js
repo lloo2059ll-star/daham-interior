@@ -28,7 +28,7 @@ test('isolated reader can sign in and retrieve inquiries only from scoped RPC', 
   ]);
   assert.equal(h.calls[1].options.headers.Authorization,'Bearer reader-token');
   assert.deepEqual(JSON.parse(h.calls[1].options.body),{p_limit:100,p_offset:0});
-  assert.deepEqual(Object.keys(h.api).sort(),['login','logout','refresh']);
+  assert.deepEqual(Object.keys(h.api).sort(),['login','logout','refresh','requestSms','smsStatus']);
 });
 test('failed reader authorization forgets its token and cannot refresh', async () => {
   const h=harness([{data:{access_token:'unauthorized-token'}},{ok:false,status:403,data:{message:'forbidden'}}]);
@@ -56,4 +56,13 @@ test('reader entry does not use ERP auth, storage or unsafe HTML rendering', () 
   assert.doesNotMatch(js,/localStorage|sessionStorage|innerHTML|sync_data|website_inquiries\?/);
   assert.match(js,/textContent/);
   assert.match(read('robots.txt'),/Disallow: \/inquiry-reader\//);
+});
+test('reader explicitly requests one inquiry message via scoped RPC, never sends phone or API keys',async()=>{
+ const id='00000000-0000-4000-8000-000000000001';
+ const h=harness([{data:{access_token:'reader-token'}},{data:[{id}]},{data:[{inquiry_id:id,state:'ready'}]},{data:'pending'}]);
+ await h.api.login('reader@example.invalid','fake-password');
+ assert.equal((await h.api.smsStatus([id]))[0].state,'ready');
+ assert.equal(await h.api.requestSms(id,'다함 인테리어 견적 문의 감사합니다.'),'pending');
+ assert.deepEqual(JSON.parse(h.calls[3].options.body),{p_id:id,p_text:'다함 인테리어 견적 문의 감사합니다.'});
+ assert.match(h.calls[3].url,/\/rpc\/request_website_inquiry_sms$/);
 });

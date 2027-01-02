@@ -111,3 +111,8 @@ Revoke relay digest (set null) and provider key if compromised. Preserve
 outbox terminal/sending state; no automatic resend. Before any approved
 restart move starts_at to the new launch time so stale pending traffic
 does not send. Existing website inquiry/ERP behavior is unchanged.
+
+## Reader-operated SMS/LMS
+The owner may grant a single isolated reader account an additional row in `private.website_inquiry_sms_senders`. Other readers and ordinary employees cannot request sends. Set the config to `dispatch_mode='reader'`; this disables automatic enqueue on every insert. The reader UI submits only the inquiry ID and a transactional message (brand and inquiry text, up to 2,000 UTF-8 bytes); the database binds the sender account, enforces consent, website channel, 30-minute and launch windows, one row per inquiry, and a daily cap. It never exposes the recipient's number. Revoking the grant also suppresses queued unclaimed jobs. The worker uses SMS at <=90 UTF-8 bytes and LMS above 90, with automatic type detection disabled. Provider acceptance is not a delivery receipt.
+
+Enable only after owner authority, provider scopes, UI and worker have been verified: explicitly deploy `index.reader.ts` as the `send-inquiry-sms` entrypoint, which rejects test claims; it is additionally stoppable by `INQUIRY_SMS_ENABLED=false`. Set the database reader mode and launch time (no earlier than 2027-01-04 00:00 KST), then enable the verified service in live mode and timer. No customer sends without a reader's explicit per-inquiry request. To stop, disable DB and worker/timer immediately, and redeploy disabled `index.ts` if needed.

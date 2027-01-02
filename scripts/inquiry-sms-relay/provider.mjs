@@ -13,7 +13,7 @@ export async function sendReceipt(input, request=fetch) {
   const { apiKey,apiSecret,sender,phone,text,inquiryId }=input;
   if (!/^[a-zA-Z0-9_-]+$/.test(apiKey||'') || !apiSecret ||
       !/^[0-9]{8,11}$/.test(sender||'') || !/^010[0-9]{8}$/.test(phone||'') ||
-      typeof text!=='string' || !text.trim() || encoder.encode(text).length>90 ||
+      typeof text!=='string' || !text.trim() || encoder.encode(text).length>2000 ||
       !/^[a-f0-9-]{36}$/i.test(inquiryId||'')) return result('failed');
   const salt=crypto.randomUUID().replaceAll('-','');
   const date=new Date().toISOString();
@@ -23,7 +23,7 @@ export async function sendReceipt(input, request=fetch) {
       method:'POST',redirect:'error',
       headers:{Authorization:auth,'Content-Type':'application/json'},
       signal:AbortSignal.timeout(8000),
-      body:JSON.stringify({messages:[{to:phone,from:sender,text,type:'SMS',country:'82',
+      body:JSON.stringify({messages:[{to:phone,from:sender,text,type:encoder.encode(text).length>90?'LMS':'SMS',country:'82',
         autoTypeDetect:false,customFields:{inquiryId}}],strict:true,allowDuplicates:false,showMessageList:true}),
     });
     const body=await response.json().catch(()=>null);

@@ -9,3 +9,5 @@ button:disabled { cursor: default; opacity: .5; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 article { border: 1px solid #ddd; border-radius: 8px; margin: .8rem 0; padding: .8rem 1rem; overflow-wrap: anywhere; }
 article p { margin: .4rem 0; white-space: pre-wrap; }
+
+#inquiries article section{border-top:1px solid #ddd;margin-top:1rem;padding-top:0.75rem} #inquiries textarea{display:block;box-sizing:border-box;width:100%;margin:0.5rem 0;font:inherit;padding:0.65rem;resize:vertical}

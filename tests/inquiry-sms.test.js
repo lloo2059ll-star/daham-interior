@@ -23,7 +23,7 @@ test('one fixed SMS with no arbitrary personalization, and accepted is not deliv
 test('invalid recipient and oversize text never contact provider',async()=>{
  const {sendReceipt}=await load();
  let called=0;
- for(const patch of [{phone:'010xxx'},{phone:'01011112222,01011112223'},{text:'가'.repeat(90)}]){
+ for(const patch of [{phone:'010xxx'},{phone:'01011112222,01011112223'},{text:'가'.repeat(667)}]){
   assert.deepEqual(await sendReceipt({...base,...patch},async()=>{called++;}),{status:'failed',messageId:null});
  }
  assert.equal(called,0);
@@ -115,4 +115,18 @@ test('uncertain provider result finalized once, no repeat; failed finish stops',
   sends++;throw Error('network');
  }),/broker_failed/);
  assert.deepEqual([sends,finishes],[1,1]);
+});
+test('authorized text can use LMS and rejects >2000 UTF-8 bytes',async()=>{
+ const {sendReceipt}=await load();
+ const text='안녕하세요 다함 인테리어입니다. 견적문의 감사합니다. '.repeat(5);
+ let used=0;
+ const result=await sendReceipt({...base,text},async(url,init)=>{
+  used++;
+  const m=JSON.parse(init.body).messages[0];
+  assert.equal(m.type,'LMS'); assert.equal(m.text,text);
+  assert.equal(m.to,base.phone); assert.equal(m.from,base.sender);
+  return resp({groupInfo:{count:{registeredSuccess:1,registeredFailed:0}},failedMessageList:[],messageList:[{messageId:'MLMS1',statusCode:'2000'}]});
+ });
+ assert.equal(used,1); assert.deepEqual(result,{status:'accepted',messageId:'MLMS1'});
+ assert.deepEqual(await sendReceipt({...base,text:'가'.repeat(667)},async()=>{throw Error('must not send');}),{status:'failed',messageId:null});
 });

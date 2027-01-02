@@ -43,6 +43,16 @@
     return refresh();
   }
 
+  async function smsStatus(ids){
+    if(!token) throw new Error('다시 로그인하세요.');
+    if(!Array.isArray(ids)||ids.length>100) throw new Error('잘못된 조회 범위입니다.');
+    return post('/rest/v1/rpc/get_website_inquiry_sms_status',{p_ids:ids},token);
+  }
+  async function requestSms(id,text){
+    if(!token) throw new Error('다시 로그인하세요.');
+    if(typeof id!=='string'||typeof text!=='string') throw new Error('잘못된 발송 요청입니다.');
+    return post('/rest/v1/rpc/request_website_inquiry_sms',{p_id:id,p_text:text},token);
+  }
   async function logout(){
     const previous=token;
     token='';
@@ -50,5 +60,5 @@
       try { await post('/auth/v1/logout',{},previous); } catch(e) {}
     }
   }
-  window.DAHAM_INQUIRY_READER=Object.freeze({login,refresh,logout});
+  window.DAHAM_INQUIRY_READER=Object.freeze({login,refresh,logout,smsStatus,requestSms});
 })();
