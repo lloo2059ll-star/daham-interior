@@ -46,12 +46,15 @@
   async function smsStatus(ids){
     if(!token) throw new Error('다시 로그인하세요.');
     if(!Array.isArray(ids)||ids.length>100) throw new Error('잘못된 조회 범위입니다.');
-    return post('/rest/v1/rpc/get_website_inquiry_sms_status_v2',{p_ids:ids},token);
+    try{return await post('/rest/v1/rpc/get_website_inquiry_sms_status_v3',{p_ids:ids},token);}
+    catch(e){if(e.status!==404)throw e;return post('/rest/v1/rpc/get_website_inquiry_sms_status_v2',{p_ids:ids},token);}
   }
-  async function requestSms(id,text,attachCard=false){
+  async function requestSms(id,text,attachCard=false,includeScheduleLink=false){
     if(!token) throw new Error('다시 로그인하세요.');
     if(typeof id!=='string'||typeof text!=='string') throw new Error('잘못된 발송 요청입니다.');
-    return post('/rest/v1/rpc/request_website_inquiry_sms',{p_id:id,p_text:text,p_attach_card:attachCard===true},token);
+    const body={p_id:id,p_text:text,p_attach_card:attachCard===true};
+    if(includeScheduleLink===true)return post('/rest/v1/rpc/request_website_inquiry_sms_v3',{...body,p_include_schedule_link:true},token);
+    return post('/rest/v1/rpc/request_website_inquiry_sms',body,token);
   }
   async function addressPresence(ids){
     if(!token) throw new Error('다시 로그인하세요.');
