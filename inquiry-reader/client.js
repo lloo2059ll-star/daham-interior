@@ -53,6 +53,36 @@
     if(typeof id!=='string'||typeof text!=='string') throw new Error('잘못된 발송 요청입니다.');
     return post('/rest/v1/rpc/request_website_inquiry_sms',{p_id:id,p_text:text,p_attach_card:attachCard===true},token);
   }
+  async function addressPresence(ids){
+    if(!token) throw new Error('다시 로그인하세요.');
+    if(!Array.isArray(ids)||ids.length>100) throw new Error('잘못된 조회 범위입니다.');
+    return post('/rest/v1/rpc/get_website_inquiry_address_presence',{p_ids:ids},token);
+  }
+  async function appointmentRequests(ids){
+    if(!token) throw new Error('다시 로그인하세요.');
+    if(!Array.isArray(ids)||ids.length>100) throw new Error('잘못된 조회 범위입니다.');
+    return post('/rest/v1/rpc/get_website_inquiry_appointment_requests',{p_ids:ids},token);
+  }
+  async function submitAppointmentRequest(id,fields){
+    if(!token) throw new Error('다시 로그인하세요.');
+    if(typeof id!=='string'||!fields||fields.attested!==true) throw new Error('고객 회신을 확인하세요.');
+    return post('/rest/v1/rpc/submit_website_inquiry_appointment_request',{
+      p_inquiry_id:id,p_requested_date:fields.date||null,p_requested_time:fields.time||null,
+      p_method:fields.method||null,p_site_address:fields.address||null,p_site_address_detail:fields.detail||null,
+      p_customer_reply_attested:true
+    },token);
+  }
+  async function appointmentStatus(ids){
+    if(!token) throw new Error('다시 로그인하세요.');
+    if(!Array.isArray(ids)||ids.length>100) throw new Error('잘못된 조회 범위입니다.');
+    return post('/rest/v1/rpc/get_website_inquiry_appointment_status',{p_ids:ids},token);
+  }
+  async function registerAppointment(id,confirmationId){
+    if(!token) throw new Error('다시 로그인하세요.');
+    const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if(!uuid.test(id)||!uuid.test(confirmationId)) throw new Error('잘못된 일정 등록 요청입니다.');
+    return post('/rest/v1/rpc/register_website_inquiry_appointment',{p_inquiry_id:id,p_confirmation_id:confirmationId},token);
+  }
   async function logout(){
     const previous=token;
     token='';
@@ -60,5 +90,5 @@
       try { await post('/auth/v1/logout',{},previous); } catch(e) {}
     }
   }
-  window.DAHAM_INQUIRY_READER=Object.freeze({login,refresh,logout,smsStatus,requestSms});
+  window.DAHAM_INQUIRY_READER=Object.freeze({login,refresh,logout,smsStatus,requestSms,appointmentStatus,registerAppointment,addressPresence,appointmentRequests,submitAppointmentRequest});
 })();
