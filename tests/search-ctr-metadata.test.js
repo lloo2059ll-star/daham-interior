@@ -76,3 +76,16 @@ test('story, directions and social pages describe their own content in search an
     assert.ok(html.includes(`<meta property="og:description" content="${description}">`), file);
   }
 });
+
+test('portfolio overview describes its real local project collection in search and social previews', () => {
+  const portfolio = read('portfolio.html');
+  const title = portfolio.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = portfolio.match(/<meta name="description" content="([^"]+)">/)?.[1];
+  assert.match(title, /구미 아파트 인테리어·리모델링 시공 포트폴리오.*다함 인테리어/);
+  assert.match(description, /구미.*삼구트리니엔 51평.*푸르지오캐슬 A단지 32평.*공사 기간/);
+  assert.ok(portfolio.includes(`<meta property="og:title" content="${title}">`));
+  assert.ok(portfolio.includes(`<meta property="og:description" content="${description}">`));
+  const sitemap = read('sitemap.xml');
+  const entry = sitemap.split('<url>').find(row => row.includes('<loc>https://daham-interior.com/portfolio.html</loc>'));
+  assert.match(entry, /<lastmod>2027-01-02<\/lastmod>/);
+});
