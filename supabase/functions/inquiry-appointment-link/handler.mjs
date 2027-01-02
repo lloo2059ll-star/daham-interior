@@ -95,3 +95,17 @@ export async function handleStagedAppointmentLink(request,{enabled=false,rpc,now
     return rpc(stageNames[name],args);
   }});
 }
+
+// Explicit live deployment never calls a stage-capable public RPC.
+export async function handleLiveAppointmentLink(request,{enabled=false,rpc,now=new Date()}={}){
+  const liveNames={
+    inspect_inquiry_appointment_link:'inspect_inquiry_appointment_link_live',
+    available_inquiry_appointment_link:'available_inquiry_appointment_link_live',
+    submit_inquiry_appointment_link:'submit_inquiry_appointment_link_live',
+    rate_limit_inquiry_appointment_link:'rate_limit_inquiry_appointment_link'
+  };
+  return handleAppointmentLink(request,{enabled,now,rpc:(name,args)=>{
+    if(!Object.hasOwn(liveNames,name)||typeof rpc!=='function')throw Error('unavailable');
+    return rpc(liveNames[name],args);
+  }});
+}

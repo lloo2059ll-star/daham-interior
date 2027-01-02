@@ -379,3 +379,19 @@ select `send-inquiry-sms/index.appointment-live.ts` (rejects test claims
 and cannot finish staged tokens), plus a separately approved public live
 endpoint deployment. Do not deploy the future live file as part of owner
 test. Existing private DB flags still govern all eligibility.
+
+### Explicit public LIVE endpoint (175400)
+Apply `20270102175400_inquiry_appointment_explicit_live_entrypoint.sql`
+after 175300. No config changes. For approved live activation only,
+deploy `inquiry-appointment-link/index.live.ts` with `handler.mjs` as
+the public function entrypoint (JWT verification disabled for this exact
+capability endpoint). It uses live-only RPC wrappers that require
+private link enabled=true, test_inquiry_id NULL and token.is_test=false.
+The submit wrapper shares the appointment advisory lock and locks the
+config row before rechecking; staged tokens are denied even if present.
+Keep private real link flag disabled while deploying and verifying both
+the explicit public live endpoint and `send-inquiry-sms/index.appointment-live.ts`.
+Only operator-approved live rollout separately enables the DB flag; no
+environment secret setter is required. Existing stage and env-gated
+entrypoints are unchanged. The same public rate limits and response
+projection apply.

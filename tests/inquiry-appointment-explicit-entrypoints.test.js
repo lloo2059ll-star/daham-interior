@@ -30,3 +30,11 @@ test('explicit public stage adapter selects only stage SQL RPCs and retains rate
   const source=fs.readFileSync(file,'utf8');assert.match(source,match);assert.doesNotMatch(source,/console\.|INQUIRY_APPOINTMENT_LINK_ENABLED/);
  }
 });
+test('explicit public live adapter selects only live SQL RPCs and retains rate limit',async()=>{
+ const {handleLiveAppointmentLink}=await import('../supabase/functions/inquiry-appointment-link/handler.mjs');const calls=[];
+ const r=new Request('https://example.invalid',{method:'POST',headers:{origin:'https://daham-interior.com','content-type':'application/json'},body:JSON.stringify({action:'inspect',token:'A'.repeat(43)})});
+ const result=await handleLiveAppointmentLink(r,{enabled:true,rpc:async(name,args)=>{calls.push(name);return {data:name.includes('rate_limit')?true:{usable:true}};}});
+ assert.deepEqual(await result.json(),{usable:true});assert.deepEqual(calls,['rate_limit_inquiry_appointment_link','rate_limit_inquiry_appointment_link','inspect_inquiry_appointment_link_live']);
+ const source=fs.readFileSync('supabase/functions/inquiry-appointment-link/index.live.ts','utf8');
+ assert.match(source,/handleLiveAppointmentLink/);assert.doesNotMatch(source,/console\.|INQUIRY_APPOINTMENT_LINK_ENABLED/);
+});
