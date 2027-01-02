@@ -91,6 +91,8 @@ do $$ begin
  or has_function_privilege('authenticated','public.finish_inquiry_sms_relay(text,uuid,uuid,text,text)','EXECUTE')
  or has_table_privilege('service_role','private.inquiry_sms_config','SELECT') then raise exception 'relay access too broad'; end if;
 end $$;
+-- Distinct, explicitly selected second test may use the same owner phone within 24h.
+update public.website_inquiries set phone='01099999999' where id='00000000-0000-4000-8000-000000000008';
 update private.inquiry_sms_config set relay_token_sha256=repeat('a',64),test_inquiry_id='00000000-0000-4000-8000-000000000008';
 insert into private.inquiry_sms_outbox(inquiry_id) values ('00000000-0000-4000-8000-000000000008');
 set role service_role;
