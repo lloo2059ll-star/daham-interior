@@ -1,0 +1,18 @@
+[Unit]
+Description=DAHAM inquiry SMS outbound relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=daham-sms
+Group=daham-sms
+EnvironmentFile=/etc/daham-inquiry-sms/relay.env
+ExecStart=/usr/bin/node /opt/daham-inquiry-sms/worker.mjs
+TimeoutStartSec=120
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077

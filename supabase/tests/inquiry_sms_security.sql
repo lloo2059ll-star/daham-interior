@@ -68,3 +68,43 @@ do $$ declare job record; n integer:=0; begin
  if n<>17 then raise exception 'cap failed, expected 17 additional attempts, got %',n; end if;
 end $$;
 reset role;
+
+-- An operator-approved single existing test inquiry can be claimed while normal
+-- auto-send remains disabled. Other pending jobs must not be claimed.
+update private.inquiry_sms_config set enabled=false, test_inquiry_id='00000000-0000-4000-8000-000000000001';
+insert into private.inquiry_sms_outbox(inquiry_id,received_at) values ('00000000-0000-4000-8000-000000000001',now());
+-- Artificial fresh recipient and date in this isolated fixture; no live data.
+update public.website_inquiries set phone='01099999999' where id='00000000-0000-4000-8000-000000000001';
+update private.inquiry_sms_outbox set claimed_at=claimed_at-interval '2 days' where claimed_at is not null;
+set role service_role;
+do $$ declare job record; begin
+ select * into job from public.claim_inquiry_sms();
+ if job.inquiry_id is distinct from '00000000-0000-4000-8000-000000000001'::uuid or job.is_test is distinct from true then raise exception 'wrong one-time test claim'; end if;
+ perform public.finish_inquiry_sms(job.inquiry_id,'accepted','MTESTONLY');
+ if exists(select 1 from public.claim_inquiry_sms()) then raise exception 'test mode claimed unrelated or duplicate job'; end if;
+end $$;
+reset role;
+
+-- Isolated relay authorization, mode binding, one-job projection and claim ticket.
+do $$ begin
+ if has_function_privilege('anon','public.claim_inquiry_sms_relay(text,text)','EXECUTE')
+ or has_function_privilege('authenticated','public.finish_inquiry_sms_relay(text,uuid,uuid,text,text)','EXECUTE')
+ or has_table_privilege('service_role','private.inquiry_sms_config','SELECT') then raise exception 'relay access too broad'; end if;
+end $$;
+update private.inquiry_sms_config set relay_token_sha256=repeat('a',64),test_inquiry_id='00000000-0000-4000-8000-000000000008';
+insert into private.inquiry_sms_outbox(inquiry_id) values ('00000000-0000-4000-8000-000000000008');
+set role service_role;
+do $$ declare j record; begin
+ begin
+  perform public.claim_inquiry_sms_relay(repeat('b',64),'test');
+  raise exception 'wrong hash accepted';
+ exception when insufficient_privilege then null; end;
+ if exists(select 1 from public.claim_inquiry_sms_relay(repeat('a',64),'live')) then raise exception 'live claim in test mode'; end if;
+ select * into j from public.claim_inquiry_sms_relay(repeat('a',64),'test');
+ if j.inquiry_id is distinct from '00000000-0000-4000-8000-000000000008'::uuid or j.claim_id is null or not j.is_test then raise exception 'relay claim absent'; end if;
+ if public.finish_inquiry_sms_relay(repeat('a',64),gen_random_uuid(),j.inquiry_id,'accepted','M1') then raise exception 'wrong relay ticket accepted'; end if;
+ if not public.finish_inquiry_sms_relay(repeat('a',64),j.claim_id,j.inquiry_id,'accepted','M1') then raise exception 'relay finish failed'; end if;
+ if public.finish_inquiry_sms_relay(repeat('a',64),j.claim_id,j.inquiry_id,'accepted','M1') then raise exception 'replayed finish accepted'; end if;
+ if exists(select 1 from public.claim_inquiry_sms_relay(repeat('a',64),'test')) then raise exception 'relay retried job'; end if;
+end $$;
+reset role;

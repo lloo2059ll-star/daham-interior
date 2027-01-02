@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createHmac } = require('node:crypto');
-const load = () => import('../supabase/functions/send-inquiry-sms/provider.mjs');
+const load = () => import('../scripts/inquiry-sms-relay/provider.mjs');
 const base={apiKey:'FAKEKEY',apiSecret:'FAKESECRET',sender:'01000000000',phone:'01011112222',text:'다함 인테리어 견적문의가 접수됐습니다. 감사합니다.',inquiryId:'00000000-0000-4000-8000-000000000001'};
 test('HMAC signature uses exact datetime plus salt', async()=>{
  const {authorization}=await load();
@@ -56,4 +56,63 @@ test('worker uses claimed recipient, finalizes state and stops on persistence fa
  let claimed=0;
  await assert.rejects(processReceipts({enabled:true,claim:async()=>{claimed++;return {inquiry_id:'two'};},send:async()=>({status:'uncertain',messageId:null}),finish:async()=>{throw Error('db');}}));
  assert.equal(claimed,1);
+});
+const relay=()=>import('../scripts/inquiry-sms-relay/worker.mjs');
+const broker=()=>import('../supabase/functions/send-inquiry-sms/broker.mjs');
+const token='a'.repeat(64),claimId='00000000-0000-4000-8000-000000000002';
+const env={INQUIRY_SMS_ENABLED:'true',RELAY_URL:'https://example.supabase.co/functions/v1/send-inquiry-sms',RELAY_TOKEN:token,RELAY_MODE:'test',SOLAPI_API_KEY:base.apiKey,SOLAPI_API_SECRET:base.apiSecret,SOLAPI_SENDER_NUMBER:base.sender};
+const job={inquiry_id:base.inquiryId,phone:base.sender,receipt_text:base.text,is_test:true,claim_id:claimId};
+const resp=(body,status=200)=>new Response(JSON.stringify(body),{status});
+test('broker hashes token, exposes only job projection and accepts no arbitrary query or recipient',async()=>{
+ const {handleRelay}=await broker();
+ const req=(body,secret=token)=>new Request(env.RELAY_URL,{method:'POST',headers:{'x-relay-token':secret},body:JSON.stringify(body)});
+ const calls=[];
+ const rpc=async(name,args)=>{calls.push([name,args]);return {data:[{...job,customer_name:'hidden'}]};};
+ assert.equal((await handleRelay(req({action:'claim',mode:'test'},'bad'),{enabled:true,rpc})).status,401);
+ assert.equal((await handleRelay(req({action:'claim',mode:'test',phone:base.phone}),{enabled:true,rpc})).status,400);
+ assert.equal((await handleRelay(req({action:'claim',mode:'test'}),{enabled:false,rpc})).status,503);
+ assert.equal(calls.length,0);
+ const reply=await handleRelay(req({action:'claim',mode:'test'}),{enabled:true,rpc});
+ assert.deepEqual(await reply.json(),{job});
+ assert.equal(calls[0][0],'claim_inquiry_sms_relay');
+ assert.equal(calls[0][1].p_hash,require('node:crypto').createHash('sha256').update(token).digest('hex'));
+ assert.equal((await handleRelay(req({action:'claim',mode:'test'}),{enabled:true,rpc:async()=>({error:{code:'42501'}})})).status,401);
+ const finish=await handleRelay(req({action:'finish',inquiry_id:base.inquiryId,claim_id:claimId,status:'accepted',message_id:'M1'}),{enabled:true,rpc:async(name,args)=>{assert.equal(name,'finish_inquiry_sms_relay');assert.equal(args.p_claim_id,claimId);return {data:true};}});
+ assert.deepEqual(await finish.json(),{finished:true});
+});
+test('VPS relay test mode sends single sender-only SMS and never forwards relay token to provider',async()=>{
+ const {runRelay}=await relay();
+ let sends=0,claims=0,finishes=0;
+ const summary=await runRelay(env,async(url,init)=>{
+  const body=JSON.parse(init.body);
+  if(url===env.RELAY_URL){
+   assert.equal(init.headers['x-relay-token'],token);
+   if(body.action==='claim'){claims++;assert.equal(body.mode,'test');return resp({job});}
+   finishes++;assert.equal(body.claim_id,claimId);return resp({finished:true});
+  }
+  sends++;assert.equal(init.headers['x-relay-token'],undefined);assert.equal(body.messages[0].to,base.sender);
+  return resp({groupInfo:{count:{registeredSuccess:1,registeredFailed:0}},failedMessageList:[],messageList:[{messageId:'M1',statusCode:'2000'}]});
+ });
+ assert.deepEqual(summary,{accepted:1,failed:0,uncertain:0});assert.deepEqual([claims,sends,finishes],[1,1,1]);
+});
+test('test recipient or mode mismatch stops without provider or finish; disabled does no I/O',async()=>{
+ const {runRelay}=await relay();
+ let calls=0;
+ for(const bad of [{...job,phone:base.phone},{...job,is_test:false}]){
+  await assert.rejects(runRelay(env,async(url)=>{calls++;assert.equal(url,env.RELAY_URL);return resp({job:bad});}),/mismatch/);
+ }
+ assert.equal(calls,2);
+ assert.deepEqual(await runRelay({...env,INQUIRY_SMS_ENABLED:'false'},async()=>{throw Error('no calls');}),{disabled:true});
+});
+test('uncertain provider result finalized once, no repeat; failed finish stops',async()=>{
+ const {runRelay}=await relay();
+ let sends=0,finishes=0;
+ await assert.rejects(runRelay(env,async(url,init)=>{
+  if(url===env.RELAY_URL){
+   if(JSON.parse(init.body).action==='claim')return resp({job});
+   finishes++;assert.equal(JSON.parse(init.body).status,'uncertain');return resp({},500);
+  }
+  sends++;throw Error('network');
+ }),/broker_failed/);
+ assert.deepEqual([sends,finishes],[1,1]);
 });
