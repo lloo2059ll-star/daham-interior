@@ -57,19 +57,20 @@
           box.value='안녕하세요, 다함 인테리어입니다. 견적 문의 감사드립니다. 접수 내용 확인 후 연락드리겠습니다.';
           label.append(box);
           const cardLabel=document.createElement('label');const card=document.createElement('input');card.type='checkbox';card.checked=info.card_available===true;card.disabled=!info.card_available;cardLabel.append(card,document.createTextNode('회사 명함 이미지 첨부(MMS)'));
+          const linkLabel=document.createElement('label'),link=document.createElement('input');link.type='checkbox';link.checked=false;link.disabled=info.link_available!==true;linkLabel.hidden=link.disabled;linkLabel.append(link,document.createTextNode('고객이 상담·실측 희망시간을 직접 입력하는 1회용 링크 추가 (확정 예약 아님 · 72시간 유효)'));
           const size=document.createElement('p');
           const button=document.createElement('button'); button.type='button'; button.textContent='문자 발송 요청';
-          const update=()=>{const bytes=new TextEncoder().encode(box.value.trim()).length; size.textContent=(card.checked?'MMS':bytes>90?'LMS':'SMS')+' · '+bytes+'/2000 bytes · 등록된 문의 연락처로만 발송';button.disabled=bytes===0||bytes>2000;};
-          box.addEventListener('input',update); card.addEventListener('change',update); update();
+          const update=()=>{const baseBytes=new TextEncoder().encode(box.value.trim()).length,bytes=baseBytes+(link.checked?84:0); size.textContent=(card.checked?'MMS':bytes>90?'LMS':'SMS')+' · '+bytes+'/2000 bytes · 등록된 문의 연락처로만 발송';button.disabled=baseBytes===0||bytes>2000;};
+          box.addEventListener('input',update); card.addEventListener('change',update); link.addEventListener('change',update); update();
           const confirmText=document.createElement('p'); confirmText.textContent='해당 문의에 대한 첫 접수 안내만 발송하세요. 발송 후 재발송할 수 없습니다.';
           button.addEventListener('click',async()=>{
-            if(busy||button.disabled||!window.confirm('이 문의에 입력하신 안내 문자를 1건 발송 요청하시겠습니까?'))return;
+            if(busy||button.disabled||!window.confirm(link.checked?'고객 일정 입력 링크를 포함한 안내 문자를 1건 발송 요청하시겠습니까? 링크는 확정 예약이 아닙니다.':'이 문의에 입력하신 안내 문자를 1건 발송 요청하시겠습니까?'))return;
             busy=true;button.disabled=true;box.disabled=true;state.textContent='발송 요청 중…';
-            try{const result=await api.requestSms(row.id,box.value,card.checked);state.textContent='문자 상태: '+(states[result]||'확인 필요');label.remove();cardLabel.remove();button.remove();size.remove();confirmText.remove();show('발송 요청이 접수되었습니다. 새로 고침하여 발송 상태를 확인하세요.');}
+            try{const result=await api.requestSms(row.id,box.value,card.checked,link.checked);state.textContent='문자 상태: '+(states[result]||'확인 필요');label.remove();cardLabel.remove();linkLabel.remove();button.remove();size.remove();confirmText.remove();show('발송 요청이 접수되었습니다. 새로 고침하여 발송 상태를 확인하세요.');}
             catch(e){state.textContent='발송 요청 결과 확인 필요. 새로 고침 후 상태를 확인하세요.';show(state.textContent);}
             finally{busy=false;}
           });
-          section.append(label,cardLabel,size,confirmText,button);
+          section.append(label,cardLabel,linkLabel,size,confirmText,button);
         }
         article.append(section);
       }
@@ -77,7 +78,7 @@
       if(pending&&pending.state!=='confirmed'){
         const section=document.createElement('section'),info=document.createElement('p');
         const formatRequest=r=>[r.requested_date||'날짜 미정',r.requested_time?String(r.requested_time).slice(0,5):'시간 미정',r.method==='site'?'현장 실측':r.method==='office'?'사무실 상담':'방법 미정'].join(' · ');
-        info.textContent=pending.state==='pending'?'피클 등록 · 고객 회신 기반 요청 (확정 전): '+formatRequest(pending):'고객 회신 내용 기반 상담/실측 요청 등록 (확정 전)';
+        info.textContent=pending.state==='pending'?'고객 회신 기반 요청 (확정 전): '+formatRequest(pending):'고객 회신 내용 기반 상담/실측 요청 등록 (확정 전)';
         section.append(info);
         if(pending.state==='not_recorded'){
           const makeField=(title,type)=>{const label=document.createElement('label'),input=document.createElement('input');label.textContent=title;input.type=type;label.append(input);return {label,input};};

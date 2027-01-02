@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://famqvwnsustbxuizohni.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="color-scheme" content="light">
+  <title>다함 인테리어 | 상담 희망 일정</title>
+  <link rel="stylesheet" href="page.css">
+  <script type="module" src="page.mjs"></script>
+</head>
+<body>
+<main>
+  <p class="brand">DAHAM INTERIOR</p>
+  <h1>상담 희망 일정</h1>
+  <p class="intro">가능한 날짜와 시간을 선택해 주세요. 제출 후 담당자가 확인하여 최종 일정을 안내드립니다. 아직 예약이 확정된 것은 아닙니다.</p>
+  <p id="status" class="status" role="status" aria-live="polite">링크 확인 중입니다.</p>
+  <form id="form" hidden>
+    <label for="method">상담 방식</label>
+    <select id="method" required>
+      <option value="">상담 방식을 선택해 주세요</option>
+      <option value="site">현장 방문 / 실측</option>
+      <option value="office">사무실 상담</option>
+    </select>
+    <label for="date">희망 날짜 (한국 시간)</label>
+    <input id="date" type="date" required>
+    <label for="time">희망 시간 (한국 시간)</label>
+    <select id="time" required disabled><option value="">날짜와 상담 방식을 선택해 주세요</option></select>
+    <fieldset id="address-fields" hidden>
+      <legend>현장 상세주소</legend>
+      <p>현장 방문에 필요한 주소를 입력해 주세요. 기존 문의에 충분한 주소가 있으면 이 항목은 표시되지 않습니다.</p>
+      <label for="address">도로명 또는 지번 주소</label>
+      <input id="address" type="text" maxlength="300" autocomplete="off">
+      <label for="detail">동·호수, 층 등 상세주소</label>
+      <input id="detail" type="text" maxlength="200" autocomplete="off">
+      <p>별도 상세주소가 없는 단독 현장은 '해당 없음'으로 입력해 주세요.</p>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="attested" required> 선택한 일정은 실제 희망 일정이며 예약 확정 전 요청임을 확인합니다.</label>
+    <p class="privacy">입력한 정보는 견적 상담 및 현장 방문 일정 확인에만 사용됩니다.</p>
+    <button type="submit" id="submit" disabled>희망 일정 접수</button>
+  </form>
+  <noscript>링크를 이용할 수 없습니다. 문자로 회신해 주세요.</noscript>
+</main>
+</body>
+</html>
